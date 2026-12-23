@@ -1,0 +1,102 @@
+{
+  "name": "ecra-datasetum-v3-3layer",
+  "saved_at": "2026-12-23T12:05:24+05:00",
+  "source_job_id": "1359755aa3ab",
+  "source_filename": "Datasetum (1).txt",
+  "model_config": {
+    "vocab_size": 266,
+    "d": 64,
+    "n_layers": 3,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "parameter_count": 145993,
+  "tokenizer": {
+    "type": "bpe",
+    "vocab_size": 266,
+    "merges": 154,
+    "stages": [
+      {
+        "min_freq": 60,
+        "min_len": 2
+      },
+      {
+        "min_freq": 35,
+        "min_len": 3
+      }
+    ],
+    "stage_stats": [
+      {
+        "stage": 1,
+        "min_freq": 60,
+        "min_len": 2,
+        "vocab_before": 112,
+        "vocab_after": 219,
+        "merges": 107,
+        "added_tokens": 107
+      },
+      {
+        "stage": 2,
+        "min_freq": 35,
+        "min_len": 3,
+        "vocab_before": 219,
+        "vocab_after": 266,
+        "merges": 47,
+        "added_tokens": 47
+      }
+    ]
+  },
+  "training": {
+    "epochs_requested": 560,
+    "epochs_run": 270,
+    "stopped_early": true,
+    "steps": 2160,
+    "best_step": 2048,
+    "best_val_loss": 3.4324680667357987,
+    "test": {
+      "loss": 3.1767064578353486,
+      "perplexity": 23.96768483486907,
+      "bits_per_token": 4.5830186530790025,
+      "tokens": 3556
+    },
+    "device": "cpu"
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 675163,
+      "sha256": "89daeedd9db97fd004b6a9d1fc49c494bf44c44446242f307a5fb218e569dd85"
+    },
+    "metrics.json": {
+      "bytes": 90437,
+      "sha256": "991f2dd606d8d0df4fdabc5022debc4b7b4b4d2fdc267f47d0e8a62ffc2e9da9"
+    },
+    "README.md": {
+      "bytes": 2782,
+      "sha256": "b8e9044fc225c3052230342f1bdbc13426590b49d73064ef45a68f60717d756b"
+    },
+    "snapshot.json": {
+      "bytes": 455844,
+      "sha256": "806361f77abf9cc8b6d2fc01c4ac26e75e50fb2dd2def87484f8d0a44dfaf809"
+    },
+    "tokenized_ids.json": {
+      "bytes": 114638,
+      "sha256": "b43ef7905428675774f8b1be85b4c3c9d560f9c7171885198a1d8c5647ba70b2"
+    },
+    "tokenizer.json": {
+      "bytes": 11246,
+      "sha256": "0552894eb2306c0834068200c7f5f57554526c67ff475175ec963fb98d570097"
+    }
+  },
+  "load_example": "python -m ecra generate --checkpoint saved_models/ecra-datasetum-v3-3layer/best.pt --prompt Lotatuna --max-new-tokens 64 --temperature 0.9 --top-k 40 --top-p 0.95 --seed 42"
+}

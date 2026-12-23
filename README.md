@@ -1,0 +1,304 @@
+# ECRA — Extreme Conv-RNN Architecture
+
+Компактная авторегрессивная языковая модель для обучения с нуля на небольших корпусах.
+Реализация спецификации: многошкальные причинные depthwise-свёртки + обучаемый softmax-гейт + GRU, два residual-соединения на блок, pre-norm LayerNorm и weight tying головы с эмбеддингом.
+
+В комплекте: модель, подготовка данных, обучение с warmup + cosine LR и early stopping, генерация, потоковый forward, CLI, собственный BPE, HTML-интерфейс ECRA Studio, токенизаторы byte/char и тесты.
+
+## Состав
+
+| Файл | Назначение |
+|---|---|
+| `ecra/model.py` | `ECRA`, `ECRABlock`, `CausalDWConv1d`, `ECRAConfig`, `ECRAState`, `expected_parameter_count` |
+| `ecra/data.py` | `split_contiguous`, `make_windows`, `pad_batch` |
+| `ecra/losses.py` | `sequence_loss` — next-token cross-entropy с маскированием padding |
+| `ecra/training.py` | `TrainConfig`, `train_ecra`, `evaluate`, `learning_rate_at_step`, загрузка checkpoint |
+| `ecra/generate.py` | `sample`, `generate` (sliding window) |
+| `ecra/tokenizers.py` | `ByteTokenizer` (V=256), `CharTokenizer` |
+| `ecra/bpe.py` | собственный BPE: `BPETokenizer`, `BPEStage`, `DEFAULT_BPE_STAGES` (только stdlib) |
+| `ecra/bpe_pipeline.py`, `train_bpe.py` | отдельная программа: любой `.txt` → BPE → id → обучение ECRA |
+| `ecra/studio.py`, `serve_studio.py` | локальный веб-сервер ECRA Studio: загрузка txt, live-прогресс, отмена, скачивание, генерация |
+| `studio.html` | страница ECRA Studio — самодостаточные HTML/CSS/JS без CDN и внешних ресурсов |
+| `ecra/cli.py`, `ecra/__main__.py` | `python -m ecra train` / `python -m ecra generate` |
+| `tests/` | 48 unittest-тестов, включая end-to-end прогоны CLI, BPE-программы и HTTP API Studio |
+
+## Установка
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e .
+```
+
+`pip install -e .` устанавливает сам пакет и зависимость `torch>=2.2`. Для CPU-версии torch удобнее сначала поставить wheel с CPU-индекса (команда выше), как в этом окружении.
+
+## Быстрый старт: CLI
+
+```powershell
+python -m ecra train --input corpus.txt --out runs/demo --tokenizer byte
+
+python -m ecra generate --checkpoint runs/demo/best.pt `
+    --prompt "Начало текста" --max-new-tokens 128 `
+    --temperature 0.9 --top-k 40 --top-p 0.95
+```
+
+`train`:
+
+* читает UTF-8-текст и кодирует его (`--tokenizer byte` — 256 байт, `--tokenizer char` — словарь символов корпуса);
+* делит **последовательность токенов** на непрерывные блоки 80% / 10% / 10% (`--val-frac`, `--test-frac`), затем нарезает окна `--seq-len` отдельно внутри каждого блока;
+* обучает модель с дефолтами спецификации (`--d 64 --layers 2 --dropout 0.15 --seq-len 128 --kernels 3 5 9 --dilations 1 2 4 --pw-hidden-mult 2`, AdamW `lr=3e-4`, `weight_decay=0.01`, `betas=(0.9, 0.95)`, `grad_clip=1.0`, `warmup_steps=100`, `label_smoothing=0`, `batch_size=32`, `epochs=200`);
+* сохраняет лучший по val loss `best.pt`, историю и итоговые метрики в `metrics.json`, печатает test loss / perplexity / bits per token (для byte-токенизатора также bits per byte);
+* `--eval-every N` — дополнительная валидация каждые N шагов оптимизатора (по умолчанию 100); валидация в конце каждой эпохи выполняется всегда; `--eval-every 0` отключает промежуточную;
+* `--patience` считается в **событиях валидации** без улучшения (по умолчанию 15), `--min-delta 1e-4` — минимальное улучшение val loss;
+* `--seed` фиксирует инициализацию, порядок батчей и dropout; `--stride` задаёт шаг нарезки train-окон (по умолчанию `seq_len`, без перекрытия); `--device cpu|cuda`.
+
+`generate` загружает `best.pt` (вместе с описанием токенизатора), использует только последние `seq_len` токенов на каждом шаге, поддерживает `temperature=0` (greedy), `--top-k 0` (отключить top-k), top-p и `--repetition-penalty` (по умолчанию `1.0` — выключен). Список всех параметров: `python -m ecra train --help`, `python -m ecra generate --help`.
+
+## Собственный BPE и программа «txt → токенизация → обучение»
+
+Реализация BPE — в `ecra/bpe.py` (только стандартная библиотека), отдельная программа — `train_bpe.py` (модуль `ecra.bpe_pipeline`). После `pip install -e .` доступна также команда `ecra-train-bpe`.
+
+### Алгоритм
+
+1. **Старт с char-level:** начальный словарь — отсортированные уникальные символы корпуса. Спецтокенов нет; нумерация id детерминирована. Текст перед обучением и кодированием бьётся на чанки `\S+|\s+` (серии непробельных/пробельных символов); слияния никогда не пересекают границу чанка, порядок и пробелы сохраняются.
+2. **Проход 1:** `min_freq=60`, `min_len=2`. Пара соседних токенов — кандидат, если её взвешенная частота `>= min_freq` и длина строки нового merged-токена `>= min_len`. Внутри прохода выбирается самая частая допустимая пара (при равенстве — лексикографически меньший merged-токен), слияние применяется ко всем вхождениям пары, и так до отсутствия кандидатов.
+3. **Проход 2:** `min_freq=35`, `min_len=3` — продолжает с уже полученных токенов; снова до отсутствия допустимых пар.
+
+Частота пары считается по уникальным чанкам с весом, равным числу вхождений чанка в корпус. Пороги включительные (`>=`). `min_len` относится именно к длине **нового** токена: например, при `min_len=3` слияние двух символов в биграмму не создаётся, но токен длиной 2 можно слить с символом и получить токен длиной 3+.
+
+`encode(text)` применяет выученные правила по порядку, `decode(ids)` конкатенирует строки токенов, поэтому `decode(encode(text)) == text`. Для символа, которого не было в обучающем тексте, `encode` выбрасывает `ValueError` — токенизатор обучается на всём переданном файле, поэтому его собственный текст кодируется без потерь. Результаты BPE полностью сериализуются в JSON (`tokenizer.to_dict()` ↔ `BPETokenizer.from_dict(...)`, а также `tokenizer_from_dict`).
+
+```python
+from ecra import BPEStage, BPETokenizer, DEFAULT_BPE_STAGES
+
+assert DEFAULT_BPE_STAGES == (BPEStage(60, 2), BPEStage(35, 3))
+tokenizer = BPETokenizer.train(text)              # char-level → (60, 2) → (35, 3)
+ids = tokenizer.encode(text)
+assert tokenizer.decode(ids) == text
+vocab = tokenizer.to_dict()["vocab"]              # initial chars + merged tokens
+stats = tokenizer.stage_stats                     # merges / added_tokens / vocab_before/after
+```
+
+### Запуск отдельной программы
+
+```powershell
+python train_bpe.py --input corpus.txt --out runs/bpe
+
+# то же самое через модуль; после pip install -e . работает и команда ecra-train-bpe
+python -m ecra.bpe_pipeline --input corpus.txt --out runs/bpe
+
+python -m ecra generate --checkpoint runs/bpe/best.pt `
+    --prompt "Начало текста" --max-new-tokens 128
+```
+
+Программа:
+
+1. читает `--input` (UTF-8, можно переопределить `--encoding`);
+2. обучает BPE на всём тексте с расписанием по умолчанию `stage1: min_freq=60, min_len=2`, затем `stage2: min_freq=35, min_len=3` (пороги можно переопределить: `--stage1-min-freq`, `--stage1-min-len`, `--stage2-min-freq`, `--stage2-min-len`);
+3. кодирует корпус в `ids`, проверяет обратимость `decode(encode(text)) == text`, сохраняет `tokenized_ids.json` (отключается флагом `--no-save-ids`);
+4. делит поток **BPE-токенов** на непрерывные 80% / 10% / 10% и нарезает окна `--seq-len` (для маленького файла может понадобиться уменьшить `--seq-len`), затем обучает ECRA обычным циклом (`--d`, `--layers`, `--epochs`, `--batch-size`, `--lr`, `--patience`, `--seed`, `--device` и т. д. — см. `python train_bpe.py --help`);
+5. сохраняет в `--out`: `tokenizer.json` (словарь, правила слияний, статистика проходов), `tokenized_ids.json`, `best.pt` (с встроенным описанием BPE-токенизатора) и `metrics.json` (размер словаря, число merge-правил, статистика по проходам, сжатие `chars/token`, окна, история обучения, test loss / perplexity / bits per token).
+
+После этого `python -m ecra generate --checkpoint runs/bpe/best.pt ...` работает без дополнительных флагов: `generate` восстанавливает BPE из checkpoint через `tokenizer_from_dict` и декодирует сгенерированные id обратно в текст. Токенизатор обучается на всём входном тексте (включая val/test-часть), а split для обучения модели делается уже по id — это стоит учитывать при строгой оценке на внешнем корпусе.
+
+## ECRA Studio — HTML-интерфейс: загрузка txt → BPE → живое обучение
+
+`studio.html` — готовая страница с тёмной темой и собственной отрисовкой графика на `<canvas>`; внешних библиотек/CDN нет. Странице нужен локальный Python-сервер (в браузере нет PyTorch), он лежит в `ecra/studio.py`.
+
+### Запуск
+
+```powershell
+python serve_studio.py
+# сервер поднимется на http://127.0.0.1:8765/ и откроет браузер
+
+# удобные варианты
+python serve_studio.py --no-open
+python serve_studio.py --port 8765 --artifacts-dir runs/web --max-upload-mb 25
+python -m ecra.studio --help
+```
+
+В рабочем окружении этого проекта команда запускается из корня; при необходимости `PYTHONPATH=.deps;.` (как для тестов). Сервер слушает только `127.0.0.1` по умолчанию; в интерфейсе указано, что данные не покидают машину. После `pip install -e .` также доступна команда `ecra-studio`.
+
+### Что умеет интерфейс
+
+* **Загрузка файла:** drag-and-drop или выбор `.txt`; кодировка UTF-8 / Windows-1251 / UTF-16; лимит размера по умолчанию 25 МБ (`--max-upload-mb`). Файл отправляется на локальный сервер и остаётся в памяти задачи.
+* **Настройки:** пресеты «Демо» (быстрая маленькая модель) и «Спецификация» (`d=64, N=2, epochs=200, lr=3e-4, ...`); доступны `d`, слои, dropout, эпохи, batch size, lr, warmup, частота валидации, patience, seed, `seq_len` (число или `auto`), а также четыре порога BPE-проходов (по умолчанию 60/2 → 35/3). `seq_len=auto` выбирает максимальное окно ≤128, помещающееся в train/validation/test после сплита 80/10/10; если текст слишком короткий — подскажет уменьшить окно.
+* **Видимая токенизация:** старт с char-level, карточки двух проходов BPE обновляются в реальном времени (`merges`, размер словаря до/после, добавленные токены, последний merge и его частота), видны итоговые символы/алфавит/словарь/токены/сжатие, первые 48 BPE-токенов и размеры train/val/test-окон.
+* **Видимое обучение:** полоса прогресса по шагам; плитки «эпоха / шаг / train loss / val loss / best val / lr»; живой график `<canvas>`: train loss по каждому шагу оптимизатора и пунктир val loss по валидациям; таблица всех валидаций; журнал событий; test loss/perplexity/bits-per-token после завершения.
+* **Управление:** кнопка «Остановить» (кооперативная отмена между шагами/эпохами), одновременно выполняется одна обучающая задача; после завершения можно скачать `tokenizer.json`, `tokenized_ids.json`, `best.pt` и `metrics.json`.
+* **Проверка генерации:** после обучения — поле промпта и параметры `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`; результат декодируется BPE обратно в текст.
+* **Возврат к задаче:** после F5 страница подхватывает последнюю задачу с сервера и продолжает показывать её состояние. По завершении задачи (готово / отменено / ошибка) её снимок сохраняется в `runs/web/<job_id>-snapshot.json`; после перезапуска сервера завершённые задачи и их модели восстанавливаются из снимков и артефактов. Файлы-артефакты лежат в `runs/web` с префиксом `job_id`.
+* **Удаление задачи:** `DELETE /api/jobs/<id>` убирает завершённую или отменённую задачу из истории и удаляет все её файлы (включая снимок). Активную задачу сначала нужно остановить.
+
+### API (используется страницей)
+
+| Метод | Путь | Назначение |
+|---|---|---|
+| `GET` | `/` | `studio.html` |
+| `GET` | `/api/health` | версия torch, устройство, лимит загрузки |
+| `POST` | `/api/jobs?filename=...&encoding=...&d=...&epochs=...` | тело запроса — сырые байты txt; запускает BPE + обучение |
+| `GET` | `/api/jobs` | последние задачи (для восстановления после перезагрузки) |
+| `GET` | `/api/jobs/<id>` | снимок прогресса: токенизация, обучение, история, логи, артефакты |
+| `POST` | `/api/jobs/<id>/cancel` | остановить задачу |
+| `DELETE` | `/api/jobs/<id>` | удалить завершённую/отменённую задачу из истории и её файлы |
+| `POST` | `/api/jobs/<id>/generate` | JSON `{prompt, max_new_tokens, temperature, top_k, top_p, repetition_penalty, seed}` |
+| `GET` | `/api/jobs/<id>/files/<name>` | скачать готовый артефакт |
+
+Один активный job на сервер; повторная загрузка во время обучения получит `409`. Тренировочные вызовы дополнены опциональными колбэками: `train_ecra(..., on_step=..., on_eval=...)` (шаг/loss/lr/grad_norm для графика) и `BPETokenizer.train(..., on_event=...)` (`stage_start`, `merge`, `stage_end` для live-статуса).
+
+## Python API
+
+### Forward и loss
+
+```python
+import torch
+from ecra import ECRA, sequence_loss
+
+model = ECRA(vocab_size=256, d=64, n_layers=2, dropout=0.15, seq_len=128)
+idx = torch.randint(0, 256, (32, 128))          # torch.long, фиксированные окна
+
+logits, states = model(idx)                      # [32, 128, 256], list[ECRAState]
+loss = sequence_loss(logits, idx)                # logits[:, :-1] против idx[:, 1:]
+loss.backward()
+```
+
+`sequence_loss(logits, targets, lengths=None, label_smoothing=0.0, reduction="mean")` принимает `targets` той же формы `[B, T]`, что и `idx`, и внутри сравнивает `logits[:, :-1]` с `targets[:, 1:]`. С аргументом `lengths` позиции правого padding исключаются из loss. `reduction="sum"` даёт суммарную NLL по валидным токенам — именно так считается средняя loss в `evaluate` (токен-взвешенно, а не средним по батчам).
+
+### Данные и обучение
+
+```python
+from ecra import (ECRA, TrainConfig, evaluate, load_model_from_checkpoint,
+                  make_windows, split_contiguous, train_ecra)
+
+ids = ...                                        # list[int]
+train_ids, val_ids, test_ids = split_contiguous(ids)      # 0.8 / 0.1 / 0.1, подряд
+seq_len = 128
+train_windows = make_windows(train_ids, seq_len)
+val_windows = make_windows(val_ids, seq_len)
+
+model = ECRA(vocab_size=256, d=64, n_layers=2, seq_len=seq_len)
+cfg = TrainConfig(epochs=200, batch_size=32, eval_every=100, patience=15, seed=42)
+history = train_ecra(model, train_windows, val_windows, cfg,
+                     checkpoint_path="best.pt",
+                     checkpoint_extra={"tokenizer": {"type": "byte"}})
+print(history.best_val_loss, history.best_step, history.epochs_run)
+metrics = evaluate(model, make_windows(test_ids, seq_len))   # loss / perplexity / bits_per_token
+
+restored, checkpoint = load_model_from_checkpoint("best.pt")
+```
+
+* `split_contiguous` режет **id-последовательность** на три непрерывных блока; окна не пересекают границы split'ов.
+* `make_windows` не перемешивает токены и включает последнее полное окно; неполный хвост отбрасывается. `stride < seq_len` даёт перекрывающиеся окна.
+* `train_ecra` перемешивает train-окна каждую эпоху, считает loss с учётом `lengths` (можно передавать окна разной длины), делает `clip_grad_norm_`, линейный warmup и cosine decay, сохраняет лучший val checkpoint и в конце загружает лучшие веса обратно в `model`. `history.history` — список словарей с `epoch`, `step`, `train_loss`, `val_loss`, `val_perplexity`, `val_bits_per_token`, `lr`, `improved`.
+* `evaluate` возвращает `EvalMetrics(loss, perplexity, bits_per_token, tokens)`; внутри `model.eval()` и `torch.no_grad()`, режим `model.training` восстанавливается.
+* `lengths` в `pad_batch` — реальные длины последовательностей до padding; padding всегда справа. Позиции padding не влияют на loss и не заглядывают вперёд.
+
+### Генерация
+
+```python
+from ecra import generate, sample
+
+new_ids = generate(prompt_ids, model, max_new_tokens=128,
+                   temperature=0.9, top_k=40, top_p=0.95, seq_len=128,
+                   repetition_penalty=1.0)
+# prompt_ids — list[int] или 1-D Tensor → вернётся list[int] новых id.
+# prompt_ids — 2-D Tensor [B, T] → вернётся Tensor [B, max_new_tokens].
+```
+
+`generate` временно переключает модель в `eval()` и восстанавливает режим. `sample(logits[B, V], temperature=..., top_k=..., top_p=..., generator=...)` не изменяет входные логиты; `temperature=0` — argmax. Для воспроизводимости передайте `torch.Generator().manual_seed(seed)`.
+
+### Потоковый forward (stateful)
+
+```python
+model.eval()
+state = None
+with torch.no_grad():
+    for chunk in chunks:             # каждая chunk: [B, T_i]
+        logits_chunk, state = model(chunk, state)
+```
+
+`state` — список из `N` объектов `ECRAState`: у каждого `h` формы `[1, B, d]` (GRU) и `conv_caches` — по кэшу на каждое ядро, форма `[B, d, (kernel_size-1)*dilation]` (последние входы причинных свёрток). Передавайте назад **весь** `state`, а не только `h`: без хвостов свёрток потоковый forward не эквивалентен полному окну. С `state=None` начинается новая последовательность. Chunked forward численно совпадает с полным forward (проверено тестом). Батч при продолжении должен оставаться тем же по размеру; `generate` по умолчанию использует более простой sliding-window forward без state.
+
+Sliding-window генерация при `T > seq_len` автоматически берёт последние `seq_len` токенов — отдельных действий не требуется.
+
+## Архитектура и дефолты
+
+```
+idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V, tied) → logits [B,T,V]
+```
+
+Блок: `z = LayerNorm(x)` → три depthwise causal conv (`groups=d`, только левый padding; `k=3,dil=1`, `k=5,dil=2`, `k=9,dil=4`) → softmax-гейт `Linear(d→3)` → взвешенная сумма → `PWConv(d→2d) → SiLU → PWConv(2d→d)` → dropout → residual `x += conv` → GRU (`batch_first=True`) → dropout → residual `x += rnn`.
+
+* `CausalDWConv1d(d, kernel_size, dilation)` работает с `[B, T, D]` и при необходимости возвращает `new_cache`; при `cache=None` слева подставляются нули.
+* `head.weight is emb.weight` (один и тот же `Parameter`), head не переинициализируется. Embedding — `normal_(0, 0.02)`, Conv1d — Kaiming uniform (nonlinearity `relu`), gate-Linear — Xavier uniform, LayerNorm — 1/0, GRU — дефолтная инициализация PyTorch.
+* Значения по умолчанию: `d=64`, `n_layers=2`, `dropout=0.15`, `seq_len=128`, `kernel_sizes=(3,5,9)`, `dilations=(1,2,4)`, `pw_hidden_mult=2`; `TrainConfig`: `epochs=200`, `batch_size=32`, `lr=3e-4`, `weight_decay=0.01`, `betas=(0.9,0.95)`, `grad_clip=1.0`, `warmup_steps=100`, `min_lr_ratio=0.05`, `label_smoothing=0.0`, `eval_every=100`, `patience=15`, `min_delta=1e-4`.
+* Важно: `seq_len` (длина окна) — это ограничение на **окна данных**; сам `forward` тензорно принимает любую `T`, но `train_ecra` намеренно отклоняет окна длиннее `model.config.seq_len`, чтобы обучение шло в пределах заявленного окна. Для длинных последовательностей используйте sliding window/потоковый режим.
+
+## Что исправлено и уточнено относительно исходной спецификации
+
+1. **Формула параметров.** В исходной формуле потеряны bias-члены и неверен коэффициент при `d`. Точный подсчёт (для ядер по умолчанию, `h = pw_hidden_mult·d`):
+   * на блок: `LN 2d + DW 17d + gate (3d+3) + PW (4d²+3d) + GRU (6d²+6d) = 10d² + 31d + 3`;
+   * итого: `V·d + 2d + N·(10d² + 31d + 3)`.
+   * Пример `d=64, N=2, V=256`: `16384 + 128 + 2·42947 = 102406` параметров (а не ~101k).
+   * В общем виде для `M` ядер с суммой размеров `S = Σkᵢ`: блок `6d² + 2dh + (S + M + 9)d + h + M`, где `h = pw_hidden_mult·d`; `expected_parameter_count(config)` считает именно это и сверяется с `model.num_parameters()` тестами.
+
+2. **`make_windows`.** В эталонном цикле `range(0, len(ids) - seq_len, seq_len)` теряет последнее полное окно (при `len == 2·seq_len` возвращается одно окно). Исправлено на `+1`; хвост короче `seq_len` отбрасывается. Сплит выполняется до нарезки окон.
+
+3. **Валидация и learning rate.** Эталонный `train()` не применял warmup/cosine и делил val loss на число батчей, а не токенов. Теперь: токен-взвешенный `evaluate`, суммарная NLL по валидным токенам, `learning_rate_at_step` (линейный warmup до `lr`, затем cosine до `lr·min_lr_ratio`; по умолчанию `0.05`), early stopping по `patience` событий валидации с `min_delta`. Лучшие веса восстанавливаются в модель.
+
+4. **Padding и loss.** `pad_batch` добавляет padding справа, `sequence_loss(..., lengths)` ставит `-100` в padded-цели и не учитывает их в знаменателе. Окна разной длины можно подавать в батч без утечки; causal-свёртки при этом не «видят» padding в валидных позициях.
+
+5. **Сэмплирование.** Температура применяется ровно один раз (в эталонном примере она делилась и в `generate`, и в `sample`), входные логиты не мутируются, `top_k` зажимается к размеру словаря, `top_p` считается по отсортированным вероятностям. Добавлены `temperature=0` (greedy), опциональный repetition penalty и поддержка батчевого промпта.
+
+6. **Состояние для потокового инференса.** В исходном контракте `states` содержал только GRU `h`; для точного стриминга этого мало. `ECRAState` хранит `h` и conv-кэши. `generate` остаётся базовым sliding-window без состояния; stateful forward — опциональный API для эффективного продолжения чанками.
+
+7. **Чекпоинт.** Сохраняются `model_config`, `model_state`, `val_loss`, `step`, `epoch`; CLI добавляет `tokenizer` и `train_config`. `load_model_from_checkpoint` собирает модель и загружает веса. Сохранение атомарное (`.tmp` + `os.replace`).
+
+8. **Токенизаторы.** В комплекте byte-level (V=256), char-level (словарь по корпусу) и собственный BPE (`ecra/bpe.py`, старт char-level → проходы `min_freq=60,min_len=2` и `min_freq=35,min_len=3`). Отдельная программа `train_bpe.py` / `ecra-train-bpe` токенизирует любой `.txt` и сразу обучает ECRA. Для собственного токенизатора достаточно передавать в модель id с `vocab_size`, равным размеру словаря.
+
+## Сохранённые версии моделей
+
+Лучшая версия на 23.12.2026 сохранена независимо от истории Studio:
+
+* `saved_models/ecra-datasetum-v3-3layer/` — `best.pt`, BPE-токенизатор, id корпуса, метрики, снимок задачи, `version.json` с SHA-256 и README;
+* `saved_models/ecra-datasetum-v3-3layer.zip` — тот же набор одним архивом.
+
+Модель: `d=64`, `n_layers=3`, 145 993 параметра, `best_val_loss=3.4325`, `test_loss=3.1767`, `test perplexity=23.97`. Удаление задачи `1359755aa3ab` в Studio или очистка `runs/web` эту копию не затрагивают.
+
+## Тесты
+
+```powershell
+# из корня проекта; в обычном окружении достаточно этой команды
+python -m unittest discover -s tests -t . -v
+```
+
+В текущем рабочем окружении torch установлен локально в `.deps` (это не исходники; каталог в `.gitignore`). Если запускаете здесь и Python не видит torch:
+
+```powershell
+$env:PYTHONPATH = "$PWD\.deps;$PWD"
+python -m unittest discover -s tests -t . -v
+```
+
+Покрыто (48 тестов, все проходят):
+
+* форма/тип `logits`, форма `h` и conv-кэшей, веса-связывание `head.weight is emb.weight` и после шага AdamW, round-trip `state_dict`;
+* точное число параметров для нескольких конфигураций; начальный CE ≈ `ln(V)`; dropout не влияет в `eval()`;
+* причинность: возмущение будущих токенов не меняет более ранние логиты, градиент из позиции `t` равен нулю по эмбеддингам позиций `> t`; causal conv совпадает с наивным левым padding;
+* потоковый chunked-forward совпадает с полным forward по логитам, `h` и кэшам, включая продолжение после полного прохода;
+* `split_contiguous`, `make_windows` (включая последнее полное окно), `pad_batch`; `sequence_loss` игнорирует padding, совпадает с ручным расчётом, `sum` масштабируется;
+* warmup/cosine на ключевых шагах, валидация `TrainConfig`;
+* обучение на синтетических данных: val loss падает, история валидации ведётся, чекпоинт загружается и даёт те же логиты, лучшие веса восстанавливаются в модель; early stopping при нулевом LR; отказ на окно длиннее `seq_len`;
+* сэмплирование (top-k/top-p/greedy, воспроизводимость, отсутствие мутации логитов), `generate` (длина, режим модели, длинный промпт → последние `seq_len`, батч, пустой вывод);
+* токенизаторы byte/char, round-trip Unicode/UTF-8, ошибки неизвестного символа;
+* end-to-end `main(["train", ...])` на маленьком char-корпусе → `best.pt`, `metrics.json`, затем `main(["generate", ...])`.
+* собственный BPE: старт char-level, два прохода по умолчанию, включительные `min_freq`/`min_len`, взвешенный подсчёт по чанкам, детерминированность, JSON round-trip, обратимость на Unicode, ошибки для неизвестного символа;
+* отдельная программа `train_bpe.py`: `.txt` → `tokenizer.json` + `tokenized_ids.json` → обучение → `best.pt` + `metrics.json`, а затем `ecra generate` из этого checkpoint.
+* ECRA Studio: реальный HTTP-сервер на порту 0 → `GET /` содержит `studio.html`; `POST /api/jobs` с текстом → живой снимок → статус `done`; проверяются BPE-статистика, 6 шагов обучения, история и test-метрики, скачивание всех четырёх артефактов (включая `PK`-сигнатуру `best.pt`), генерация из checkpoint, `409` при второй активной задаче, отмена и запуск новой задачи после неё, auto `seq_len`, валидация параметров и ошибки API.
+
+## Ограничения
+
+* Это реализация архитектуры и учебного цикла, а не заявление о достижении конкретного качества: гиперпараметры по умолчанию из спецификации рассчитаны на небольшие корпуса (единицы–сотни тысяч токенов), размер модели стоит подбирать по числу токенов и валидации.
+* Sliding-window генерация пересчитывает окно на каждый токен (O(seq_len) на токен); для инкрементального инференса используйте stateful forward с `ECRAState`.
+* GRU-ветка в пределах окна видит всю последовательность, свёрточная — ограничена receptive field (для ядер по умолчанию 32 токена на блок; с residual-путём — примерно `N·32`).
+* Потоковый state привязан к размеру батча и устройству; для нового промпта начинайте с `state=None` (либо сбрасывайте state вручную).

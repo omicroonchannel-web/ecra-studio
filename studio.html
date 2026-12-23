@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECRA Studio — BPE и живое обучение</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070c18;
+  --panel:#101a2f;
+  --panel-2:#0c1426;
+  --panel-3:#070f1e;
+  --line:#263654;
+  --line-soft:rgba(43,58,92,.45);
+  --text:#e6eef9;
+  --muted:#8fa3c0;
+  --accent:#6ee7b7;
+  --accent-2:#38bdf8;
+  --blue:#60a5fa;
+  --warn:#fbbf24;
+  --danger:#fb7185;
+  --mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Inter",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);line-height:1.45;
+  background:
+    radial-gradient(900px 500px at 12% -8%,rgba(56,189,248,.13),transparent 60%),
+    radial-gradient(800px 600px at 96% 2%,rgba(110,231,183,.10),transparent 60%),
+    radial-gradient(900px 700px at 50% 110%,rgba(96,165,250,.08),transparent 60%),
+    var(--bg);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;z-index:0;
+  background-image:linear-gradient(rgba(143,163,192,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,163,192,.06) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 70%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 70%);
+}
+.topbar,.layout,footer{position:relative;z-index:1}
+*{scrollbar-width:thin;scrollbar-color:#2c3f63 transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2c3f63;border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+button,input,select,textarea{font-family:inherit}
+.hidden{display:none !important}
+.muted{color:var(--muted)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.dropzone:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+.topbar{max-width:1340px;margin:0 auto;padding:28px 24px 12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:24px;color:#06101f;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 35px rgba(110,231,183,.26)}
+.eyebrow{font-size:10px;letter-spacing:.19em;color:var(--muted);font-weight:700}
+h1{font-size:25px;margin:0;letter-spacing:-.02em;line-height:1.15}
+h1 span{color:var(--accent)}
+.server-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(16,26,47,.78);padding:8px 14px;border-radius:999px;font-size:12.5px;color:var(--muted);backdrop-filter:blur(8px)}
+.server-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.server-pill.online .dot{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.server-pill.offline .dot{background:var(--danger)}
+
+.connection-banner{max-width:1340px;margin:4px auto 0;padding:12px 18px;border-radius:12px;border:1px solid rgba(251,113,133,.35);background:rgba(251,113,133,.09);color:#fecdd3;font-size:13px;position:relative;z-index:1}
+.layout{max-width:1340px;margin:0 auto;padding:12px 24px 40px;display:grid;grid-template-columns:392px minmax(0,1fr);gap:20px;align-items:start}
+.sidebar{display:flex;flex-direction:column;gap:16px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;padding-right:4px;padding-bottom:4px}
+.content{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+.card{background:linear-gradient(180deg,rgba(20,31,56,.95),rgba(13,22,40,.96));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 44px rgba(0,0,0,.22);min-width:0}
+.card-kicker{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--blue);font-weight:750;margin-bottom:3px}
+h2{font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:13px;margin:0;color:var(--text);font-weight:650}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-head h2{margin-bottom:0}
+.hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+
+.dropzone{border:1.5px dashed #3a4e77;border-radius:14px;padding:19px 14px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s,transform .18s;background:radial-gradient(260px 140px at 50% 0%,rgba(56,189,248,.10),transparent 70%),rgba(7,14,27,.55)}
+.dropzone:hover,.dropzone.dragover{border-color:var(--accent);background:radial-gradient(260px 140px at 50% 0%,rgba(110,231,183,.13),transparent 70%),rgba(8,18,31,.75)}
+.dropzone.dragover{transform:translateY(-1px)}
+.drop-icon{font-size:26px;line-height:1;color:var(--accent);margin-bottom:6px}
+.drop-title{font-weight:650;font-size:13.5px}
+.drop-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.drop-limit{font-size:10.5px;color:#647b9c;margin-top:8px;font-family:var(--mono)}
+.file-badge{display:flex;align-items:center;gap:10px;margin-top:11px;padding:10px;border:1px solid rgba(110,231,183,.24);border-radius:12px;background:rgba(110,231,183,.05)}
+.file-ico{font-family:var(--mono);font-size:9px;font-weight:800;color:#052016;background:var(--accent);border-radius:6px;padding:6px 7px;flex:none}
+.file-meta{display:flex;flex-direction:column;min-width:0;flex:1;font-size:11px;color:var(--muted)}
+.file-meta strong{font-size:12.5px;color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{border:1px solid var(--line);background:rgba(10,18,34,.7);color:var(--muted);border-radius:8px;width:28px;height:28px;min-width:28px;cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center;padding:0}
+.icon-btn:hover{color:var(--text);border-color:var(--blue)}
+
+.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted);min-width:0}
+.field>span{font-size:10.5px;letter-spacing:.02em}
+input,select,textarea{width:100%;background:#091324;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.35;outline:none;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:#35507c}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(96,165,250,.13)}
+input[type=number]{font-family:var(--mono);font-size:12px}
+textarea{resize:vertical;font-family:var(--mono);font-size:12px;line-height:1.5}
+.full{width:100%;margin-top:10px}
+.field-grid{display:grid;gap:9px;margin-top:9px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+details.advanced{margin:10px 0 4px;border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;background:rgba(7,14,27,.36)}
+details.advanced summary{cursor:pointer;font-size:11.5px;color:var(--muted);user-select:none}
+details.advanced summary:hover{color:var(--text)}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.preset-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 10px;font-size:10.5px;cursor:pointer;transition:.15s}
+.preset-btn:hover{color:var(--text);border-color:#3f5a88}
+.preset-btn.active{background:rgba(110,231,183,.12);border-color:rgba(110,231,183,.4);color:var(--accent)}
+.subcap{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#6880a2;font-weight:700;margin:15px 0 1px}
+.fixed-note{font-size:10.5px;color:#637b9e;line-height:1.5;margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line-soft)}
+.fixed-note code{font-family:var(--mono);color:#9db4d3}
+
+.rule-flow{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.rule-chip{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line-soft);border-radius:10px;background:rgba(7,14,27,.55)}
+.rule-step{width:22px;height:22px;border-radius:7px;background:rgba(96,165,250,.13);border:1px solid rgba(96,165,250,.28);display:grid;place-items:center;font-size:10px;color:#93c5fd;flex:none;font-family:var(--mono)}
+.rule-chip>div{min-width:0}
+.rule-chip b{font-size:11.5px;display:block;font-weight:600;font-family:var(--mono);overflow-wrap:anywhere}
+.rule-chip small{font-size:10px;color:var(--muted);display:block;margin-top:1px}
+.rule-arrow{display:none}
+
+.btn{width:100%;border:0;border-radius:12px;font-size:13.5px;font-weight:750;padding:12px 14px;cursor:pointer;transition:.18s;display:inline-flex;justify-content:center;align-items:center;gap:8px;margin-top:12px}
+.primary-btn{color:#04111e;background:linear-gradient(135deg,var(--accent),#38bdf8);box-shadow:0 8px 26px rgba(110,231,183,.18)}
+.primary-btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.primary-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
+.ghost-btn{color:#fecdd3;background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.3)}
+.ghost-btn:hover:not(:disabled){background:rgba(251,113,133,.14)}
+.ghost-btn:disabled{opacity:.5;cursor:default}
+.secondary-btn{width:auto;color:#d9f9ee;background:rgba(110,231,183,.11);border:1px solid rgba(110,231,183,.31);margin-top:4px;padding:10px 18px}
+.secondary-btn:hover:not(:disabled){background:rgba(110,231,183,.18)}
+.secondary-btn:disabled{opacity:.5;cursor:default}
+.form-error{margin-top:10px;padding:9px 11px;border-radius:9px;font-size:12px;color:#fecdd3;border:1px solid rgba(251,113,133,.3);background:rgba(251,113,133,.08);overflow-wrap:anywhere}
+.form-success{color:#a7f3d0;border-color:rgba(110,231,183,.25);background:rgba(110,231,183,.06)}
+
+.empty-state{min-height:480px;display:flex;flex-direction:column;justify-content:center;padding:40px 46px;background:radial-gradient(600px 300px at 50% 0%,rgba(56,189,248,.11),transparent 70%),linear-gradient(180deg,rgba(20,31,56,.92),rgba(11,20,38,.96))}
+.empty-glyph{font-family:var(--mono);font-size:15px;color:var(--accent);letter-spacing:.04em;margin-bottom:14px}
+.empty-state h2{font-size:27px;line-height:1.2;letter-spacing:-.03em;max-width:620px;margin-bottom:10px}
+.empty-state p{color:var(--muted);font-size:13.5px;max-width:620px;margin:0}
+.pipeline-preview{margin:27px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:660px;counter-reset:step}
+.pipeline-preview li{counter-increment:step;display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(7,14,27,.38)}
+.pipeline-preview li::before{content:counter(step);flex:none;width:23px;height:23px;border-radius:7px;display:grid;place-items:center;color:#93c5fd;background:rgba(96,165,250,.12);font-family:var(--mono);font-size:11px;border:1px solid rgba(96,165,250,.2)}
+.pipeline-preview b{display:block;font-size:13px;font-weight:650}
+.pipeline-preview span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:700;border:1px solid transparent;white-space:nowrap;letter-spacing:.01em}
+.badge.idle{color:var(--muted);background:rgba(143,163,192,.07);border-color:var(--line)}
+.badge.run{color:#93c5fd;background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.28)}
+.badge.ok{color:#6ee7b7;background:rgba(110,231,183,.09);border-color:rgba(110,231,183,.26)}
+.badge.warn{color:#fcd34d;background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.28)}
+.badge.err{color:#fda4af;background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.32)}
+
+.job-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.job-title-row h2{overflow-wrap:anywhere;margin-bottom:3px}
+.job-sub{font-size:11.5px;color:var(--muted);font-family:var(--mono);overflow-wrap:anywhere}
+.job-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.elapsed{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.phase-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0 13px}
+.phase-step{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#6f86a7;min-width:0}
+.phase-step span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phase-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:10.5px;flex:none;font-family:var(--mono);background:rgba(7,14,27,.5)}
+.phase-step[data-state=done]{color:var(--text)}
+.phase-step[data-state=done] .phase-dot{color:var(--accent);border-color:rgba(110,231,183,.55);background:rgba(110,231,183,.1)}
+.phase-step[data-state=active]{color:#dbeafe}
+.phase-step[data-state=active] .phase-dot{color:#bfdbfe;border-color:var(--blue);background:rgba(96,165,250,.16);box-shadow:0 0 0 4px rgba(96,165,250,.08);animation:pulse 1.6s ease-in-out infinite}
+.phase-step[data-state=error] .phase-dot{color:#fecdd3;border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.12)}
+.phase-step[data-state=stopped] .phase-dot{color:#fde68a;border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.1)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(96,165,250,.07)}50%{box-shadow:0 0 0 7px rgba(96,165,250,.02)}}
+.progress-track{height:8px;border-radius:99px;background:#081020;overflow:hidden;border:1px solid rgba(255,255,255,.035);position:relative}
+.progress-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .28s ease}
+.progress-fill.indeterminate{width:34% !important;animation:slidebar 1.35s ease-in-out infinite}
+@keyframes slidebar{0%{transform:translateX(-120%)}100%{transform:translateX(325%)}}
+.progress-caption{font-size:11.5px;color:var(--muted);margin-top:7px;font-family:var(--mono);overflow-wrap:anywhere}
+.job-error{margin-top:11px;padding:10px 12px;border-radius:10px;font-size:12.5px;color:#fecdd3;border:1px solid rgba(251,113,133,.32);background:rgba(251,113,133,.08);overflow-wrap:anywhere}
+
+.stat-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:11px 0 13px}
+.stat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.stat{background:rgba(7,14,27,.6);border:1px solid var(--line-soft);border-radius:11px;padding:9px 10px;min-width:0}
+.stat b{display:block;font-size:16.5px;line-height:1.25;letter-spacing:-.02em;font-family:var(--mono);font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat span{display:block;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stage-card{border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(7,14,27,.53);min-width:0}
+.stage-card.running{border-color:rgba(96,165,250,.52);background:rgba(96,165,250,.045);box-shadow:inset 0 0 0 1px rgba(96,165,250,.08)}
+.stage-card.done{border-color:rgba(110,231,183,.22)}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.stage-num{font-size:10px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.mini-badge{font-size:9.5px;padding:3px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.mini-badge.running{color:#93c5fd;border-color:rgba(96,165,250,.3);background:rgba(96,165,250,.08)}
+.mini-badge.done{color:var(--accent);border-color:rgba(110,231,183,.3);background:rgba(110,231,183,.07)}
+.stage-rule{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stage-rule code{font-family:var(--mono);font-size:10px;background:#0a1426;color:#a5b4fc;border-radius:5px;padding:2px 6px;border:1px solid rgba(96,165,250,.13);white-space:nowrap}
+.stage-metrics{display:flex;gap:14px;flex-wrap:wrap}
+.stage-metrics div{display:flex;flex-direction:column;min-width:52px}
+.stage-metrics strong{font-size:13.5px;font-family:var(--mono);font-weight:600;white-space:nowrap}
+.stage-metrics span{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.last-merge{margin-top:9px;font-size:10.5px;color:var(--muted);overflow-wrap:anywhere;line-height:1.45}
+.last-merge code{font-family:var(--mono);color:var(--accent);word-break:break-all}
+
+.preview-row{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
+.preview-label{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-top:4px;white-space:nowrap}
+.token-preview{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.tok{font-family:var(--mono);font-size:10.5px;background:#0a1426;border:1px solid var(--line-soft);border-radius:5px;padding:2px 5px;color:#a7f3d0;white-space:pre;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.splits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.split{border:1px solid var(--line-soft);border-radius:9px;padding:8px 10px;background:rgba(7,14,27,.36);font-size:11px;color:var(--muted);min-width:0}
+.split strong{display:block;font-size:11px;color:var(--text);font-weight:650;margin-bottom:2px;font-family:var(--mono)}
+
+.chart-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;gap:10px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;font-size:10.5px;color:var(--muted);flex-wrap:wrap}
+.legend .line{display:inline-block;width:18px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:5px}
+.legend .line.val{border-color:var(--warn);border-top-style:dashed}
+.chart-wrap{position:relative;height:285px;background:rgba(5,10,20,.5);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+#lossChart{display:block;width:100%;height:100%}
+.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;pointer-events:none}
+
+.test-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.test-strip .stat{border-color:rgba(110,231,183,.22);background:rgba(110,231,183,.04)}
+.test-strip .stat span{color:#82cdb5}
+.test-strip .stat b{color:#d9fff3}
+
+.table-wrap{margin-top:17px}
+.table-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.val-count{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line-soft);border-radius:99px;padding:1px 7px}
+.table-scroll{max-height:215px;overflow:auto;border:1px solid var(--line-soft);border-radius:11px;background:rgba(5,10,20,.38)}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{position:sticky;top:0;z-index:1;background:#0e192d;color:var(--muted);font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid rgba(43,58,92,.3);text-align:right;font-family:var(--mono);color:#d5e2f4;white-space:nowrap}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+tbody tr:hover{background:rgba(96,165,250,.05)}
+tbody tr:last-child td{border-bottom:0}
+tr.placeholder td{text-align:center;color:var(--muted);font-family:var(--sans);padding:18px 10px}
+.up{color:var(--accent)} .flat{color:#5e7491}
+
+.gen-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:11px 0 12px}
+.gen-output{margin:11px 0 0;background:#050b17;border:1px solid var(--line);border-radius:10px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d8f3e8;font-family:var(--mono);font-size:12px;line-height:1.65;max-height:260px;overflow:auto}
+.gen-meta{font-size:10.5px;color:var(--muted);margin-top:7px;font-family:var(--mono)}
+
+.two-col{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:16px;align-items:stretch}
+.artifact-list{display:flex;flex-direction:column;gap:7px}
+.artifact{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line-soft);border-radius:9px;padding:8px 10px;text-decoration:none;color:var(--text);background:rgba(7,14,27,.4);font-size:12px;transition:.15s}
+.artifact:hover{border-color:var(--blue);background:rgba(96,165,250,.06)}
+.artifact strong{font-weight:600;font-size:11.5px}
+.artifact small{color:var(--muted);font-size:10px;display:block;font-family:var(--mono);margin-top:2px}
+.artifact .dl{color:var(--accent);font-size:10.5px;white-space:nowrap}
+.logs{max-height:255px;min-height:150px;overflow:auto;font-family:var(--mono);font-size:10.5px;line-height:1.65;background:rgba(4,9,18,.58);border:1px solid var(--line-soft);border-radius:10px;padding:10px}
+.log-line{display:flex;gap:6px;align-items:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+.log-time{color:#586e8f;flex:none;font-variant-numeric:tabular-nums}
+.log-dot{flex:none;font-size:7px;line-height:1.95;color:#7f97bb}
+.log-line.ok .log-dot{color:var(--accent)}
+.log-line.warn .log-dot{color:var(--warn)}
+.log-line.error .log-dot{color:var(--danger)}
+.log-line.error .log-text{color:#fecdd3}
+.log-text{color:#c4d2e5}
+.log-line.ok .log-text{color:#cfeee2}
+.logs .muted{font-family:var(--sans);font-size:11.5px}
+
+footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:1100px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .two-col{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gen-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .topbar{padding:18px 14px 8px}
+  .layout{padding:10px 14px 30px}
+  footer{padding:0 14px 22px}
+  .connection-banner{margin:6px 14px 0}
+  .sidebar{grid-template-columns:1fr}
+  .card{padding:16px;border-radius:15px}
+  .empty-state{padding:28px 22px;min-height:380px}
+  .empty-state h2{font-size:22px}
+  .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage-grid{grid-template-columns:1fr}
+  .phase-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .test-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gen-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .preview-row{flex-direction:column;gap:5px}
+  .splits{grid-template-columns:1fr}
+  .job-status{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">E</div>
+    <div>
+      <div class="eyebrow">EXTREME CONV-RNN ARCHITECTURE</div>
+      <h1>ECRA <span>Studio</span></h1>
+    </div>
+  </div>
+  <div class="server-pill" id="serverPill"><span class="dot"></span><span id="serverStatus">подключение…</span></div>
+</header>
+<div id="connectionBanner" class="connection-banner hidden" role="alert"></div>
+
+<main class="layout">
+  <aside class="sidebar">
+    <section class="card upload-card">
+      <div class="card-kicker">шаг 1</div>
+      <h2>Корпус</h2>
+      <p class="hint">Любой текстовый файл. BPE-словарь, id и модель обучаются на нём с нуля.</p>
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Загрузить текстовый файл">
+        <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+        <div class="drop-icon">⇪</div>
+        <div class="drop-title">Перетащите .txt сюда</div>
+        <div class="drop-sub">или нажмите, чтобы выбрать файл</div>
+        <div class="drop-limit" id="uploadLimit">до 25 МБ</div>
+      </div>
+      <div id="fileBadge" class="file-badge hidden">
+        <span class="file-ico">TXT</span>
+        <span class="file-meta"><strong id="fileName">—</strong><span id="fileInfo">—</span></span>
+        <button type="button" class="icon-btn" id="clearFile" title="Убрать файл" aria-label="Убрать файл">×</button>
+      </div>
+      <label class="field full">
+        <span>Кодировка файла</span>
+        <select id="encoding">
+          <option value="utf-8">UTF-8</option>
+          <option value="cp1251">Windows-1251</option>
+          <option value="utf-16">UTF-16</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card settings-card" id="settingsCard">
+      <div class="card-kicker">шаг 2</div>
+      <div class="section-head">
+        <h2>Настройки</h2>
+        <div class="presets">
+          <button type="button" class="preset-btn active" id="presetFast" title="Маленькая быстрая модель для демонстрации процесса">Демо</button>
+          <button type="button" class="preset-btn" id="presetSpec" title="Гиперпараметры из спецификации">Спецификация</button>
+        </div>
+      </div>
+
+      <div class="rule-flow" aria-label="Схема BPE">
+        <div class="rule-chip"><span class="rule-step">0</span><div><b>char-level</b><small>стартовый словарь — символы корпуса</small></div></div>
+        <div class="rule-chip"><span class="rule-step">1</span><div><b id="ruleStage1">min_freq 60 · min_len 2</b><small>первый проход слияний</small></div></div>
+        <div class="rule-chip"><span class="rule-step">2</span><div><b id="ruleStage2">min_freq 35 · min_len 3</b><small>второй проход слияний</small></div></div>
+      </div>
+      <details class="advanced">
+        <summary>Параметры BPE-проходов</summary>
+        <div class="field-grid two">
+          <label class="field"><span>проход 1 · min_freq</span><input id="stage1MinFreq" type="number" min="1" step="1" value="60"></label>
+          <label class="field"><span>проход 1 · min_len</span><input id="stage1MinLen" type="number" min="1" step="1" value="2"></label>
+          <label class="field"><span>проход 2 · min_freq</span><input id="stage2MinFreq" type="number" min="1" step="1" value="35"></label>
+          <label class="field"><span>проход 2 · min_len</span><input id="stage2MinLen" type="number" min="1" step="1" value="3"></label>
+        </div>
+      </details>
+
+      <div class="subcap">Архитектура</div>
+      <div class="field-grid three">
+        <label class="field"><span>d — эмбеддинг</span><input id="d" type="number" min="8" max="256" step="8" value="32"></label>
+        <label class="field"><span>N слоёв</span><input id="layers" type="number" min="1" max="8" step="1" value="1"></label>
+        <label class="field"><span>dropout</span><input id="dropout" type="number" min="0" max="0.9" step="0.05" value="0.1"></label>
+      </div>
+      <div class="subcap">Обучение</div>
+      <div class="field-grid two">
+        <label class="field"><span>эпох</span><input id="epochs" type="number" min="1" max="2000" step="1" value="15"></label>
+        <label class="field"><span>batch size</span><input id="batchSize" type="number" min="1" max="512" step="1" value="32"></label>
+        <label class="field"><span>learning rate</span><input id="lr" type="number" min="0.0000001" max="0.1" step="0.0001" value="0.001"></label>
+        <label class="field"><span>warmup, шагов</span><input id="warmupSteps" type="number" min="0" step="1" value="10"></label>
+        <label class="field"><span>валидация каждые N шагов</span><input id="evalEvery" type="number" min="0" step="1" value="10"></label>
+        <label class="field"><span>patience, валидаций</span><input id="patience" type="number" min="1" step="1" value="5"></label>
+        <label class="field"><span>seed</span><input id="seed" type="text" value="42" inputmode="numeric" title="Целое число или random"></label>
+        <label class="field"><span>seq_len (число или auto)</span><input id="seqLen" type="text" value="auto" spellcheck="false" title="Длина окна в BPE-токенах; auto подбирает по размеру сплитов"></label>
+      </div>
+      <p class="fixed-note">Фиксировано из спецификации: ядра <code>3,5,9</code> · дилатации <code>1,2,4</code> · pw×2 · weight_decay <code>0.01</code> · grad_clip <code>1.0</code> · сплит 80/10/10.</p>
+
+      <button type="button" class="btn primary-btn" id="startBtn" disabled>▶ Токенизировать и обучить</button>
+      <button type="button" class="btn ghost-btn hidden" id="cancelBtn">■ Остановить</button>
+      <div id="formError" class="form-error hidden" role="alert"></div>
+    </section>
+  </aside>
+
+  <section class="content">
+    <div id="emptyState" class="card empty-state">
+      <div class="empty-glyph">char-level → (60, 2) → (35, 3) → ECRA</div>
+      <h2>Загрузите текст — конвейер оживёт прямо здесь</h2>
+      <p>Сервер локально обучит собственный BPE, закодирует корпус, обучит ECRA и будет отдавать телеметрию на каждом шаге. Никакие данные не покидают эту машину.</p>
+      <ol class="pipeline-preview">
+        <li><div><b>Собственный BPE</b><span>старт char-level → проход min_freq=60, min_len=2 → проход min_freq=35, min_len=3</span></div></li>
+        <li><div><b>Токенизация корпуса</b><span>словарь и merge-правила, split 80/10/10 по id, окна seq_len</span></div></li>
+        <li><div><b>Обучение ECRA</b><span>loss по шагам, val loss по валидациям, эпохи, LR, лучший checkpoint</span></div></li>
+        <li><div><b>Готовый результат</b><span>test-метрики, скачивание артефактов и проверка генерации</span></div></li>
+      </ol>
+    </div>
+
+    <div id="jobArea" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+      <section class="card job-head">
+        <div class="job-title-row">
+          <div>
+            <div class="card-kicker">задача</div>
+            <h2 id="jobFilename">—</h2>
+            <div class="job-sub" id="jobMeta">—</div>
+          </div>
+          <div class="job-status">
+            <span id="jobStatusBadge" class="badge idle">—</span>
+            <span class="elapsed" id="jobElapsed">0 с</span>
+          </div>
+        </div>
+        <div class="phase-steps" id="phaseSteps">
+          <div class="phase-step" data-state="pending"><span class="phase-dot">1</span><span>Файл загружен</span></div>
+          <div class="phase-step" data-state="pending"><span class="phase-dot">2</span><span>BPE-токенизация</span></div>
+          <div class="phase-step" data-state="pending"><span class="phase-dot">3</span><span>Обучение ECRA</span></div>
+          <div class="phase-step" data-state="pending"><span class="phase-dot">4</span><span>Готово</span></div>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="progress-caption" id="progressCaption">—</div>
+        <div id="jobError" class="job-error hidden" role="alert"></div>
+      </section>
+
+      <section class="card token-card">
+        <div class="card-head">
+          <div><div class="card-kicker">BPE</div><h2>Токенизация</h2></div>
+          <span id="tokenStatusBadge" class="badge idle">ожидает</span>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><b id="tokenStatCharacters">0</b><span>символов</span></div>
+          <div class="stat"><b id="tokenStatAlphabet">0</b><span>char-алфавит</span></div>
+          <div class="stat"><b id="tokenStatVocab">0</b><span>BPE-словарь</span></div>
+          <div class="stat"><b id="tokenStatTokens">0</b><span>токенов</span></div>
+          <div class="stat"><b id="tokenStatRatio">—</b><span>симв. / токен</span></div>
+        </div>
+        <div class="stage-grid" id="stageGrid"></div>
+        <div class="preview-row">
+          <span class="preview-label">первые токены</span>
+          <div class="token-preview" id="tokenPreview"><span class="muted">появятся после токенизации</span></div>
+        </div>
+        <div class="splits" id="splitsRow"></div>
+      </section>
+
+      <section class="card train-card">
+        <div class="card-head">
+          <div><div class="card-kicker">ECRA</div><h2>Обучение</h2></div>
+          <span id="trainStatusBadge" class="badge idle">ожидает</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><b id="statEpoch">—</b><span>эпоха</span></div>
+          <div class="stat"><b id="statStep">0 / —</b><span>шаг</span></div>
+          <div class="stat"><b id="statTrainLoss">—</b><span>train loss</span></div>
+          <div class="stat"><b id="statValLoss">—</b><span>val loss</span></div>
+          <div class="stat"><b id="statBest">—</b><span>best val</span></div>
+          <div class="stat"><b id="statLr">—</b><span>learning rate</span></div>
+        </div>
+        <div class="chart-head">
+          <h3>Кривая loss</h3>
+          <div class="legend">
+            <span><i class="line"></i>train — по шагам</span>
+            <span><i class="line val"></i>val — по валидациям</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="lossChart"></canvas>
+          <div id="chartEmpty" class="chart-empty">Кривая появится после первых шагов оптимизатора…</div>
+        </div>
+        <div id="testStrip" class="test-strip hidden">
+          <div class="stat"><b id="testLoss">—</b><span>test loss</span></div>
+          <div class="stat"><b id="testPpl">—</b><span>test perplexity</span></div>
+          <div class="stat"><b id="testBits">—</b><span>bits / token</span></div>
+          <div class="stat"><b id="testTokens">—</b><span>test-токенов</span></div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-head"><h3>Валидации</h3><span class="val-count" id="valCount">0</span></div>
+          <div class="table-scroll" id="historyScroll">
+            <table>
+              <thead><tr><th>эпоха</th><th>шаг</th><th>train loss</th><th>val loss</th><th>ppl</th><th>lr</th><th>best</th></tr></thead>
+              <tbody id="historyBody"><tr class="placeholder"><td colspan="7">Ещё не было валидаций</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card generation-card hidden" id="generationCard">
+        <div class="card-head">
+          <div><div class="card-kicker">playground</div><h2>Проверка генерации</h2></div>
+          <span class="badge ok">модель готова</span>
+        </div>
+        <label class="field full">
+          <span>Промпт (символы из алфавита обучения)</span>
+          <textarea id="genPrompt" rows="2" placeholder="Например, начало фразы из корпуса…"></textarea>
+        </label>
+        <div class="gen-controls">
+          <label class="field"><span>max_new_tokens</span><input id="genMaxTokens" type="number" min="1" max="1024" value="64"></label>
+          <label class="field"><span>temperature</span><input id="genTemperature" type="number" min="0" max="2" step="0.05" value="0.9"></label>
+          <label class="field"><span>top_k (0 = выкл)</span><input id="genTopK" type="number" min="0" step="1" value="40"></label>
+          <label class="field"><span>top_p</span><input id="genTopP" type="number" min="0.05" max="1" step="0.05" value="0.95"></label>
+          <label class="field"><span>repetition</span><input id="genRepetition" type="number" min="1" max="10" step="0.05" value="1"></label>
+          <label class="field"><span>seed</span><input id="genSeed" type="number" min="0" step="1" value="42"></label>
+        </div>
+        <button type="button" class="btn secondary-btn" id="genBtn">✦ Сгенерировать продолжение</button>
+        <div id="genError" class="form-error hidden" role="alert"></div>
+        <pre id="genOutput" class="gen-output hidden"></pre>
+        <div id="genMeta" class="gen-meta"></div>
+      </section>
+
+      <div class="two-col">
+        <section class="card artifacts-card">
+          <div class="card-head"><div><div class="card-kicker">download</div><h2>Артефакты</h2></div></div>
+          <div id="artifactsList" class="artifact-list"><span class="muted">Появятся после токенизации и обучения.</span></div>
+        </section>
+        <section class="card logs-card">
+          <div class="card-head">
+            <div><div class="card-kicker">stream</div><h2>Журнал</h2></div>
+            <button type="button" class="icon-btn" id="copyLogs" title="Скопировать журнал" aria-label="Скопировать журнал">⧉</button>
+          </div>
+          <div id="logs" class="logs" aria-live="polite"><span class="muted">Журнал пока пуст.</span></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>ECRA Studio · локальный сервер · данные не покидают машину</span>
+  <span>Char-level BPE → ECRA · Conv + GRU</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const ACTIVE = new Set(['queued', 'tokenizing', 'training']);
+  const TERMINAL = new Set(['done', 'error', 'cancelled']);
+  const STATUS_LABEL = {queued: 'в очереди', tokenizing: 'BPE-токенизация', training: 'обучение', done: 'готово', error: 'ошибка', cancelled: 'остановлено'};
+  const STATUS_KIND = {queued: 'idle', tokenizing: 'run', training: 'run', done: 'ok', error: 'err', cancelled: 'warn'};
+  const FIELD_MAP = {
+    seqLen: 'seq_len', d: 'd', layers: 'layers', dropout: 'dropout', epochs: 'epochs',
+    batchSize: 'batch_size', lr: 'lr', warmupSteps: 'warmup_steps', evalEvery: 'eval_every',
+    patience: 'patience', seed: 'seed', stage1MinFreq: 'stage1_min_freq', stage1MinLen: 'stage1_min_len',
+    stage2MinFreq: 'stage2_min_freq', stage2MinLen: 'stage2_min_len'
+  };
+  const PRESETS = {
+    fast: {seqLen: 'auto', d: 32, layers: 1, dropout: 0.10, epochs: 15, batchSize: 32, lr: 0.001, warmupSteps: 10, evalEvery: 10, patience: 5, seed: 42, stage1MinFreq: 60, stage1MinLen: 2, stage2MinFreq: 35, stage2MinLen: 3},
+    spec: {seqLen: '128', d: 64, layers: 2, dropout: 0.15, epochs: 200, batchSize: 32, lr: 0.0003, warmupSteps: 100, evalEvery: 100, patience: 15, seed: 42, stage1MinFreq: 60, stage1MinLen: 2, stage2MinFreq: 35, stage2MinLen: 3}
+  };
+  const ARTIFACT_LABELS = {
+    'tokenizer.json': 'BPE-токенизатор',
+    'tokenized_ids.json': 'ID токенизированного корпуса',
+    'best.pt': 'Чекпоинт ECRA (best val)',
+    'metrics.json': 'Метрики обучения'
+  };
+
+  const state = {
+    file: null,
+    jobId: null,
+    job: null,
+    pollTimer: null,
+    busy: false,
+    cancelRequested: false,
+    serverOnline: false,
+    health: null,
+    maxUploadBytes: 25 * 1024 * 1024,
+    logSig: '',
+    historySig: '',
+    artifactsSig: '',
+    genFor: null
+  };
+
+  // ------------------------------------------------------------- formatting
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+  }
+  function fmtInt(value) {
+    if (value == null || value === '' || Number.isNaN(Number(value))) return '—';
+    return Number(value).toLocaleString('ru-RU');
+  }
+  function fmt4(value) {
+    if (value == null || value === '') return '—';
+    const number = Number(value);
+    return Number.isFinite(number) ? number.toFixed(4) : '—';
+  }
+  function fmt2(value) {
+    if (value == null || value === '') return '—';
+    const number = Number(value);
+    return Number.isFinite(number) ? number.toFixed(2) : '—';
+  }
+  function fmtBytes(bytes) {
+    if (bytes == null) return '—';
+    const n = Number(bytes);
+    if (!Number.isFinite(n)) return '—';
+    if (n < 1024) return n + ' Б';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' КБ';
+    return (n / (1024 * 1024)).toFixed(2) + ' МБ';
+  }
+  function fmtDur(seconds) {
+    const s = Math.max(0, Number(seconds) || 0);
+    if (s < 60) return s.toFixed(1).replace('.', ',') + ' с';
+    const m = Math.floor(s / 60);
+    const rest = Math.round(s - m * 60);
+    return m + ' мин ' + rest + ' с';
+  }
+  function fmtTime(epochSeconds) {
+    try {
+      return new Date(epochSeconds * 1000).toLocaleTimeString('ru-RU', {hour12: false});
+    } catch (err) {
+      return '--:--:--';
+    }
+  }
+  function setBadge(el, text, kind) {
+    el.textContent = text;
+    el.className = 'badge ' + (kind || 'idle');
+  }
+
+  // --------------------------------------------------------------- messages
+  function showFormError(message) {
+    const el = $('formError');
+    el.textContent = message;
+    el.classList.remove('hidden');
+  }
+  function hideFormError() {
+    $('formError').classList.add('hidden');
+    $('formError').textContent = '';
+  }
+  function showConnectionBanner(message) {
+    const el = $('connectionBanner');
+    el.textContent = message;
+    el.classList.remove('hidden');
+  }
+  function hideConnectionBanner() {
+    $('connectionBanner').classList.add('hidden');
+  }
+  function setServerOnline(online) {
+    state.serverOnline = online;
+    const pill = $('serverPill');
+    pill.classList.toggle('online', online);
+    pill.classList.toggle('offline', !online);
+    if (online && state.health) {
+      $('serverStatus').textContent = 'сервер онлайн · ' + String(state.health.device || 'cpu').toUpperCase() + ' · torch ' + state.health.torch;
+      state.maxUploadBytes = Number(state.health.max_upload_bytes) || state.maxUploadBytes;
+      $('uploadLimit').textContent = 'до ' + state.health.max_upload_mb + ' МБ';
+      hideConnectionBanner();
+    } else if (!online) {
+      $('serverStatus').textContent = 'сервер недоступен';
+    }
+    updateStartButton();
+  }
+
+  // ------------------------------------------------------------ file upload
+  function updateStartButton() {
+    const active = state.job && ACTIVE.has(state.job.status);
+    $('startBtn').disabled = !state.file || state.busy || !!active || !state.serverOnline;
+    $('startBtn').textContent = state.busy ? 'Загрузка файла…' : '▶ Токенизировать и обучить';
+  }
+  function setFile(file) {
+    hideFormError();
+    if (!file) return;
+    if (file.size === 0) {
+      showFormError('Файл пуст. Выберите текстовый файл с данными.');
+      return;
+    }
+    if (file.size > state.maxUploadBytes) {
+      showFormError('Файл больше лимита ' + fmtBytes(state.maxUploadBytes) + '. Выберите файл поменьше.');
+      return;
+    }
+    state.file = file;
+    $('fileName').textContent = file.name;
+    $('fileInfo').textContent = fmtBytes(file.size) + ' · ' + (file.type || 'text/plain');
+    $('fileBadge').classList.remove('hidden');
+    $('dropzone').classList.add('has-file');
+    updateStartButton();
+  }
+  function clearFile() {
+    state.file = null;
+    $('fileInput').value = '';
+    $('fileBadge').classList.add('hidden');
+    $('dropzone').classList.remove('has-file');
+    hideFormError();
+    updateStartButton();
+  }
+  function applyPreset(name) {
+    const preset = PRESETS[name];
+    if (!preset) return;
+    Object.keys(preset).forEach((id) => {
+      const el = $(id);
+      if (el) el.value = String(preset[id]);
+    });
+    $('presetFast').classList.toggle('active', name === 'fast');
+    $('presetSpec').classList.toggle('active', name === 'spec');
+    updateRuleFlow();
+    hideFormError();
+  }
+  function updateRuleFlow() {
+    $('ruleStage1').textContent = 'min_freq ' + ($('stage1MinFreq').value || '—') + ' · min_len ' + ($('stage1MinLen').value || '—');
+    $('ruleStage2').textContent = 'min_freq ' + ($('stage2MinFreq').value || '—') + ' · min_len ' + ($('stage2MinLen').value || '—');
+  }
+  function buildQuery() {
+    const params = new URLSearchParams();
+    params.set('filename', state.file ? state.file.name : 'corpus.txt');
+    params.set('encoding', $('encoding').value);
+    Object.keys(FIELD_MAP).forEach((id) => {
+      const el = $(id);
+      if (el) params.set(FIELD_MAP[id], String(el.value).trim());
+    });
+    return params;
+  }
+  async function submitJob() {
+    if (!state.file || state.busy) return;
+    hideFormError();
+    state.busy = true;
+    updateStartButton();
+    try {
+      const response = await fetch('/api/jobs?' + buildQuery().toString(), {
+        method: 'POST',
+        headers: {'Content-Type': 'application/octet-stream'},
+        body: state.file
+      });
+      let data = {};
+      try { data = await response.json(); } catch (err) { data = {}; }
+      if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+      state.busy = false;
+      state.jobId = data.job_id;
+      state.job = null;
+      state.logSig = '';
+      state.historySig = '';
+      state.artifactsSig = '';
+      state.genFor = null;
+      state.cancelRequested = false;
+      resetGeneration();
+      startPolling(data.job_id);
+    } catch (err) {
+      state.busy = false;
+      showFormError('Не удалось запустить задачу: ' + err.message);
+      updateStartButton();
+    }
+  }
+
+  // ---------------------------------------------------------------- polling
+  function stopPolling() {
+    if (state.pollTimer) {
+      clearTimeout(state.pollTimer);
+      state.pollTimer = null;
+    }
+  }
+  function startPolling(jobId) {
+    stopPolling();
+    state.jobId = jobId;
+    const tick = async () => {
+      if (state.jobId !== jobId) return;
+      try {
+        const response = await fetch('/api/jobs/' + encodeURIComponent(jobId), {cache: 'no-store'});
+        let data = {};
+        try { data = await response.json(); } catch (err) { data = {}; }
+        if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+        if (state.jobId !== jobId) return;
+        if (!state.serverOnline) setServerOnline(true);
+        hideConnectionBanner();
+        renderJob(data);
+        if (TERMINAL.has(data.status)) {
+          state.pollTimer = null;
+          updateStartButton();
+          return;
+        }
+      } catch (err) {
+        if (state.jobId !== jobId) return;
+        showConnectionBanner('Связь с сервером потеряна: ' + err.message + '. Пробую переподключиться…');
+      }
+      if (state.jobId === jobId) state.pollTimer = setTimeout(tick, 450);
+    };
+    tick();
+  }
+  async function cancelJob() {
+    if (!state.jobId || state.cancelRequested) return;
+    state.cancelRequested = true;
+    updateCancelButton(state.job);
+    try {
+      const response = await fetch('/api/jobs/' + encodeURIComponent(state.jobId) + '/cancel', {method: 'POST'});
+      if (!response.ok) {
+        let data = {};
+        try { data = await response.json(); } catch (err) { data = {}; }
+        throw new Error(data.error || ('HTTP ' + response.status));
+      }
+    } catch (err) {
+      state.cancelRequested = false;
+      showFormError('Не удалось остановить задачу: ' + err.message);
+      updateCancelButton(state.job);
+    }
+  }
+  function updateCancelButton(job) {
+    const button = $('cancelBtn');
+    const active = job && ACTIVE.has(job.status);
+    button.classList.toggle('hidden', !active);
+    button.disabled = !active || state.cancelRequested;
+    button.textContent = state.cancelRequested ? 'Останавливаем…' : '■ Остановить';
+  }
+
+  // ---------------------------------------------------------------- rendering
+  function resetGeneration() {
+    $('genError').classList.add('hidden');
+    $('genError').textContent = '';
+    $('genOutput').classList.add('hidden');
+    $('genOutput').textContent = '';
+    $('genMeta').textContent = '';
+    $('genBtn').disabled = false;
+    $('genBtn').textContent = '✦ Сгенерировать продолжение';
+  }
+  function renderJob(snap) {
+    const isNew = !state.job || state.job.id !== snap.id;
+    if (isNew) {
+      state.logSig = '';
+      state.historySig = '';
+      state.artifactsSig = '';
+      state.genFor = null;
+      state.cancelRequested = false;
+      resetGeneration();
+    }
+    state.job = snap;
+    $('emptyState').classList.add('hidden');
+    $('jobArea').classList.remove('hidden');
+
+    const cfg = snap.config || {};
+    $('jobFilename').textContent = snap.filename || 'corpus.txt';
+    const seqLabel = cfg.seq_len_requested === 'auto' ? cfg.seq_len + ' (auto)' : String(cfg.seq_len);
+    $('jobMeta').textContent = (snap.device || 'cpu').toUpperCase() + ' · d=' + cfg.d + ' · layers=' + cfg.layers + ' · seq_len=' + seqLabel + ' · seed=' + (cfg.seed == null ? 'random' : cfg.seed);
+    setBadge($('jobStatusBadge'), STATUS_LABEL[snap.status] || snap.status, STATUS_KIND[snap.status] || 'idle');
+    $('jobElapsed').textContent = fmtDur(snap.elapsed_seconds);
+
+    renderPhases(snap);
+    renderProgress(snap);
+    if (snap.error) {
+      $('jobError').textContent = snap.error;
+      $('jobError').classList.remove('hidden');
+    } else {
+      $('jobError').classList.add('hidden');
+      $('jobError').textContent = '';
+    }
+
+    renderTokenization(snap);
+    renderTraining(snap);
+    renderLogs(snap);
+    renderArtifacts(snap);
+
+    const done = snap.status === 'done';
+    $('generationCard').classList.toggle('hidden', !done);
+    if (done && state.genFor !== snap.id) {
+      state.genFor = snap.id;
+      resetGeneration();
+    }
+    if (!done && state.genFor === snap.id) {
+      state.genFor = null;
+      resetGeneration();
+    }
+    updateCancelButton(snap);
+    updateStartButton();
+  }
+
+  function renderPhases(snap) {
+    const steps = Array.from($('phaseSteps').querySelectorAll('.phase-step'));
+    const tok = snap.tokenization || {};
+    const tokenDone = (tok.tokens || 0) > 0 && (tok.stages || []).every((s) => s.status === 'done');
+    let states = ['pending', 'pending', 'pending', 'pending'];
+    if (snap.status === 'queued') {
+      states = ['done', 'pending', 'pending', 'pending'];
+    } else if (snap.status === 'tokenizing') {
+      states = ['done', 'active', 'pending', 'pending'];
+    } else if (snap.status === 'training') {
+      states = ['done', 'done', 'active', 'pending'];
+    } else if (snap.status === 'done') {
+      states = ['done', 'done', 'done', 'done'];
+    } else if (snap.status === 'cancelled') {
+      states = ['done', tokenDone ? 'done' : 'stopped', (snap.training && snap.training.step > 0) ? 'stopped' : 'pending', 'stopped'];
+    } else if (snap.status === 'error') {
+      states = ['done', tokenDone ? 'done' : 'error', (snap.training && snap.training.step > 0) ? 'error' : 'pending', 'error'];
+    }
+    steps.forEach((step, index) => {
+      const st = states[index];
+      step.dataset.state = st;
+      const dot = step.querySelector('.phase-dot');
+      if (dot) dot.textContent = st === 'done' ? '✓' : st === 'error' ? '!' : st === 'stopped' ? '■' : String(index + 1);
+    });
+  }
+  function renderProgress(snap) {
+    const fill = $('progressFill');
+    const caption = $('progressCaption');
+    const t = snap.training || {};
+    let pct = 0;
+    let text = '';
+    fill.classList.remove('indeterminate');
+    if (snap.status === 'queued') {
+      pct = 0;
+      text = 'задача в очереди…';
+    } else if (snap.status === 'tokenizing') {
+      fill.classList.add('indeterminate');
+      const stages = (snap.tokenization && snap.tokenization.stages) || [];
+      const running = stages.find((s) => s.status === 'running');
+      const tok = snap.tokenization || {};
+      if (tok.tokens > 0) text = 'BPE готов · подготовка сплитов и окон…';
+      else if (running) text = 'BPE · проход ' + running.stage + ' (min_freq=' + running.min_freq + ', min_len=' + running.min_len + ') · merges ' + (running.merges || 0);
+      else text = 'BPE · старт с char-level…';
+    } else if (snap.status === 'training') {
+      const total = t.total_steps || 0;
+      pct = total ? Math.min(99.5, (t.step || 0) / total * 100) : 0;
+      const epochPart = t.epoch == null ? '' : ' · эпоха ' + (t.epoch + 1) + ' из ' + t.epochs;
+      text = 'обучение ECRA · шаг ' + fmtInt(t.step || 0) + ' из ' + (total ? fmtInt(total) : '—') + epochPart;
+    } else if (snap.status === 'done') {
+      pct = 100;
+      text = 'готово · лучший val loss ' + fmt4(t.best_val_loss) + ' на шаге ' + (t.best_step == null ? '—' : t.best_step);
+    } else if (snap.status === 'cancelled') {
+      pct = t.total_steps ? Math.min(100, (t.step || 0) / t.total_steps * 100) : 0;
+      text = 'остановлено · шаг ' + fmtInt(t.step || 0) + ' из ' + (t.total_steps ? fmtInt(t.total_steps) : '—');
+    } else if (snap.status === 'error') {
+      pct = t.total_steps ? Math.min(100, (t.step || 0) / t.total_steps * 100) : 0;
+      text = 'ошибка · см. сообщение и журнал ниже';
+    }
+    if (fill.classList.contains('indeterminate')) {
+      fill.style.width = '';
+    } else {
+      fill.style.width = pct.toFixed(2) + '%';
+    }
+    caption.textContent = text;
+  }
+
+  function renderTokenization(snap) {
+    const tok = snap.tokenization || {};
+    $('tokenStatCharacters').textContent = fmtInt(tok.characters || 0);
+    $('tokenStatAlphabet').textContent = fmtInt(tok.char_alphabet || 0);
+    $('tokenStatVocab').textContent = fmtInt(tok.vocab_size || 0);
+    $('tokenStatTokens').textContent = fmtInt(tok.tokens || 0);
+    $('tokenStatRatio').textContent = tok.chars_per_token ? Number(tok.chars_per_token).toFixed(2) : '—';
+
+    let kind = 'idle';
+    let label = 'ожидает';
+    if (snap.status === 'tokenizing') {
+      kind = 'run';
+      label = tok.tokens > 0 ? 'готово' : 'идёт';
+    } else if ((snap.status === 'training' || snap.status === 'done') && tok.tokens > 0) {
+      kind = 'ok';
+      label = 'готово';
+    } else if (snap.status === 'cancelled' && tok.tokens > 0) {
+      kind = 'ok';
+      label = 'готово';
+    } else if (snap.status === 'cancelled') {
+      kind = 'warn';
+      label = 'остановлено';
+    } else if (snap.status === 'error') {
+      kind = 'err';
+      label = tok.tokens > 0 ? 'готово' : 'ошибка';
+    } else if (snap.status === 'training' || snap.status === 'done') {
+      kind = 'err';
+      label = '—';
+    }
+    setBadge($('tokenStatusBadge'), label, kind);
+
+    const stages = tok.stages || [];
+    const stageNames = {pending: 'ожидает', running: 'идёт', done: 'готово'};
+    $('stageGrid').innerHTML = stages.map((st) => {
+      const status = st.status || 'pending';
+      const before = st.vocab_before == null ? '—' : st.vocab_before;
+      const after = st.vocab_after == null ? '—' : st.vocab_after;
+      const last = st.last_merge == null ? '' : '<div class="last-merge">последний merge: <code>' + esc(JSON.stringify(st.last_merge)) + '</code> × ' + esc(fmtInt(st.last_count)) + '</div>';
+      return '<div class="stage-card ' + esc(status) + '">' +
+        '<div class="stage-top"><span class="stage-num">проход ' + esc(st.stage) + '</span><span class="mini-badge ' + esc(status) + '">' + esc(stageNames[status] || status) + '</span></div>' +
+        '<div class="stage-rule"><code>min_freq=' + esc(st.min_freq) + '</code><code>min_len=' + esc(st.min_len) + '</code></div>' +
+        '<div class="stage-metrics">' +
+          '<div><strong>' + esc(fmtInt(st.merges || 0)) + '</strong><span>merges</span></div>' +
+          '<div><strong>' + esc(before) + ' → ' + esc(after) + '</strong><span>словарь</span></div>' +
+          '<div><strong>+' + esc(fmtInt(st.added_tokens || 0)) + '</strong><span>токенов</span></div>' +
+        '</div>' + last + '</div>';
+    }).join('');
+
+    const preview = tok.preview_tokens || [];
+    if (preview.length) {
+      $('tokenPreview').innerHTML = preview.map((token) => '<span class="tok" title="токен BPE">' + esc(JSON.stringify(token)) + '</span>').join('');
+    } else {
+      $('tokenPreview').innerHTML = '<span class="muted">появятся после токенизации</span>';
+    }
+
+    const splits = tok.splits || {};
+    const splitMeta = [['train', 'train'], ['val', 'val'], ['test', 'test']];
+    $('splitsRow').innerHTML = splitMeta.map(([key, labelText]) => {
+      const part = splits[key];
+      const detail = part ? (fmtInt(part.tokens) + ' токенов · ' + fmtInt(part.windows) + ' окон') : '—';
+      return '<div class="split"><strong>' + labelText + '</strong>' + detail + '</div>';
+    }).join('');
+  }
+
+  function renderTraining(snap) {
+    const t = snap.training || {};
+    let kind = 'idle';
+    let label = 'ожидает';
+    if (snap.status === 'training') { kind = 'run'; label = 'идёт'; }
+    else if (snap.status === 'done') { kind = 'ok'; label = 'готово'; }
+    else if (snap.status === 'cancelled') { kind = 'warn'; label = 'остановлено'; }
+    else if (snap.status === 'error') { kind = 'err'; label = 'ошибка'; }
+    else if (snap.status === 'queued') { kind = 'idle'; label = 'в очереди'; }
+    setBadge($('trainStatusBadge'), label, kind);
+
+    $('statEpoch').textContent = t.epoch == null ? '—' : ((t.epoch + 1) + ' / ' + (t.epochs == null ? '—' : t.epochs));
+    $('statStep').textContent = fmtInt(t.step || 0) + ' / ' + (t.total_steps ? fmtInt(t.total_steps) : '—');
+    $('statTrainLoss').textContent = fmt4(t.train_loss);
+    $('statValLoss').textContent = fmt4(t.val_loss);
+    $('statBest').textContent = fmt4(t.best_val_loss);
+    $('statLr').textContent = (t.lr == null || !Number.isFinite(Number(t.lr))) ? '—' : Number(t.lr).toExponential(2);
+
+    const test = t.test;
+    if (test && Object.keys(test).length) {
+      $('testStrip').classList.remove('hidden');
+      $('testLoss').textContent = fmt4(test.loss);
+      $('testPpl').textContent = fmt2(test.perplexity);
+      $('testBits').textContent = fmt4(test.bits_per_token);
+      $('testTokens').textContent = fmtInt(test.tokens);
+    } else {
+      $('testStrip').classList.add('hidden');
+    }
+
+    drawLossChart(t.step_history || [], t.history || [], t.total_steps || 0);
+
+    const hist = t.history || [];
+    const last = hist.length ? hist[hist.length - 1] : null;
+    const sig = hist.length + '|' + (last ? last.step + '|' + last.val_loss : '');
+    if (sig !== state.historySig) {
+      state.historySig = sig;
+      $('valCount').textContent = String(hist.length);
+      if (hist.length) {
+        $('historyBody').innerHTML = hist.map((r) =>
+          '<tr><td>' + esc(r.epoch + 1) + '</td><td>' + esc(r.step) + '</td><td>' + esc(fmt4(r.train_loss)) + '</td><td>' + esc(fmt4(r.val_loss)) + '</td><td>' + esc(fmt2(r.val_perplexity)) + '</td><td>' + esc(Number(r.lr).toExponential(2)) + '</td><td>' + (r.improved ? '<span class="up">↑</span>' : '<span class="flat">·</span>') + '</td></tr>'
+        ).join('');
+      } else {
+        $('historyBody').innerHTML = '<tr class="placeholder"><td colspan="7">Ещё не было валидаций</td></tr>';
+      }
+      const scroll = $('historyScroll');
+      scroll.scrollTop = scroll.scrollHeight;
+    }
+  }
+
+  function drawLossChart(stepHistory, history, totalSteps) {
+    const canvas = $('lossChart');
+    if (!canvas || !canvas.getContext) return;
+    const wrap = canvas.parentElement;
+    const rect = wrap.getBoundingClientRect();
+    const w = Math.max(280, Math.round(rect.width || 640));
+    const h = Math.max(180, Math.round(rect.height || 285));
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const train = (stepHistory || []).filter((p) => p && Number.isFinite(Number(p.loss))).map((p) => ({x: Number(p.step), y: Number(p.loss)}));
+    const val = (history || []).filter((p) => p && Number.isFinite(Number(p.val_loss))).map((p) => ({x: Number(p.step), y: Number(p.val_loss)}));
+    $('chartEmpty').classList.toggle('hidden', train.length + val.length > 0);
+    if (!train.length && !val.length) return;
+
+    const pad = {left: 52, right: 16, top: 17, bottom: 31};
+    const plotW = w - pad.left - pad.right;
+    const plotH = h - pad.top - pad.bottom;
+    const maxStep = Math.max(1, Number(totalSteps) || 0, ...train.map((p) => p.x), ...val.map((p) => p.x));
+    let ys = train.concat(val).map((p) => p.y).filter((v) => Number.isFinite(v));
+    let minY = Math.min.apply(null, ys);
+    let maxY = Math.max.apply(null, ys);
+    if (maxY - minY < 1e-6) { maxY += 0.5; minY -= 0.5; }
+    else { const padY = (maxY - minY) * 0.08; minY -= padY; maxY += padY; }
+    if (minY < 0) minY = 0;
+    if (maxY <= minY) maxY = minY + 0.1;
+    const X = (x) => pad.left + (x / maxStep) * plotW;
+    const Y = (y) => pad.top + (1 - (y - minY) / (maxY - minY)) * plotH;
+
+    ctx.font = '11px ui-monospace, Consolas, monospace';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++) {
+      const value = minY + (maxY - minY) * i / 4;
+      const yy = Y(value);
+      ctx.strokeStyle = 'rgba(143,163,192,0.13)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, yy);
+      ctx.lineTo(w - pad.right, yy);
+      ctx.stroke();
+      ctx.fillStyle = '#8094b2';
+      ctx.fillText(value.toFixed(3), pad.left - 8, yy);
+    }
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let i = 0; i <= 4; i++) {
+      const value = Math.round(maxStep * i / 4);
+      ctx.fillStyle = '#8094b2';
+      ctx.fillText(String(value), X(value), pad.top + plotH + 8);
+    }
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#8094b2';
+    ctx.fillText('loss', pad.left, 3);
+
+    if (train.length) {
+      ctx.beginPath();
+      ctx.moveTo(X(train[0].x), pad.top + plotH);
+      train.forEach((p) => ctx.lineTo(X(p.x), Y(p.y)));
+      ctx.lineTo(X(train[train.length - 1].x), pad.top + plotH);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+      grad.addColorStop(0, 'rgba(110,231,183,0.23)');
+      grad.addColorStop(1, 'rgba(110,231,183,0.0)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      train.forEach((p, i) => i ? ctx.lineTo(X(p.x), Y(p.y)) : ctx.moveTo(X(p.x), Y(p.y)));
+      ctx.strokeStyle = '#6ee7b7';
+      ctx.lineWidth = 2;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      if (train.length === 1) {
+        ctx.beginPath();
+        ctx.arc(X(train[0].x), Y(train[0].y), 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#6ee7b7';
+        ctx.fill();
+      }
+    }
+    if (val.length) {
+      ctx.beginPath();
+      val.forEach((p, i) => i ? ctx.lineTo(X(p.x), Y(p.y)) : ctx.moveTo(X(p.x), Y(p.y)));
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      val.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(X(p.x), Y(p.y), 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fill();
+        ctx.strokeStyle = '#0c1528';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+    }
+  }
+
+  function renderLogs(snap) {
+    const logs = snap.logs || [];
+    const last = logs.length ? logs[logs.length - 1] : null;
+    const sig = logs.length + '|' + (last ? last.time + '|' + last.text : '');
+    if (sig === state.logSig) return;
+    state.logSig = sig;
+    if (!logs.length) {
+      $('logs').innerHTML = '<span class="muted">Журнал пока пуст.</span>';
+      return;
+    }
+    $('logs').innerHTML = logs.map((entry) =>
+      '<div class="log-line ' + esc(entry.level || 'info') + '"><span class="log-time">' + esc(fmtTime(entry.time)) + '</span><span class="log-dot">●</span><span class="log-text">' + esc(entry.text) + '</span></div>'
+    ).join('');
+    const el = $('logs');
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function renderArtifacts(snap) {
+    const artifacts = snap.artifacts || [];
+    const sig = artifacts.map((a) => a.name + ':' + a.size).join('|');
+    if (sig === state.artifactsSig) return;
+    state.artifactsSig = sig;
+    if (!artifacts.length) {
+      $('artifactsList').innerHTML = '<span class="muted">Появятся после токенизации и обучения.</span>';
+      return;
+    }
+    $('artifactsList').innerHTML = artifacts.map((a) =>
+      '<a class="artifact" href="' + esc(a.url) + '" download><span><strong>' + esc(ARTIFACT_LABELS[a.name] || a.name) + '</strong><small>' + esc(a.name) + (a.size != null ? ' · ' + esc(fmtBytes(a.size)) : '') + '</small></span><span class="dl">скачать ↓</span></a>'
+    ).join('');
+  }
+
+  // -------------------------------------------------------------- generation
+  async function runGeneration() {
+    const job = state.job;
+    if (!job || job.status !== 'done') return;
+    const prompt = $('genPrompt').value;
+    if (!prompt) {
+      showGenError('Введите промпт.');
+      return;
+    }
+    $('genError').classList.add('hidden');
+    $('genBtn').disabled = true;
+    $('genBtn').textContent = 'Генерация…';
+    const payload = {
+      prompt: prompt,
+      max_new_tokens: Number($('genMaxTokens').value),
+      temperature: Number($('genTemperature').value),
+      top_k: Number($('genTopK').value),
+      top_p: Number($('genTopP').value),
+      repetition_penalty: Number($('genRepetition').value),
+      seed: Number($('genSeed').value)
+    };
+    try {
+      const response = await fetch('/api/jobs/' + encodeURIComponent(job.id) + '/generate', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      let data = {};
+      try { data = await response.json(); } catch (err) { data = {}; }
+      if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+      $('genOutput').textContent = data.text;
+      $('genOutput').classList.remove('hidden');
+      $('genMeta').textContent = 'промпт: ' + data.prompt_tokens + ' токенов → +' + data.new_tokens + ' новых · всего ' + data.full_tokens + ' токенов';
+    } catch (err) {
+      showGenError(err.message);
+    } finally {
+      $('genBtn').disabled = false;
+      $('genBtn').textContent = '✦ Сгенерировать продолжение';
+    }
+  }
+  function showGenError(message) {
+    $('genError').textContent = message;
+    $('genError').classList.remove('hidden');
+  }
+
+  // --------------------------------------------------------------- event wiring
+  function wireEvents() {
+    const dropzone = $('dropzone');
+    const fileInput = $('fileInput');
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        fileInput.click();
+      }
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files.length) setFile(fileInput.files[0]);
+      fileInput.value = '';
+    });
+    ['dragenter', 'dragover'].forEach((name) => dropzone.addEventListener(name, (event) => {
+      event.preventDefault();
+      dropzone.classList.add('dragover');
+    }));
+    ['dragleave', 'dragend'].forEach((name) => dropzone.addEventListener(name, (event) => {
+      event.preventDefault();
+      dropzone.classList.remove('dragover');
+    }));
+    dropzone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length) setFile(event.dataTransfer.files[0]);
+    });
+    document.addEventListener('dragover', (event) => { if (event.dataTransfer && Array.from(event.dataTransfer.types || []).includes('Files')) event.preventDefault(); });
+    document.addEventListener('drop', (event) => { if (event.dataTransfer && Array.from(event.dataTransfer.types || []).includes('Files')) event.preventDefault(); });
+    $('clearFile').addEventListener('click', clearFile);
+    $('startBtn').addEventListener('click', submitJob);
+    $('cancelBtn').addEventListener('click', cancelJob);
+    $('genBtn').addEventListener('click', runGeneration);
+    $('presetFast').addEventListener('click', () => applyPreset('fast'));
+    $('presetSpec').addEventListener('click', () => applyPreset('spec'));
+    $('copyLogs').addEventListener('click', async () => {
+      if (!state.job || !state.job.logs) return;
+      const text = state.job.logs.map((entry) => '[' + fmtTime(entry.time) + '] ' + entry.text).join('\n');
+      const button = $('copyLogs');
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = '✓';
+        setTimeout(() => { button.textContent = '⧉'; }, 1200);
+      } catch (err) { /* clipboard may be unavailable on http / permissions */ }
+    });
+    Array.from(document.querySelectorAll('#settingsCard input')).forEach((input) => {
+      input.addEventListener('input', () => {
+        Array.from(document.querySelectorAll('.preset-btn')).forEach((button) => button.classList.remove('active'));
+        updateRuleFlow();
+      });
+    });
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (state.job) {
+          const t = state.job.training || {};
+          drawLossChart(t.step_history || [], t.history || [], t.total_steps || 0);
+        }
+      }, 120);
+    });
+  }
+
+  async function connectToServer() {
+    try {
+      const healthResponse = await fetch('/api/health', {cache: 'no-store'});
+      if (!healthResponse.ok) throw new Error('HTTP ' + healthResponse.status);
+      state.health = await healthResponse.json();
+      setServerOnline(true);
+      const jobsResponse = await fetch('/api/jobs', {cache: 'no-store'});
+      if (!jobsResponse.ok) throw new Error('HTTP ' + jobsResponse.status);
+      const jobsData = await jobsResponse.json();
+      if (jobsData.jobs && jobsData.jobs.length && !state.jobId) {
+        state.jobId = jobsData.jobs[0].id;
+        startPolling(state.jobId);
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  async function boot() {
+    wireEvents();
+    updateRuleFlow();
+    updateStartButton();
+    if (window.location.protocol === 'file:') {
+      const target = 'http://127.0.0.1:8765/';
+      state.serverOnline = false;
+      setServerOnline(false);
+      showConnectionBanner('Страница открыта как файл. Нужно открыть её через локальный сервер: ' + target + ' — перенаправляю… Если сервер не запущен: python serve_studio.py');
+      setTimeout(() => { window.location.href = target; }, 700);
+      return;
+    }
+    if (await connectToServer()) return;
+    state.serverOnline = false;
+    setServerOnline(false);
+    showConnectionBanner('Сервер не отвечает. Запустите в терминале «python serve_studio.py» (из корня проекта). Страница будет пытаться подключиться автоматически…');
+    const retry = async () => {
+      if (state.serverOnline) return;
+      if (await connectToServer()) return;
+      setTimeout(retry, 2000);
+    };
+    setTimeout(retry, 2000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
