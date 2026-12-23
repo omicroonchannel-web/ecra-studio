@@ -1,0 +1,94 @@
+{
+  "teacher": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_models": 5,
+    "val_loss": 3.0288857630589145,
+    "val_perplexity": 20.674183811544662,
+    "test_loss": 2.8504656522426886,
+    "test_perplexity": 17.295833809516015,
+    "test_bits_per_token": 4.112352660714851
+  },
+  "initialized_from": "saved_models/RetirBas-0.8/C/best.pt",
+  "note": "Выбран финальный этап 6; на каждом этапе лучший checkpoint выбран по val loss.",
+  "stages": [
+    {
+      "slug": "pilot_lr1e4",
+      "label": "1. soft-only, lr 1e-4, 80 эпох",
+      "init": "saved_models\\RetirBas-0.8\\C\\best.pt",
+      "lr": 0.0001,
+      "epochs": 80,
+      "alpha": 1.0,
+      "best_epoch": 80,
+      "val_loss": 3.2024030138322552,
+      "test_loss": 2.999383194776434,
+      "test_perplexity": 20.07315187906793
+    },
+    {
+      "slug": "cont_lr1e4",
+      "label": "2. продолжение soft-only, lr 1e-4, 120 эпох",
+      "init": "runs\\distill\\pilot_lr1e4\\best.pt",
+      "lr": 0.0001,
+      "epochs": 120,
+      "alpha": 1.0,
+      "best_epoch": 101,
+      "val_loss": 3.183355651100253,
+      "test_loss": 2.9885322562218786,
+      "test_perplexity": 19.856516813920884
+    },
+    {
+      "slug": "pilot_lr3e4",
+      "label": "3. soft-only, lr 3e-4, 120 эпох",
+      "init": "saved_models\\RetirBas-0.8\\C\\best.pt",
+      "lr": 0.0003,
+      "epochs": 120,
+      "alpha": 1.0,
+      "best_epoch": 97,
+      "val_loss": 3.1784934353908887,
+      "test_loss": 2.984611451156496,
+      "test_perplexity": 19.778815707202114
+    },
+    {
+      "slug": "alpha08_lr3e4",
+      "label": "4. alpha=0.8, lr 3e-4, 120 эпох",
+      "init": "saved_models\\RetirBas-0.8\\C\\best.pt",
+      "lr": 0.0003,
+      "epochs": 120,
+      "alpha": 0.8,
+      "best_epoch": 119,
+      "val_loss": 3.1523940061691507,
+      "test_loss": 2.9598167599655514,
+      "test_perplexity": 19.294435918456838
+    },
+    {
+      "slug": "alpha06_lr3e4",
+      "label": "5. alpha=0.6, lr 3e-4, 120 эпох",
+      "init": "saved_models\\RetirBas-0.8\\C\\best.pt",
+      "lr": 0.0003,
+      "epochs": 120,
+      "alpha": 0.6,
+      "best_epoch": 116,
+      "val_loss": 3.1605124371660573,
+      "test_loss": 2.963548623804837,
+      "test_perplexity": 19.366574648397346
+    },
+    {
+      "slug": "alpha08_cont",
+      "label": "6. продолжение alpha=0.8, lr 1e-4, 80 эпох (финал)",
+      "init": "runs\\distill\\alpha08_lr3e4\\best.pt",
+      "lr": 0.0001,
+      "epochs": 80,
+      "alpha": 0.8,
+      "best_epoch": 69,
+      "val_loss": 3.143423966535433,
+      "test_loss": 2.950554245904809,
+      "test_perplexity": 19.11654605995007
+    }
+  ],
+  "selected_stage": "alpha08_cont"
+}

@@ -1,0 +1,145 @@
+{
+  "name": "RetirBas 0.9",
+  "slug": "RetirBas-0.9",
+  "source": "distillation of RetirBas 0.8 ensemble",
+  "model_config": {
+    "vocab_size": 266,
+    "d": 64,
+    "n_layers": 1,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "parameter_count": 60099,
+  "training": {
+    "method": "ensemble KD",
+    "init": "RetirBas 0.8 C (seed 45)",
+    "alpha_soft": 0.8,
+    "temperature": 1.0,
+    "final_stage_lr": 0.0001,
+    "final_stage_epochs": 80,
+    "final_stage_best_epoch": 69,
+    "final_stage_optimizer_steps": 480,
+    "best_val_loss": 3.143423966535433,
+    "test": {
+      "loss": 2.950554245904809,
+      "perplexity": 19.11654605995007,
+      "bits_per_token": 4.256749978440743,
+      "tokens": 3556
+    },
+    "pipeline": [
+      {
+        "slug": "pilot_lr1e4",
+        "label": "1. soft-only, lr 1e-4, 80 эпох",
+        "init": "saved_models\\RetirBas-0.8\\C\\best.pt",
+        "lr": 0.0001,
+        "epochs": 80,
+        "alpha": 1.0,
+        "best_epoch": 80,
+        "val_loss": 3.2024030138322552,
+        "test_loss": 2.999383194776434,
+        "test_perplexity": 20.07315187906793
+      },
+      {
+        "slug": "cont_lr1e4",
+        "label": "2. продолжение soft-only, lr 1e-4, 120 эпох",
+        "init": "runs\\distill\\pilot_lr1e4\\best.pt",
+        "lr": 0.0001,
+        "epochs": 120,
+        "alpha": 1.0,
+        "best_epoch": 101,
+        "val_loss": 3.183355651100253,
+        "test_loss": 2.9885322562218786,
+        "test_perplexity": 19.856516813920884
+      },
+      {
+        "slug": "pilot_lr3e4",
+        "label": "3. soft-only, lr 3e-4, 120 эпох",
+        "init": "saved_models\\RetirBas-0.8\\C\\best.pt",
+        "lr": 0.0003,
+        "epochs": 120,
+        "alpha": 1.0,
+        "best_epoch": 97,
+        "val_loss": 3.1784934353908887,
+        "test_loss": 2.984611451156496,
+        "test_perplexity": 19.778815707202114
+      },
+      {
+        "slug": "alpha08_lr3e4",
+        "label": "4. alpha=0.8, lr 3e-4, 120 эпох",
+        "init": "saved_models\\RetirBas-0.8\\C\\best.pt",
+        "lr": 0.0003,
+        "epochs": 120,
+        "alpha": 0.8,
+        "best_epoch": 119,
+        "val_loss": 3.1523940061691507,
+        "test_loss": 2.9598167599655514,
+        "test_perplexity": 19.294435918456838
+      },
+      {
+        "slug": "alpha06_lr3e4",
+        "label": "5. alpha=0.6, lr 3e-4, 120 эпох",
+        "init": "saved_models\\RetirBas-0.8\\C\\best.pt",
+        "lr": 0.0003,
+        "epochs": 120,
+        "alpha": 0.6,
+        "best_epoch": 116,
+        "val_loss": 3.1605124371660573,
+        "test_loss": 2.963548623804837,
+        "test_perplexity": 19.366574648397346
+      },
+      {
+        "slug": "alpha08_cont",
+        "label": "6. продолжение alpha=0.8, lr 1e-4, 80 эпох (финал)",
+        "init": "runs\\distill\\alpha08_lr3e4\\best.pt",
+        "lr": 0.0001,
+        "epochs": 80,
+        "alpha": 0.8,
+        "best_epoch": 69,
+        "val_loss": 3.143423966535433,
+        "test_loss": 2.950554245904809,
+        "test_perplexity": 19.11654605995007
+      }
+    ]
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 254573,
+      "sha256": "f6d299098a662466f088b33636fb1ee8176f117fc75f8f0f9e6cfbabce79cfd0"
+    },
+    "distillation_pipeline.json": {
+      "bytes": 2859,
+      "sha256": "c5dfb77c95f6d58f47191299c9fde90641fa52e50b8e6a802d17040630c3a340"
+    },
+    "distillation_result.json": {
+      "bytes": 28852,
+      "sha256": "8cd57666c76a86ef21c5901f29541cc83b67aea69f184c62c2fa0aab74bdb2cc"
+    },
+    "metrics.json": {
+      "bytes": 3592,
+      "sha256": "86a71c0e31e8301f716c4fcf02d573898ef52fbed0617c268899b3c0650d28b4"
+    },
+    "README.md": {
+      "bytes": 2592,
+      "sha256": "c3a2a28c4cc8266006ed64006af3916cc00c2dc1649d1fff95f40708cd48c6d1"
+    },
+    "tokenized_ids.json": {
+      "bytes": 114638,
+      "sha256": "b43ef7905428675774f8b1be85b4c3c9d560f9c7171885198a1d8c5647ba70b2"
+    },
+    "tokenizer.json": {
+      "bytes": 11246,
+      "sha256": "0552894eb2306c0834068200c7f5f57554526c67ff475175ec963fb98d570097"
+    }
+  }
+}
