@@ -174,7 +174,7 @@ python yttrium.py generate
 python yttrium.py generate -m "RetirBas 0.8" -p "Lotatuna" --json
 ```
 
-Алиасы: `"0.5"` → RetirBas 0.5, `"0.6"` → RetirBas 0.6, `"0.8"` → ансамбль RetirBas 0.8, `"0.8 a"`…`"0.8 d"` → участники, `"0.9"` → дистиллированная RetirBas 0.9, `"0.9.5"` → широкая однослойная RetirBas 0.9.5, `"1.0"` → RetirBas 1.0 (d=72). Доступны полные имена, id папок, номера из `list`, а также `--models-dir`.
+Алиасы: `"0.5"` → RetirBas 0.5, `"0.6"` → RetirBas 0.6, `"0.8"` → ансамбль RetirBas 0.8, `"0.8 a"`…`"0.8 d"` → участники, `"0.9"` → дистиллированная RetirBas 0.9, `"0.9.5"` → широкая однослойная RetirBas 0.9.5, `"1.0"` → RetirBas 1.0 (d=72), `"1.1"` → дистиллированная d=72 RetirBas 1.1. Доступны полные имена, id папок, номера из `list`, а также `--models-dir`.
 
 ### Веб-интерфейс Yttrium
 
@@ -184,7 +184,7 @@ python yttrium.py serve --port 8767
 python yttrium.py serve --no-open --port 8767
 ```
 
-Страница `yttrium.html` (самодостаточные HTML/CSS/JS, без CDN): выпадающий список сохранённых моделей (10 после добавления RetirBas 1.0) по умолчанию на **RetirBas 0.8**, карточка метрик выбранной модели, промпт, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`, кнопка генерации, копирование результата. API: `GET /api/models`, `GET /api/health`, `POST /api/generate` с JSON `{model, prompt, max_new_tokens, temperature, top_k, top_p, repetition_penalty, seed}`. После `pip install -e .` доступна команда `ecra-yttrium`.
+Страница `yttrium.html` (самодостаточные HTML/CSS/JS, без CDN): выпадающий список сохранённых моделей (11 после добавления RetirBas 1.1) по умолчанию на **RetirBas 0.8**, карточка метрик выбранной модели, промпт, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`, кнопка генерации, копирование результата. API: `GET /api/models`, `GET /api/health`, `POST /api/generate` с JSON `{model, prompt, max_new_tokens, temperature, top_k, top_p, repetition_penalty, seed}`. После `pip install -e .` доступна команда `ecra-yttrium`.
 
 Одиночная модель в Yttrium вызывает обычный sliding-window `generate`; для ансамбля на каждом шаге считаются вероятности каждого участника (с temperature и repetition penalty), затем усредняются, после чего применяются top-k/top-p.
 
@@ -306,12 +306,13 @@ idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V
 |---|---|---|---:|---:|---:|---:|---|
 | **RetirBas 0.8** (seed-ансамбль: RetirBas 0.6 + A–D) | seeds 42–46 | 5 × (`d=64`, 1 слой) | 300 495 суммарно | **3.0289** | **2.8505** | **17.30** | `saved_models/RetirBas-0.8/`, `saved_models/RetirBas-0.8.zip` |
 | **RetirBas 0.9** (дистиллят 0.8, одна модель) | distillation | `d=64`, 1 слой | 60 099 | **3.1434** | **2.9506** | **19.12** | `saved_models/RetirBas-0.9/`, `saved_models/RetirBas-0.9.zip` |
+| RetirBas 1.1 (дистиллят 0.8 из весов 1.0, vocab266) | distillation | `d=72`, 1 слой | 73 371 | 3.1693 | 2.9915 | 19.92 | `saved_models/RetirBas-1.1/`, `saved_models/RetirBas-1.1.zip` |
 | RetirBas 1.0 (d=72, один слой) | `921657ccfc5b` | `d=72`, 1 слой | 73 299 | 3.2888 | 3.1327 | 22.94 | `saved_models/RetirBas-1.0/`, `saved_models/RetirBas-1.0.zip` |
 | RetirBas 0.9.5 (широкая однослойная) | `78a4a26a10e7` | `d=104`, 1 слой | 139 155 | 3.2940 | 3.1439 | 23.19 | `saved_models/RetirBas-0.9.5/`, `saved_models/RetirBas-0.9.5.zip` |
 | RetirBas 0.6 | `26200e213618` | `d=64`, 1 слой | 60 099 | 3.3478 | 3.1513 | 23.37 | `saved_models/RetirBas-0.6/`, `saved_models/RetirBas-0.6.zip` |
 | RetirBas 0.5 | `1359755aa3ab` | `d=64`, 3 слоя | 145 993 | 3.4325 | 3.1767 | 23.97 | `saved_models/RetirBas-0.5/`, `saved_models/RetirBas-0.5.zip` |
 
-RetirBas 0.8 — **ансамбль из пяти моделей**: неизменённая RetirBas 0.6 (seed 42, «+1», старое имя) и четыре новых RetirBas 0.8 A–D (seeds 43–46). На инференсе усредняются их вероятности. В папках `A/`…`D/` лежат отдельные чекпоинты (`best.pt`), токенизатор, метрики, `version.json` и README; `ensemble.json` — манифест ансамбля. RetirBas 0.6 остаётся в `saved_models/RetirBas-0.6/` со старым названием. **RetirBas 0.9** — одна модель той же архитектуры, полученная дистилляцией ансамбля 0.8 (ученик инициализирован RetirBas 0.8 C / seed 45); это лучшая одиночная модель (`test PPL 19.12`), но ансамбль 0.8 всё ещё сильнее (`17.30`). **RetirBas 0.9.5** — широкая однослойная ECRA `d=104` (139 155 параметров), обученная с нуля. **RetirBas 1.0** — однослойная ECRA `d=72` (73 299 параметров), немного превосходящая 0.9.5 и 0.6 по test (PPL 22.94), но не 0.9/0.8; номер версии задан пользователем. У одиночных версий в папках есть токенизатор, метрики, `version.json` и README; у 0.9 также `distillation_pipeline.json` и `distillation_result.json`, у 0.9.5 и 1.0 — снимок задачи Studio. Удаление задачи в Studio или очистка `runs/web` эти копии не затрагивают.
+RetirBas 0.8 — **ансамбль из пяти моделей**: неизменённая RetirBas 0.6 (seed 42, «+1», старое имя) и четыре новых RetirBas 0.8 A–D (seeds 43–46). На инференсе усредняются их вероятности. В папках `A/`…`D/` лежат отдельные чекпоинты (`best.pt`), токенизатор, метрики, `version.json` и README; `ensemble.json` — манифест ансамбля. RetirBas 0.6 остаётся в `saved_models/RetirBas-0.6/` со старым названием. **RetirBas 0.9** — одна модель той же архитектуры, полученная дистилляцией ансамбля 0.8 (ученик инициализирован RetirBas 0.8 C / seed 45); это лучшая одиночная модель (`test PPL 19.12`), но ансамбль 0.8 всё ещё сильнее (`17.30`). **RetirBas 0.9.5** — широкая однослойная ECRA `d=104` (139 155 параметров), обученная с нуля. **RetirBas 1.0** — однослойная ECRA `d=72` (73 299 параметров), обученная на своём BPE-словаре из 265 токенов. **RetirBas 1.1** — дистиллят ансамбля 0.8 из весов 1.0, сконвертированных в словарь 0.8 (266 токенов): `val=3.1693`, `test=2.9915`, `PPL=19.92`, 73 371 параметр; вторая по качеству одиночная модель. У одиночных версий в папках есть токенизатор, метрики, `version.json` и README; у 0.9 и 1.1 также `distillation_pipeline.json` и `distillation_result.json`, у 0.9.5 и 1.0 — снимок задачи Studio. Удаление задачи в Studio или очистка `runs/web` эти копии не затрагивают.
 
 ## Эксперименты
 

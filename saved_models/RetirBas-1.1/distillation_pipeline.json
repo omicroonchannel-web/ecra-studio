@@ -1,0 +1,68 @@
+{
+  "teacher": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_models": 5,
+    "val_loss": 3.0288857630589145,
+    "val_perplexity": 20.674183811544662,
+    "test_loss": 2.8504656522426886,
+    "test_perplexity": 17.295833809516015,
+    "test_bits_per_token": 4.112352660714851
+  },
+  "base_model": "RetirBas 1.0",
+  "conversion": {
+    "source": "saved_models/RetirBas-1.0/best.pt",
+    "tokenizer_source": "saved_models/RetirBas-0.6/tokenizer.json (also used by RetirBas 0.8)",
+    "common_tokens_mapped": 264,
+    "new_tokens_initialized_from_mean_of_old_subtokens": {
+      "sin": [
+        73,
+        176
+      ],
+      "res": [
+        72,
+        150
+      ]
+    },
+    "dropped_old_only_token": "ert",
+    "converted_val_loss": 3.3003621739665356,
+    "converted_test_loss": 3.1376516473038527
+  },
+  "stage": {
+    "name": "alpha=0.8, lr=3e-4, 120 epochs",
+    "args": {
+      "init": "runs\\distill\\retirbas10_compat_vocab266.pt",
+      "out": "runs\\distill\\retirbas10_alpha08_lr3e4",
+      "name": "RetirBas 0.8 distilled",
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "epochs": 120,
+      "batch_size": 38,
+      "warmup": 0,
+      "min_lr_ratio": 0.05,
+      "temperature": 1.0,
+      "alpha": 0.8,
+      "patience": 30,
+      "min_delta": 1e-06,
+      "seed": 48
+    },
+    "best_epoch": 120,
+    "val": {
+      "loss": 3.169266073186164,
+      "perplexity": 23.790017815654846,
+      "bits_per_token": 4.572284447043318,
+      "tokens": 3556
+    },
+    "test": {
+      "loss": 2.9915053342941507,
+      "perplexity": 19.915639633481426,
+      "bits_per_token": 4.315829910579052,
+      "tokens": 3556
+    }
+  }
+}

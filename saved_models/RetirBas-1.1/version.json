@@ -1,0 +1,91 @@
+{
+  "name": "RetirBas 1.1",
+  "slug": "RetirBas-1.1",
+  "saved_at": "2026-12-23T22:47:10+05:00",
+  "derived_from": "RetirBas 1.0 (d=72, converted to vocab266)",
+  "teacher": "RetirBas 0.8 (5-model ensemble)",
+  "model_config": {
+    "vocab_size": 266,
+    "d": 72,
+    "n_layers": 1,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "parameter_count": 73371,
+  "training": {
+    "method": "alpha=0.8 ensemble KD + hard CE, T=1.0",
+    "best_epoch": 120,
+    "epochs": 120,
+    "lr": 0.0003,
+    "batch_size": 38,
+    "seed": 48,
+    "best_val_loss": 3.169266073186164,
+    "test": {
+      "loss": 2.9915053342941507,
+      "perplexity": 19.915639633481426,
+      "bits_per_token": 4.315829910579052,
+      "tokens": 3556
+    },
+    "elapsed_seconds": 202.1060915000271,
+    "conversion": {
+      "source": "saved_models/RetirBas-1.0/best.pt",
+      "tokenizer_source": "saved_models/RetirBas-0.6/tokenizer.json (also used by RetirBas 0.8)",
+      "common_tokens_mapped": 264,
+      "new_tokens_initialized_from_mean_of_old_subtokens": {
+        "sin": [
+          73,
+          176
+        ],
+        "res": [
+          72,
+          150
+        ]
+      },
+      "dropped_old_only_token": "ert",
+      "converted_val_loss": 3.3003621739665356,
+      "converted_test_loss": 3.1376516473038527
+    }
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 308525,
+      "sha256": "d380e574c68acc5e9bd5189963d06d8294b55d3e215701a64fd51d3824a91e58"
+    },
+    "distillation_pipeline.json": {
+      "bytes": 1739,
+      "sha256": "d272fa4fe578ef1bd02e951256b492d80ae128e8760fc65fd05cbd516090d76b"
+    },
+    "distillation_result.json": {
+      "bytes": 42516,
+      "sha256": "8ab2aa7e2c9d7563e868b0b9328fbe28b8cc29bf790bd4c616e6d3850c87d7e9"
+    },
+    "metrics.json": {
+      "bytes": 2166,
+      "sha256": "eae3b9961566f7acc7a4fe76c30cd19d7ce00255f470d9ef868a49aa93b97c94"
+    },
+    "README.md": {
+      "bytes": 3025,
+      "sha256": "35f03dc04df80d72aad289aa2c0af57a3524c53c12c5a8727b10ac8c612471aa"
+    },
+    "tokenized_ids.json": {
+      "bytes": 114638,
+      "sha256": "b43ef7905428675774f8b1be85b4c3c9d560f9c7171885198a1d8c5647ba70b2"
+    },
+    "tokenizer.json": {
+      "bytes": 11246,
+      "sha256": "0552894eb2306c0834068200c7f5f57554526c67ff475175ec963fb98d570097"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-1.1/best.pt')"
+}
