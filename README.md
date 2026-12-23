@@ -270,6 +270,10 @@ idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V
 
 В каждой папке: `best.pt`, BPE-токенизатор, id корпуса, метрики, снимок задачи, `version.json` с SHA-256 и README. Удаление задачи в Studio или очистка `runs/web` эти копии не затрагивают.
 
+## Эксперименты
+
+* [experiments/README.md](experiments/README.md) — попытка **EMA + SWA** на рецепте RetirBas 0.6. EMA (0.995/0.998/0.999) и SWA по последним 3–80 эпохам не улучшили результат: лучшим остался RetirBas 0.6. Скрипт: `experiments/ema_swa.py`, полные результаты: `experiments/ema_swa_retirbas06_result.json`.
+
 ## Тесты
 
 ```powershell
