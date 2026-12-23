@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yttrium — ECRA Inference Engine</title>
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#10172c;--panel-2:#0b1124;--line:#273553;--text:#e8eefb;--muted:#8c9ab8;--violet:#a78bfa;--cyan:#22d3ee;--green:#6ee7b7;--warn:#fbbf24;--danger:#fb7185;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;--sans:"Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 10% -10%,rgba(167,139,250,.15),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(34,211,238,.11),transparent 60%),var(--bg);color:var(--text);font-family:var(--sans);line-height:1.45}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(rgba(140,154,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,154,184,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 75%);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 75%)}
+button,input,select,textarea{font-family:inherit}
+.hidden{display:none !important}
+.topbar,.layout,footer{position:relative;z-index:1}
+.topbar{max-width:1220px;margin:0 auto;padding:28px 24px 14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:850;font-size:26px;color:#0a0719;background:linear-gradient(135deg,var(--violet),var(--cyan));box-shadow:0 0 36px rgba(167,139,250,.28)}
+.kicker{font-size:10px;font-weight:700;letter-spacing:.19em;color:var(--muted)}
+h1{margin:0;font-size:25px;letter-spacing:-.02em;line-height:1.15}
+h1 span{color:var(--violet)}
+.status{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(16,23,44,.8);padding:8px 14px;border-radius:999px;font-size:12px;color:var(--muted)}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status.online .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+.status.offline .dot{background:var(--danger)}
+.layout{max-width:1220px;margin:0 auto;padding:10px 24px 34px;display:grid;grid-template-columns:390px minmax(0,1fr);gap:20px;align-items:start}
+.card{background:linear-gradient(180deg,rgba(19,29,55,.95),rgba(12,20,39,.96));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 44px rgba(0,0,0,.22);min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+h2{font-size:16px;margin:0 0 9px;letter-spacing:-.01em}
+.card-head h2{margin:0}
+.hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+.icon-btn{border:1px solid var(--line);background:rgba(7,13,28,.6);color:var(--muted);border-radius:9px;min-width:31px;height:31px;padding:0 9px;cursor:pointer;font-size:14px;line-height:1}
+.icon-btn:hover{color:var(--text);border-color:var(--violet)}
+.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted);min-width:0}
+.field>span{font-size:10.5px}
+select,textarea,input{width:100%;background:#091324;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.4;outline:none;transition:border-color .15s,box-shadow .15s}
+select:hover,textarea:hover,input:hover{border-color:#395188}
+select:focus,textarea:focus,input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(167,139,250,.13)}
+input[type=number]{font-family:var(--mono);font-size:12px}
+textarea{resize:vertical;min-height:95px;font-family:var(--mono);font-size:12.5px;line-height:1.6}
+.model-meta{margin:12px 0 16px;border:1px solid var(--line-soft,rgba(39,53,83,.65));border-radius:12px;padding:11px 12px;background:rgba(7,13,28,.52)}
+.model-title{font-size:14px;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kind{font-size:9.5px;font-weight:700;letter-spacing:.03em;padding:3px 8px;border-radius:99px;border:1px solid rgba(34,211,238,.28);color:#67e8f9;background:rgba(34,211,238,.07);white-space:nowrap}
+.kind.ensemble{border-color:rgba(167,139,250,.35);color:#c4b5fd;background:rgba(167,139,250,.09)}
+.metric-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}
+.metric-row div{min-width:0}
+.metric-row strong{display:block;font-family:var(--mono);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metric-row span{display:block;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.model-desc{margin-top:9px;font-size:10.5px;color:var(--muted);line-height:1.5;border-top:1px solid rgba(39,53,83,.55);padding-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 12px}
+.generate-btn{width:100%;border:0;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#050a17;font-weight:800;font-size:14px;padding:12px 14px;cursor:pointer;transition:.18s;box-shadow:0 8px 25px rgba(167,139,250,.18)}
+.generate-btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.generate-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.error{margin-top:10px;padding:9px 11px;border-radius:9px;border:1px solid rgba(251,113,133,.32);background:rgba(251,113,133,.08);color:#fecdd3;font-size:12px;overflow-wrap:anywhere}
+.results{display:flex;flex-direction:column;gap:16px;min-width:0}
+.output-card{min-height:410px;display:flex;flex-direction:column}
+.copy-btn{width:auto;border:1px solid var(--line);background:rgba(7,13,28,.55);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:10.5px;cursor:pointer}
+.copy-btn:hover{color:var(--text);border-color:var(--cyan)}
+.output{margin:0;min-height:280px;max-height:500px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#050a16;border:1px solid rgba(39,53,83,.75);border-radius:12px;padding:16px;font-family:var(--mono);font-size:13px;line-height:1.7;color:#e2f5ef}
+.output .placeholder{color:#64748b;font-family:var(--sans);font-size:12.5px}
+.meta{margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--muted);min-height:17px;overflow-wrap:anywhere}
+.about{font-size:12px;color:var(--muted);line-height:1.6}
+.about h2{font-size:14px;color:var(--text);margin-bottom:5px}
+.about code{font-family:var(--mono);font-size:10.5px;color:#c4b5fd;background:rgba(167,139,250,.08);border-radius:5px;padding:2px 5px}
+.about p{margin:0 0 7px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:10px;color:var(--muted);font-family:var(--mono)}
+footer{max-width:1220px;margin:0 auto;padding:0 24px 24px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#5e7494;font-size:11px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.topbar{padding:20px 14px 10px}.layout{padding:10px 14px 30px}footer{padding:0 14px 22px}.output{min-height:220px}.output-card{min-height:300px}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-row{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">Y</div>
+    <div>
+      <div class="kicker">ECRA INFERENCE ENGINE</div>
+      <h1>Yttrium <span>· model selector</span></h1>
+    </div>
+  </div>
+  <div id="status" class="status"><span class="dot"></span><span id="statusText">подключение…</span></div>
+</header>
+
+<main class="layout">
+  <section class="card controls">
+    <div class="card-head">
+      <h2>Модель</h2>
+      <button type="button" class="icon-btn" id="refreshModels" title="Перечитать сохранённые модели">⟳</button>
+    </div>
+    <label class="field">
+      <span>Выберите сохранённую модель или ансамбль</span>
+      <select id="modelSelect" aria-label="Выбор модели"></select>
+    </label>
+    <div class="model-meta" id="modelMeta">загрузка моделей…</div>
+
+    <form id="genForm">
+      <h2>Промпт</h2>
+      <label class="field">
+        <span>Начальный текст</span>
+        <textarea id="prompt" rows="3" spellcheck="false" placeholder="Например, Lotatuna">Lotatuna</textarea>
+      </label>
+      <div class="grid">
+        <label class="field"><span>max_new_tokens</span><input id="maxTokens" type="number" required min="0" max="2048" step="1" value="64"></label>
+        <label class="field"><span>temperature · 0 = greedy</span><input id="temperature" type="number" required min="0" max="2" step="0.05" value="0.9"></label>
+        <label class="field"><span>top_k · 0 = выкл</span><input id="topK" type="number" required min="0" max="10000" step="1" value="40"></label>
+        <label class="field"><span>top_p</span><input id="topP" type="number" required min="0.01" max="1" step="0.01" value="0.95"></label>
+        <label class="field"><span>repetition penalty</span><input id="repetition" type="number" required min="1" max="10" step="0.05" value="1"></label>
+        <label class="field"><span>seed</span><input id="seed" type="number" required min="0" step="1" value="42"></label>
+      </div>
+      <button type="submit" class="generate-btn" id="generateBtn">✦ Сгенерировать</button>
+      <div id="error" class="error hidden" role="alert"></div>
+    </form>
+  </section>
+
+  <section class="results">
+    <section class="card output-card">
+      <div class="card-head">
+        <h2>Результат</h2>
+        <button type="button" class="copy-btn" id="copyBtn">⧉ Скопировать</button>
+      </div>
+      <pre id="output" class="output"><span class="placeholder">Здесь появится продолжение, сгенерированное выбранной моделью…</span></pre>
+      <div id="meta" class="meta"></div>
+    </section>
+
+    <section class="card about">
+      <h2>Что такое Yttrium</h2>
+      <p>Отдельный движок запуска ECRA. Он не обучает модели, а загружает уже сохранённые версии из <code>saved_models/</code> и даёт выбрать одну из них.</p>
+      <p><b>RetirBas 0.8</b> — seed-ансамбль из пяти моделей: RetirBas 0.6 + A–D. Для него Yttrium усредняет вероятности (softmax) пяти моделей на каждом шаге. Одиночные <b>RetirBas 0.6</b>, <b>0.5</b>, а также участники <b>0.8 A–D</b> доступны для прямого запуска.</p>
+      <div class="chips"><span class="chip">ECRA</span><span class="chip">RetirBas 0.5 / 0.6</span><span class="chip">RetirBas 0.8 ensemble</span><span class="chip">100% local</span></div>
+    </section>
+  </section>
+</main>
+<footer>
+  <span>Yttrium · локальный inference-движок ECRA · данные не покидают машину</span>
+  <span>single model / seed-ensemble selector</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const state = {models: [], loading: false, generating: false};
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+  }
+  function fmtInt(value) {
+    if (value == null || value === '' || Number.isNaN(Number(value))) return '—';
+    return Number(value).toLocaleString('ru-RU');
+  }
+  function fmt(value, digits) {
+    if (value == null || value === '') return '—';
+    const number = Number(value);
+    return Number.isFinite(number) ? number.toFixed(digits) : '—';
+  }
+  function setStatus(online, text) {
+    const el = $('status');
+    el.classList.toggle('online', online);
+    el.classList.toggle('offline', !online);
+    $('statusText').textContent = text || (online ? 'Yttrium готов' : 'нет связи');
+  }
+  function showError(message) {
+    const el = $('error');
+    el.textContent = message;
+    el.classList.remove('hidden');
+  }
+  function hideError() {
+    $('error').classList.add('hidden');
+    $('error').textContent = '';
+  }
+  function currentModel() {
+    return state.models.find((m) => m.id === $('modelSelect').value) || null;
+  }
+  function renderModelMeta() {
+    const m = currentModel();
+    if (!m) {
+      $('modelMeta').textContent = 'Модель не выбрана';
+      return;
+    }
+    const kind = m.kind === 'ensemble' ? ('ансамбль · ' + m.n_members + ' моделей') : 'одна модель';
+    const desc = m.description ? '<div class="model-desc">' + esc(m.description) + '</div>' : '';
+    $('modelMeta').innerHTML =
+      '<div class="model-title"><span>' + esc(m.name) + '</span><span class="kind ' + (m.kind === 'ensemble' ? 'ensemble' : '') + '">' + esc(kind) + '</span></div>' +
+      '<div class="metric-row">' +
+        '<div><strong>' + esc(fmtInt(m.parameter_count)) + '</strong><span>параметров</span></div>' +
+        '<div><strong>' + esc(fmt(m.val_loss, 4)) + '</strong><span>val loss</span></div>' +
+        '<div><strong>' + esc(fmt(m.test_loss, 4)) + '</strong><span>test loss</span></div>' +
+        '<div><strong>' + esc(fmt(m.test_perplexity, 2)) + '</strong><span>test PPL</span></div>' +
+      '</div>' + desc;
+  }
+  function fillModels(previousId) {
+    const select = $('modelSelect');
+    select.innerHTML = '';
+    for (const m of state.models) {
+      const option = document.createElement('option');
+      option.value = m.id;
+      option.textContent = m.name + (m.kind === 'ensemble' ? ' — ансамбль ' + m.n_members + ' моделей' : ' — single');
+      select.appendChild(option);
+    }
+    if (previousId && state.models.some((m) => m.id === previousId)) {
+      select.value = previousId;
+    } else {
+      const ensemble = state.models.find((m) => m.name === 'RetirBas 0.8') ||
+        state.models.slice().sort((a, b) => (a.test_loss == null ? 99 : a.test_loss) - (b.test_loss == null ? 99 : b.test_loss))[0];
+      if (ensemble) select.value = ensemble.id;
+    }
+    renderModelMeta();
+  }
+  async function refreshModels() {
+    if (state.loading) return;
+    state.loading = true;
+    $('refreshModels').disabled = true;
+    const previous = $('modelSelect').value;
+    try {
+      const response = await fetch('/api/models', {cache: 'no-store'});
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+      state.models = data.models || [];
+      if (!state.models.length) throw new Error('Yttrium не нашёл модели в saved_models');
+      fillModels(previous);
+      setStatus(true, 'Yttrium готов · моделей: ' + state.models.length);
+      hideError();
+    } catch (err) {
+      setStatus(false, 'Yttrium недоступен');
+      showError('Не удалось получить список моделей: ' + err.message + '. Запустите python yttrium.py serve.');
+    } finally {
+      state.loading = false;
+      $('refreshModels').disabled = false;
+    }
+  }
+  async function generate(ev) {
+    if (ev) ev.preventDefault();
+    if (state.generating) return;
+    hideError();
+    const prompt = $('prompt').value;
+    if (!prompt) {
+      showError('Введите промпт.');
+      return;
+    }
+    const model = currentModel();
+    if (!model) {
+      showError('Сначала выберите модель.');
+      return;
+    }
+    const payload = {
+      model: model.id,
+      prompt: prompt,
+      max_new_tokens: Number($('maxTokens').value),
+      temperature: Number($('temperature').value),
+      top_k: Number($('topK').value),
+      top_p: Number($('topP').value),
+      repetition_penalty: Number($('repetition').value),
+      seed: Number($('seed').value)
+    };
+    state.generating = true;
+    $('generateBtn').disabled = true;
+    $('generateBtn').textContent = 'Генерация…';
+    try {
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+      const output = $('output');
+      output.textContent = data.text;
+      const label = data.kind === 'ensemble' ? (' · ансамбль ' + data.n_members + ' моделей') : '';
+      $('meta').textContent = data.model + label + ' · промпт ' + data.prompt_tokens + ' ток. → +' +
+        data.new_tokens + ' новых · ' + Number(data.elapsed_seconds).toFixed(2) + ' с';
+    } catch (err) {
+      showError('Ошибка генерации: ' + err.message);
+    } finally {
+      state.generating = false;
+      $('generateBtn').disabled = false;
+      $('generateBtn').textContent = '✦ Сгенерировать';
+    }
+  }
+  function wire() {
+    $('modelSelect').addEventListener('change', renderModelMeta);
+    $('genForm').addEventListener('submit', generate);
+    $('refreshModels').addEventListener('click', refreshModels);
+    $('copyBtn').addEventListener('click', async () => {
+      const text = $('output').textContent;
+      if (!text || $('output').querySelector('.placeholder')) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        $('copyBtn').textContent = '✓ Скопировано';
+        setTimeout(() => { $('copyBtn').textContent = '⧉ Скопировать'; }, 1200);
+      } catch (err) { /* clipboard unavailable */ }
+    });
+  }
+  wire();
+  refreshModels();
+})();
+</script>
+</body>
+</html>

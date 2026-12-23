@@ -5,7 +5,7 @@
 Компактная авторегрессивная языковая модель для обучения с нуля на небольших корпусах.
 Реализация спецификации: многошкальные причинные depthwise-свёртки + обучаемый softmax-гейт + GRU, два residual-соединения на блок, pre-norm LayerNorm и weight tying головы с эмбеддингом.
 
-В комплекте: модель, подготовка данных, обучение с warmup + cosine LR и early stopping, генерация, потоковый forward, CLI, собственный BPE, HTML-интерфейс ECRA Studio, токенизаторы byte/char и тесты.
+В комплекте: модель, подготовка данных, обучение с warmup + cosine LR и early stopping, генерация, потоковый forward, CLI, собственный BPE, HTML-интерфейс ECRA Studio, движок запуска **Yttrium** с выбором модели, токенизаторы byte/char и тесты.
 
 ## Состав
 
@@ -21,8 +21,10 @@
 | `ecra/bpe_pipeline.py`, `train_bpe.py` | отдельная программа: любой `.txt` → BPE → id → обучение ECRA |
 | `ecra/studio.py`, `serve_studio.py` | локальный веб-сервер ECRA Studio: загрузка txt, live-прогресс, отмена, скачивание, генерация |
 | `studio.html` | страница ECRA Studio — самодостаточные HTML/CSS/JS без CDN и внешних ресурсов |
+| `ecra/yttrium.py`, `yttrium.py` | **Yttrium** — отдельный inference-движок: выбор single-модели или seed-ансамбля, CLI и API |
+| `ecra/yttrium_web.py`, `yttrium.html` | локальный веб-интерфейс Yttrium с выпадающим выбором модели и параметров генерации |
 | `ecra/cli.py`, `ecra/__main__.py` | `python -m ecra train` / `python -m ecra generate` |
-| `tests/` | 48 unittest-тестов, включая end-to-end прогоны CLI, BPE-программы и HTTP API Studio |
+| `tests/` | 56 unittest-тестов, включая end-to-end прогоны CLI, BPE-программы, HTTP API Studio и Yttrium |
 
 ## Установка
 
@@ -148,6 +150,43 @@ python -m ecra.studio --help
 | `GET` | `/api/jobs/<id>/files/<name>` | скачать готовый артефакт |
 
 Один активный job на сервер; повторная загрузка во время обучения получит `409`. Тренировочные вызовы дополнены опциональными колбэками: `train_ecra(..., on_step=..., on_eval=...)` (шаг/loss/lr/grad_norm для графика) и `BPETokenizer.train(..., on_event=...)` (`stage_start`, `merge`, `stage_end` для live-статуса).
+
+## Yttrium — отдельный движок запуска ECRA с выбором модели
+
+Yttrium — второй, независимый от Studio движок: он **только запускает** уже сохранённые модели из `saved_models/`, без обучения. Он сам находит single-чекпоинты и seed-ансамбли (по `version.json` / `ensemble.json`), показывает их параметры и метрики, даёт выбрать модель по имени/номеру/короткому алиасу. Для ансамбля **RetirBas 0.8** усредняются softmax-вероятности пяти моделей: RetirBas 0.6 + A–D.
+
+### CLI
+
+```powershell
+python yttrium.py list
+
+python yttrium.py generate --model "RetirBas 0.8" --prompt "Lotatuna" `
+  --max-new-tokens 64 --temperature 0.9 --top-k 40 --top-p 0.95 --seed 42
+
+# короткие алиасы и отдельные участники тоже работают
+python yttrium.py generate -m "0.6" -p "Lotatuna" --max-new-tokens 32
+python yttrium.py generate -m "0.8 a" -p "Lotatuna" --temperature 0
+
+# без --model/--prompt — интерактивный выбор модели и ввод промпта
+python yttrium.py generate
+
+# JSON с text, токенами, временем и настройками
+python yttrium.py generate -m "RetirBas 0.8" -p "Lotatuna" --json
+```
+
+Алиасы: `"0.5"` → RetirBas 0.5, `"0.6"` → RetirBas 0.6, `"0.8"` → ансамбль RetirBas 0.8, `"0.8 a"`…`"0.8 d"` → участники. Доступны полные имена, id папок, номера из `list`, а также `--models-dir`.
+
+### Веб-интерфейс Yttrium
+
+```powershell
+python yttrium.py serve --port 8767
+# http://127.0.0.1:8767/ — откроется автоматически
+python yttrium.py serve --no-open --port 8767
+```
+
+Страница `yttrium.html` (самодостаточные HTML/CSS/JS, без CDN): выпадающий список из 7 моделей по умолчанию на **RetirBas 0.8**, карточка метрик выбранной модели, промпт, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`, кнопка генерации, копирование результата. API: `GET /api/models`, `GET /api/health`, `POST /api/generate` с JSON `{model, prompt, max_new_tokens, temperature, top_k, top_p, repetition_penalty, seed}`. После `pip install -e .` доступна команда `ecra-yttrium`.
+
+Одиночная модель в Yttrium вызывает обычный sliding-window `generate`; для ансамбля на каждом шаге считаются вероятности каждого участника (с temperature и repetition penalty), затем усредняются, после чего применяются top-k/top-p.
 
 ## Python API
 
@@ -290,7 +329,7 @@ $env:PYTHONPATH = "$PWD\.deps;$PWD"
 python -m unittest discover -s tests -t . -v
 ```
 
-Покрыто (48 тестов, все проходят):
+Покрыто (56 тестов, все проходят):
 
 * форма/тип `logits`, форма `h` и conv-кэшей, веса-связывание `head.weight is emb.weight` и после шага AdamW, round-trip `state_dict`;
 * точное число параметров для нескольких конфигураций; начальный CE ≈ `ln(V)`; dropout не влияет в `eval()`;
@@ -305,6 +344,7 @@ python -m unittest discover -s tests -t . -v
 * собственный BPE: старт char-level, два прохода по умолчанию, включительные `min_freq`/`min_len`, взвешенный подсчёт по чанкам, детерминированность, JSON round-trip, обратимость на Unicode, ошибки для неизвестного символа;
 * отдельная программа `train_bpe.py`: `.txt` → `tokenizer.json` + `tokenized_ids.json` → обучение → `best.pt` + `metrics.json`, а затем `ecra generate` из этого checkpoint.
 * ECRA Studio: реальный HTTP-сервер на порту 0 → `GET /` содержит `studio.html`; `POST /api/jobs` с текстом → живой снимок → статус `done`; проверяются BPE-статистика, 6 шагов обучения, история и test-метрики, скачивание всех четырёх артефактов (включая `PK`-сигнатуру `best.pt`), генерация из checkpoint, `409` при второй активной задаче, отмена и запуск новой задачи после неё, auto `seq_len`, валидация параметров и ошибки API.
+* Yttrium: автообнаружение single-моделей и ансамбля RetirBas 0.8, выбор по имени/номеру/алиасу (`0.8 a`), генерация single и ensemble с усреднением вероятностей, воспроизводимость по seed, CLI `list`, HTTP `GET /`, `/api/models`, `POST /api/generate` и ошибки валидации.
 
 ## Ограничения
 

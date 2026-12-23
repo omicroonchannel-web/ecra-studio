@@ -17,6 +17,7 @@ dev = ["pytest>=7"]
 ecra = "ecra.cli:main"
 ecra-train-bpe = "ecra.bpe_pipeline:main"
 ecra-studio = "ecra.studio:main"
+ecra-yttrium = "ecra.yttrium:main"
 
 [tool.setuptools.packages.find]
 include = ["ecra*"]
