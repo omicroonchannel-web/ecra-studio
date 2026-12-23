@@ -14,6 +14,7 @@ JSON API:
 * ``GET  /api/jobs`` — recent job summaries;
 * ``GET  /api/jobs/<id>`` — live job snapshot (tokenization and training);
 * ``POST /api/jobs/<id>/cancel`` — cooperative cancellation;
+* ``POST /api/jobs/<id>/continue`` — forced continuation from best.pt with a fresh LR cycle;
 * ``POST /api/jobs/<id>/generate`` — generate text from the finished model;
 * ``GET  /api/jobs/<id>/files/<name>`` — download tokenizer/checkpoint/metrics.
 
@@ -30,6 +31,7 @@ import copy
 import json
 import math
 import os
+import shutil
 import sys
 import threading
 import time
@@ -200,6 +202,7 @@ class Job:
     ) -> None:
         self.id = job_id
         self.filename = filename
+        self.parent_job_id: Optional[str] = None
         self.config = dict(config)
         self.artifacts_dir = Path(artifacts_dir)
         self.device = device
@@ -391,6 +394,7 @@ class Job:
                 )
             return {
                 "id": self.id,
+                "parent_job_id": self.parent_job_id,
                 "filename": self.filename,
                 "status": self.status,
                 "phase": self.phase,
@@ -470,6 +474,100 @@ class StudioManager:
         thread.start()
         return job_id
 
+    def continue_job(self, job_id: str, payload: Optional[dict[str, Any]] = None) -> str:
+        """Start a new, forced continuation from a terminal job's best checkpoint.
+
+        The child reuses the source tokenizer/tokenized ids and starts from the
+        source best.pt weights.  It gets a fresh cosine schedule (no warmup) and
+        by default ignores early stopping until all requested extra epochs run.
+        """
+
+        payload = payload or {}
+        source = self.get_job(job_id)
+        with source.lock:
+            if source.status in ACTIVE_STATUSES:
+                raise JobBusy("Нельзя продолжить активную задачу — дождитесь остановки или завершения.")
+            source_config = copy.deepcopy(source.config)
+            source_best = source.training.get("best_val_loss")
+            source_best_step = source.training.get("best_step")
+            source_status = source.status
+            source_tokenization = copy.deepcopy(source.tokenization)
+            source_training = copy.deepcopy(source.training)
+            paths = {
+                name: source.files.get(name)
+                for name in ("best.pt", "tokenizer.json", "tokenized_ids.json")
+            }
+        for name, path in paths.items():
+            if path is None or not Path(path).is_file():
+                raise JobNotReady(
+                    f"Для продолжения нужен артефакт {name}; у задачи {job_id} его нет."
+                )
+
+        try:
+            additional_epochs = int(payload.get("additional_epochs", 50))
+        except (TypeError, ValueError):
+            raise ValueError("additional_epochs должен быть целым числом") from None
+        if not 1 <= additional_epochs <= 2000:
+            raise ValueError("additional_epochs должен быть в диапазоне 1..2000")
+        raw_lr = payload.get("lr", source_config.get("lr", 3e-4))
+        try:
+            lr = float(raw_lr)
+        except (TypeError, ValueError):
+            raise ValueError("lr должен быть числом") from None
+        if not math.isfinite(lr) or not 0.0 < lr <= 0.1:
+            raise ValueError("lr должен быть в диапазоне (0, 0.1]")
+        force = payload.get("force", True)
+        if isinstance(force, str):
+            force = force.strip().lower() not in {"0", "false", "no", "off", ""}
+        force = bool(force)
+
+        with self._lock:
+            active = next((j for j in self._jobs.values() if j.status in ACTIVE_STATUSES), None)
+            if active is not None:
+                raise JobBusy(
+                    "Уже идёт другая задача. Дождитесь её завершения или остановите её."
+                )
+            new_id = uuid.uuid4().hex[:12]
+            child_config = copy.deepcopy(source_config)
+            child_config["epochs"] = additional_epochs
+            child_config["lr"] = lr
+            child_config["warmup_steps"] = 0
+            if force:
+                child_config["patience"] = 1_000_000_000
+            job = Job(new_id, source.filename, child_config, self.artifacts_dir, self.device)
+            job.parent_job_id = source.id
+            job.status = "training"
+            job.phase = "training"
+            job.started_at = time.time()
+            job.training["epochs"] = additional_epochs
+            job.training["continuation"] = {
+                "from_job_id": source.id,
+                "source_status": source_status,
+                "source_best_val_loss": source_best,
+                "source_best_step": source_best_step,
+                "additional_epochs": additional_epochs,
+                "lr": lr,
+                "warmup_steps": 0,
+                "force": force,
+                "patience": int(child_config["patience"]),
+            }
+            job.tokenization = source_tokenization
+            # The new job owns copies of the tokenizer ids so it stays usable even
+            # if the source job is deleted later.
+            for name in ("tokenizer.json", "tokenized_ids.json"):
+                dest = self.artifacts_dir / f"{job.id}-{name}"
+                shutil.copyfile(paths[name], dest)
+                job.add_file(name, dest)
+            self._jobs[job.id] = job
+            thread = threading.Thread(
+                target=self._run_continuation,
+                args=(job, source.id, force),
+                daemon=True,
+                name=f"ecra-studio-continue-{job.id}",
+            )
+        thread.start()
+        return job.id
+
     def cancel(self, job_id: str) -> None:
         job = self.get_job(job_id)
         job.cancel_event.set()
@@ -520,6 +618,7 @@ class StudioManager:
                     self.device,
                 )
                 job.created_at = float(snapshot.get("created_at") or time.time())
+                job.parent_job_id = snapshot.get("parent_job_id")
                 job.started_at = snapshot.get("started_at")
                 job.finished_at = snapshot.get("finished_at")
                 status = str(snapshot.get("status", "done"))
@@ -853,6 +952,219 @@ class StudioManager:
             traceback.print_exc()
             self._persist_snapshot(job)
 
+    def _run_continuation(self, job: Job, source_id: str, force: bool) -> None:
+        """Resume a finished/cancelled job from its best checkpoint."""
+
+        try:
+            source = self.get_job(source_id)
+            with source.lock:
+                checkpoint_path_source = source.files.get("best.pt")
+                if checkpoint_path_source is None or not Path(checkpoint_path_source).is_file():
+                    raise FileNotFoundError(f"У задачи {source_id} нет best.pt")
+                source_best = source.training.get("best_val_loss")
+                source_best_step = source.training.get("best_step")
+                source_filename = source.filename
+
+            tokenizer_data = json.loads(
+                job.files["tokenizer.json"].read_text(encoding="utf-8")
+            )
+            tokenizer = BPETokenizer.from_dict(tokenizer_data)
+            ids = json.loads(job.files["tokenized_ids.json"].read_text(encoding="utf-8"))
+            model, _ = load_model_from_checkpoint(checkpoint_path_source, map_location="cpu")
+            model.to(job.device)
+            seq_len = int(model.config.seq_len)
+            train_ids, val_ids, test_ids = split_contiguous(ids, (0.8, 0.1, 0.1))
+            train_windows = make_windows(train_ids, seq_len)
+            val_windows = make_windows(val_ids, seq_len)
+            test_windows = make_windows(test_ids, seq_len)
+            if not train_windows or not val_windows:
+                raise ValueError("Недостаточно токенов для продолжения обучения")
+
+            cfg = job.config
+            batch_size = int(cfg["batch_size"])
+            epochs = int(cfg["epochs"])
+            lr = float(cfg["lr"])
+            steps_per_epoch = math.ceil(len(train_windows) / batch_size)
+            total_steps = epochs * steps_per_epoch
+            with job.lock:
+                job.tokenizer = tokenizer
+                job.model = model
+                job.training_started_at = time.time()
+                job.training.update(
+                    {
+                        "epochs": epochs,
+                        "total_steps": total_steps,
+                        "parameters": model.num_parameters(),
+                        "device": job.device,
+                        "best_val_loss": None,
+                        "best_step": None,
+                    }
+                )
+            job.log(
+                "info",
+                f"Продолжение задачи {source_id} из best.pt: "
+                f"исходный best val={source_best:.4f} (шаг {source_best_step})"
+                if isinstance(source_best, (int, float))
+                else f"Продолжение задачи {source_id} из best.pt",
+            )
+            job.log(
+                "info",
+                f"Новый cosine-цикл из best.pt: эпох={epochs}, шагов={total_steps}, "
+                f"lr={lr:g}, warmup=0, batch={batch_size}; "
+                f"early stopping {'отключён (forced)' if force else 'по patience=' + str(cfg['patience'])}.",
+            )
+
+            train_config = TrainConfig(
+                epochs=epochs,
+                batch_size=batch_size,
+                lr=lr,
+                weight_decay=0.01,
+                grad_clip=1.0,
+                warmup_steps=0,
+                min_lr_ratio=0.05,
+                label_smoothing=0.0,
+                eval_every=None if int(cfg["eval_every"]) == 0 else int(cfg["eval_every"]),
+                patience=int(cfg["patience"]),
+                min_delta=1e-4,
+                seed=cfg["seed"],
+            )
+            checkpoint_path = job.artifacts_dir / f"{job.id}-best.pt"
+
+            def on_step(record: dict[str, Any]) -> None:
+                if job.cancel_event.is_set():
+                    raise JobCancelled()
+                job.on_step(record)
+
+            def on_eval(record: dict[str, Any]) -> None:
+                if job.cancel_event.is_set():
+                    raise JobCancelled()
+                job.on_eval(record)
+
+            history = train_ecra(
+                model,
+                train_windows,
+                val_windows,
+                train_config,
+                checkpoint_path=checkpoint_path,
+                checkpoint_extra={
+                    "tokenizer": tokenizer.to_dict(),
+                    "train_config": asdict(train_config),
+                },
+                on_eval=on_eval,
+                on_step=on_step,
+                device=job.device,
+            )
+            job.add_file("best.pt", checkpoint_path)
+
+            test_metrics: dict[str, Any] = {}
+            if test_windows:
+                job.log("info", f"Оценка на test: {len(test_windows)} окон…")
+                test_metrics = evaluate(
+                    model,
+                    test_windows,
+                    batch_size=batch_size,
+                    device=job.device,
+                ).to_dict()
+            improved_source = (
+                isinstance(source_best, (int, float))
+                and history.best_val_loss < float(source_best) - 1e-9
+            )
+            continuation = copy.deepcopy(job.training.get("continuation") or {})
+            continuation.update(
+                {
+                    "source_best_val_loss": source_best,
+                    "source_best_step": source_best_step,
+                    "improved_source_best": bool(improved_source),
+                }
+            )
+            with job.lock:
+                job.training.update(
+                    {
+                        "history": history.history,
+                        "best_val_loss": history.best_val_loss,
+                        "best_step": history.best_step,
+                        "steps": history.steps,
+                        "epochs_run": history.epochs_run,
+                        "stopped_early": history.stopped_early,
+                        "test": test_metrics or None,
+                        "elapsed_seconds": time.time()
+                        - (job.training_started_at or time.time()),
+                        "continuation": continuation,
+                    }
+                )
+                job.status = "done"
+                job.phase = "done"
+                job.finished_at = time.time()
+
+            tokenization_values = job.tokenization
+            summary = {
+                "filename": source_filename,
+                "job_id": job.id,
+                "parent_job_id": source_id,
+                "continuation": continuation,
+                "parameters": model.num_parameters(),
+                "tokenization": {
+                    "characters": tokenization_values.get("characters", 0),
+                    "char_alphabet": tokenization_values.get("char_alphabet", 0),
+                    "tokens": tokenization_values.get("tokens", 0),
+                    "vocab_size": tokenizer.vocab_size,
+                    "merges": len(tokenizer.merges),
+                    "chars_per_token": tokenization_values.get("chars_per_token", 0.0),
+                    "stage_stats": tokenizer.stage_stats,
+                },
+                "model_config": asdict(model.config),
+                "train_config": asdict(train_config),
+                "windows": {
+                    "train": len(train_windows),
+                    "val": len(val_windows),
+                    "test": len(test_windows),
+                },
+                "split_tokens": {
+                    "train": len(train_ids),
+                    "val": len(val_ids),
+                    "test": len(test_ids),
+                },
+                "best_val_loss": history.best_val_loss,
+                "best_step": history.best_step,
+                "steps": history.steps,
+                "epochs_run": history.epochs_run,
+                "stopped_early": history.stopped_early,
+                "test": test_metrics,
+                "history": history.history,
+                "forced": force,
+            }
+            metrics_path = job.artifacts_dir / f"{job.id}-metrics.json"
+            metrics_path.write_text(
+                json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            job.add_file("metrics.json", metrics_path)
+            if test_metrics:
+                job.log(
+                    "ok",
+                    f"Продолжение завершено: best val loss={history.best_val_loss:.4f}, "
+                    f"test loss={test_metrics['loss']:.4f}; "
+                    f"{'улучшен исходный best' if improved_source else 'исходный best не улучшен'}.",
+                )
+            else:
+                job.log("ok", f"Продолжение завершено: best val loss={history.best_val_loss:.4f}")
+            self._persist_snapshot(job)
+        except JobCancelled:
+            with job.lock:
+                job.status = "cancelled"
+                job.phase = "cancelled"
+                job.finished_at = time.time()
+            job.log("warn", "Продолжение остановлено пользователем")
+            self._persist_snapshot(job)
+        except Exception as exc:  # noqa: BLE001
+            with job.lock:
+                job.status = "error"
+                job.phase = "error"
+                job.error = str(exc)
+                job.finished_at = time.time()
+            job.log("error", f"Ошибка продолжения: {exc}")
+            traceback.print_exc()
+            self._persist_snapshot(job)
+
     # -------------------------------------------------------------- generation
     def generate_text(self, job_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         job = self.get_job(job_id)
@@ -1182,6 +1494,15 @@ class StudioHandler(BaseHTTPRequestHandler):
         if len(parts) == 4 and parts[:2] == ["api", "jobs"] and parts[3] == "cancel":
             manager.cancel(parts[2])
             self._send_json(200, {"ok": True, "job_id": parts[2]})
+            return
+
+        if len(parts) == 4 and parts[:2] == ["api", "jobs"] and parts[3] == "continue":
+            payload = self._read_json_body()
+            child_id = manager.continue_job(parts[2], payload)
+            self._send_json(
+                201,
+                {"job_id": child_id, "parent_job_id": parts[2], "status": "training"},
+            )
             return
 
         if len(parts) == 4 and parts[:2] == ["api", "jobs"] and parts[3] == "generate":

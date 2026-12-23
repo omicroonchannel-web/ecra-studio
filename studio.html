@@ -285,6 +285,14 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
+.continue-card{border-color:rgba(110,231,183,.24)}
+.continue-note{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.6}
+.continue-note code{font-family:var(--mono);font-size:10.5px;color:#a7f3d0;background:rgba(110,231,183,.07);border-radius:5px;padding:2px 5px}
+.continue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.continue-check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin:9px 0 12px;cursor:pointer}
+.continue-check input{width:auto;flex:0 0 auto}
+.continue-card .btn{width:100%}
+@media (max-width:520px){.continue-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -414,6 +422,29 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
         <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
         <div class="progress-caption" id="progressCaption">—</div>
         <div id="jobError" class="job-error hidden" role="alert"></div>
+      </section>
+
+      <section class="card continue-card hidden" id="continueCard">
+        <div class="card-head">
+          <div><div class="card-kicker">resume</div><h2>↻ Продолжить обучение</h2></div>
+          <span class="badge warn">принудительно</span>
+        </div>
+        <p class="continue-note">
+          Новая задача стартует с весов <code>best.pt</code> этой задачи, с тем же
+          токенизатором, split и архитектурой. Это <b>новый cosine-цикл</b> с
+          <code>warmup=0</code>; исходный job остаётся в истории. Галочка ниже
+          отключает early stopping — обучение пройдёт все указанные эпохи.
+        </p>
+        <div class="continue-grid">
+          <label class="field"><span>дополнительных эпох</span><input id="continueEpochs" type="number" min="1" max="2000" step="1" value="50"></label>
+          <label class="field"><span>learning rate нового цикла</span><input id="continueLr" type="number" min="0.0000001" max="0.1" step="0.0001" value="0.0003"></label>
+        </div>
+        <label class="continue-check">
+          <input id="continueForce" type="checkbox" checked>
+          <span>принудительно: не останавливаться по early stopping</span>
+        </label>
+        <button type="button" class="btn secondary-btn" id="continueBtn">↻ Продолжить обучение</button>
+        <div id="continueError" class="form-error hidden" role="alert"></div>
       </section>
 
       <section class="card token-card">
@@ -554,6 +585,7 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
     job: null,
     pollTimer: null,
     busy: false,
+    continuing: false,
     cancelRequested: false,
     serverOnline: false,
     health: null,
@@ -645,7 +677,9 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
 
   // ------------------------------------------------------------ file upload
   function updateStartButton() {
-    const active = state.job && ACTIVE.has(state.job.status);
+    const active = (state.job && ACTIVE.has(state.job.status)) ||
+      state.continuing ||
+      (state.jobId && (!state.job || state.job.id !== state.jobId));
     $('startBtn').disabled = !state.file || state.busy || !!active || !state.serverOnline;
     $('startBtn').textContent = state.busy ? 'Загрузка файла…' : '▶ Токенизировать и обучить';
   }
@@ -790,6 +824,73 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
     button.disabled = !active || state.cancelRequested;
     button.textContent = state.cancelRequested ? 'Останавливаем…' : '■ Остановить';
   }
+  function hideContinueError() {
+    $('continueError').classList.add('hidden');
+    $('continueError').textContent = '';
+  }
+  function showContinueError(message) {
+    $('continueError').textContent = message;
+    $('continueError').classList.remove('hidden');
+  }
+  function updateContinuePanel(job) {
+    const hasBest = !!(job && (job.artifacts || []).some((a) => a.name === 'best.pt'));
+    const canContinue = !!(job && TERMINAL.has(job.status) && hasBest);
+    $('continueCard').classList.toggle('hidden', !canContinue);
+    $('continueBtn').disabled = !canContinue || state.continuing;
+    $('continueEpochs').disabled = state.continuing;
+    $('continueLr').disabled = state.continuing;
+    $('continueForce').disabled = state.continuing;
+    $('continueBtn').textContent = state.continuing ? 'Запуск продолжения…' : '↻ Продолжить обучение';
+  }
+  async function continueTraining() {
+    if (!state.jobId || state.continuing) return;
+    hideContinueError();
+    const source = state.job || {};
+    const additional = Number($('continueEpochs').value);
+    const lr = Number($('continueLr').value);
+    if (!Number.isInteger(additional) || additional < 1 || additional > 2000) {
+      showContinueError('Число дополнительных эпох должно быть целым в диапазоне 1..2000.');
+      return;
+    }
+    if (!Number.isFinite(lr) || lr <= 0 || lr > 0.1) {
+      showContinueError('learning rate должен быть в диапазоне (0, 0.1].');
+      return;
+    }
+    state.continuing = true;
+    updateContinuePanel(source);
+    updateStartButton();
+    try {
+      const response = await fetch('/api/jobs/' + encodeURIComponent(state.jobId) + '/continue', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          additional_epochs: additional,
+          lr: lr,
+          force: !!$('continueForce').checked
+        })
+      });
+      let data = {};
+      try { data = await response.json(); } catch (err) { data = {}; }
+      if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+      state.continuing = false;
+      state.jobId = data.job_id;
+      state.job = null;
+      state.logSig = '';
+      state.historySig = '';
+      state.artifactsSig = '';
+      state.genFor = null;
+      state.cancelRequested = false;
+      resetGeneration();
+      updateContinuePanel(null);
+      updateStartButton();
+      startPolling(data.job_id);
+    } catch (err) {
+      state.continuing = false;
+      updateContinuePanel(state.job);
+      updateStartButton();
+      showContinueError('Не удалось запустить продолжение: ' + err.message);
+    }
+  }
 
   // ---------------------------------------------------------------- rendering
   function resetGeneration() {
@@ -818,7 +919,14 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
     const cfg = snap.config || {};
     $('jobFilename').textContent = snap.filename || 'corpus.txt';
     const seqLabel = cfg.seq_len_requested === 'auto' ? cfg.seq_len + ' (auto)' : String(cfg.seq_len);
-    $('jobMeta').textContent = (snap.device || 'cpu').toUpperCase() + ' · d=' + cfg.d + ' · layers=' + cfg.layers + ' · seq_len=' + seqLabel + ' · seed=' + (cfg.seed == null ? 'random' : cfg.seed);
+    const continuePrefix = snap.parent_job_id ? ('продолжение из ' + snap.parent_job_id + ' · ') : '';
+    $('jobMeta').textContent = continuePrefix + (snap.device || 'cpu').toUpperCase() + ' · d=' + cfg.d + ' · layers=' + cfg.layers + ' · seq_len=' + seqLabel + ' · seed=' + (cfg.seed == null ? 'random' : cfg.seed);
+    if (isNew) {
+      $('continueEpochs').value = '50';
+      $('continueLr').value = cfg.lr == null ? '0.0003' : String(cfg.lr);
+      $('continueForce').checked = true;
+      hideContinueError();
+    }
     setBadge($('jobStatusBadge'), STATUS_LABEL[snap.status] || snap.status, STATUS_KIND[snap.status] || 'idle');
     $('jobElapsed').textContent = fmtDur(snap.elapsed_seconds);
 
@@ -848,6 +956,7 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
       resetGeneration();
     }
     updateCancelButton(snap);
+    updateContinuePanel(snap);
     updateStartButton();
   }
 
@@ -1246,6 +1355,7 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
     $('clearFile').addEventListener('click', clearFile);
     $('startBtn').addEventListener('click', submitJob);
     $('cancelBtn').addEventListener('click', cancelJob);
+    $('continueBtn').addEventListener('click', continueTraining);
     $('genBtn').addEventListener('click', runGeneration);
     $('presetFast').addEventListener('click', () => applyPreset('fast'));
     $('presetSpec').addEventListener('click', () => applyPreset('spec'));

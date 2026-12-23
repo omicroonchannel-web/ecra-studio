@@ -352,6 +352,55 @@ class StudioServerTests(unittest.TestCase):
         self.assertTrue(result["text"].startswith("abab xy"))
         self.assertEqual(result["new_tokens"], 2)
 
+    def test_forced_continue_from_best_checkpoint(self):
+        text = "abab " * 45 + "xy " * 100
+        status, started = self._start_job(text, epochs="1", eval_every="1", patience="1")
+        self.assertEqual(status, 201, msg=started)
+        source_id = started["job_id"]
+        self.addCleanup(self._cleanup_job, source_id)
+        source = self._wait_terminal(source_id)
+        self.assertEqual(source["status"], "done", msg=json.dumps(source["logs"], ensure_ascii=False))
+        source_best = source["training"]["best_val_loss"]
+
+        status, continuation, _ = http_json(
+            "POST",
+            self.base + f"/api/jobs/{source_id}/continue",
+            {"additional_epochs": 2, "lr": 0.0005, "force": True},
+        )
+        self.assertEqual(status, 201, msg=continuation)
+        child_id = continuation["job_id"]
+        self.assertNotEqual(child_id, source_id)
+        self.addCleanup(self._cleanup_job, child_id)
+        child = self._wait_terminal(child_id)
+        self.assertEqual(child["status"], "done", msg=json.dumps(child["logs"], ensure_ascii=False))
+        self.assertEqual(child["parent_job_id"], source_id)
+        self.assertEqual(child["config"]["epochs"], 2)
+        self.assertEqual(child["config"]["warmup_steps"], 0)
+        self.assertAlmostEqual(child["config"]["lr"], 0.0005)
+        self.assertFalse(child["training"]["stopped_early"])
+        self.assertEqual(child["training"]["epochs_run"], 2)
+        self.assertTrue(child["training"]["continuation"]["force"])
+        self.assertEqual(child["training"]["continuation"]["from_job_id"], source_id)
+        self.assertEqual(child["training"]["continuation"]["source_best_val_loss"], source_best)
+        self.assertIsNotNone(child["training"]["best_val_loss"])
+        names = [artifact["name"] for artifact in child["artifacts"]]
+        self.assertIn("best.pt", names)
+        self.assertIn("metrics.json", names)
+        self.assertTrue((STUDIO_DIR / f"{child_id}-snapshot.json").exists())
+
+        # The source job remains intact and can be continued again later.
+        status, source_after, _ = self._snapshot(source_id)
+        self.assertEqual(status, 200)
+        self.assertEqual(source_after["status"], "done")
+        self.assertEqual(source_after["training"]["best_val_loss"], source_best)
+
+        # Validation responses are meaningful errors, not 500s.
+        status, error, _ = http_json(
+            "POST", self.base + f"/api/jobs/{source_id}/continue", {"additional_epochs": 0}
+        )
+        self.assertEqual(status, 400)
+        self.assertIn("error", error)
+
 
 if __name__ == "__main__":
     unittest.main()
