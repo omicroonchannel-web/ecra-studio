@@ -1,5 +1,7 @@
 # ECRA — Extreme Conv-RNN Architecture
 
+**GitHub-репозиторий:** <https://github.com/omicroonchannel-web/ecra-studio>
+
 Компактная авторегрессивная языковая модель для обучения с нуля на небольших корпусах.
 Реализация спецификации: многошкальные причинные depthwise-свёртки + обучаемый softmax-гейт + GRU, два residual-соединения на блок, pre-norm LayerNorm и weight tying головы с эмбеддингом.
 
