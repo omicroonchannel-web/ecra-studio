@@ -1,0 +1,214 @@
+{
+  "experiment": "seed_ensemble_4_plus_1_retirbas06",
+  "created_at": "2026-12-23T20:35:58+05:00",
+  "baseline": "RetirBas 0.6 (seed 42)",
+  "new_seeds": [
+    43,
+    44,
+    45,
+    46
+  ],
+  "architecture": {
+    "vocab_size": 266,
+    "d": 64,
+    "n_layers": 1,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "training": {
+    "epochs": 560,
+    "batch_size": 38,
+    "lr": 0.0003,
+    "warmup_steps": 100,
+    "eval_every": 100,
+    "patience": 15,
+    "seed": 42
+  },
+  "data": {
+    "ids": 36496,
+    "train_windows": 228,
+    "val_windows": 28,
+    "test_windows": 28
+  },
+  "individual": {
+    "42": {
+      "val": {
+        "loss": 3.3477957589285716,
+        "perplexity": 28.439975939586212,
+        "bits_per_token": 4.829848339315354,
+        "tokens": 3556
+      },
+      "test": {
+        "loss": 3.151258436445444,
+        "perplexity": 23.365450021080978,
+        "bits_per_token": 4.546304918819351,
+        "tokens": 3556
+      },
+      "best_val_loss": 3.3477957589285716,
+      "best_step": 1560,
+      "epochs_run": 274
+    },
+    "43": {
+      "val": {
+        "loss": 3.3614717532866987,
+        "perplexity": 28.83159266036724,
+        "bits_per_token": 4.849578628555049,
+        "tokens": 3556
+      },
+      "test": {
+        "loss": 3.1521262478908887,
+        "perplexity": 23.38573562680456,
+        "bits_per_token": 4.54755690608812,
+        "tokens": 3556
+      },
+      "best_val_loss": 3.3614717532866987,
+      "best_step": 1458,
+      "epochs_run": 258,
+      "steps": 1548,
+      "stopped_early": true,
+      "training_seconds": 207.202002286911,
+      "checkpoint": "runs\\seed_ensemble\\seed-43-best.pt"
+    },
+    "44": {
+      "val": {
+        "loss": 3.281376876230315,
+        "perplexity": 26.612389452189813,
+        "bits_per_token": 4.734026146625193,
+        "tokens": 3556
+      },
+      "test": {
+        "loss": 3.0766049568510967,
+        "perplexity": 21.684656936554003,
+        "bits_per_token": 4.438602714023481,
+        "tokens": 3556
+      },
+      "best_val_loss": 3.281376876230315,
+      "best_step": 1560,
+      "epochs_run": 274,
+      "steps": 1644,
+      "stopped_early": true,
+      "training_seconds": 226.91744685173035,
+      "checkpoint": "runs\\seed_ensemble\\seed-44-best.pt"
+    },
+    "45": {
+      "val": {
+        "loss": 3.278625419625281,
+        "perplexity": 26.53926725985643,
+        "bits_per_token": 4.73005663382589,
+        "tokens": 3556
+      },
+      "test": {
+        "loss": 3.0771478882522496,
+        "perplexity": 21.696433414348597,
+        "bits_per_token": 4.439385998463467,
+        "tokens": 3556
+      },
+      "best_val_loss": 3.278625419625281,
+      "best_step": 1536,
+      "epochs_run": 270,
+      "steps": 1620,
+      "stopped_early": true,
+      "training_seconds": 220.44990491867065,
+      "checkpoint": "runs\\seed_ensemble\\seed-45-best.pt"
+    },
+    "46": {
+      "val": {
+        "loss": 3.299918107160433,
+        "perplexity": 27.11041868058064,
+        "bits_per_token": 4.760775488540052,
+        "tokens": 3556
+      },
+      "test": {
+        "loss": 3.105831802762936,
+        "perplexity": 22.327783565226614,
+        "bits_per_token": 4.480768139681317,
+        "tokens": 3556
+      },
+      "best_val_loss": 3.299918107160433,
+      "best_step": 1452,
+      "epochs_run": 257,
+      "steps": 1542,
+      "stopped_early": true,
+      "training_seconds": 207.3434603214264,
+      "checkpoint": "runs\\seed_ensemble\\seed-46-best.pt"
+    }
+  },
+  "prefix_ensembles": [
+    {
+      "seeds": [
+        42
+      ],
+      "n_models": 1,
+      "val_loss": 3.3477960335524464,
+      "test_loss": 3.151258436445444,
+      "test_perplexity": 23.365450021080978
+    },
+    {
+      "seeds": [
+        42,
+        43
+      ],
+      "n_models": 2,
+      "val_loss": 3.1663210067491563,
+      "val_perplexity": 23.720057701807843,
+      "test_loss": 2.973400480701631,
+      "test_perplexity": 19.5583143154579,
+      "test_bits_per_token": 4.289710128085104
+    },
+    {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n_models": 3,
+      "val_loss": 3.08709943361572,
+      "val_perplexity": 21.91342436255557,
+      "test_loss": 2.8961350534308212,
+      "test_perplexity": 18.104038834924538,
+      "test_bits_per_token": 4.178239679329339
+    },
+    {
+      "seeds": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "n_models": 4,
+      "val_loss": 3.0495188040459786,
+      "val_perplexity": 21.10518624846886,
+      "test_loss": 2.8645167828142575,
+      "test_perplexity": 17.54057524899651,
+      "test_bits_per_token": 4.132624157109337
+    },
+    {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "n_models": 5,
+      "val_loss": 3.0288857630589145,
+      "val_perplexity": 20.674183811544662,
+      "test_loss": 2.8504656522426886,
+      "test_perplexity": 17.295833809516015,
+      "test_bits_per_token": 4.112352660714851
+    }
+  ],
+  "elapsed_seconds": 862.6622877120972,
+  "finished_at": "2026-12-23T20:50:21+05:00"
+}

@@ -273,6 +273,7 @@ idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V
 ## Эксперименты
 
 * [experiments/README.md](experiments/README.md) — попытка **EMA + SWA** на рецепте RetirBas 0.6. EMA (0.995/0.998/0.999) и SWA по последним 3–80 эпохам не улучшили результат: лучшим остался RetirBas 0.6. Скрипт: `experiments/ema_swa.py`, полные результаты: `experiments/ema_swa_retirbas06_result.json`.
+* **Seed-ensemble 4 + 1**: RetirBas 0.6 (seed 42) + seeds 43–46, усреднение вероятностей. Ансамбль из 5 моделей: `val_loss=3.0289`, `test_loss=2.8505`, `test PPL=17.30` (у RetirBas 0.6: 3.3478 / 3.1513 / 23.37). Скрипт: `experiments/seed_ensemble.py`, результаты: `experiments/seed_ensemble_retirbas06_result.json`, чекпоинты: `runs/seed_ensemble/`.
 
 ## Тесты
 
