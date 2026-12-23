@@ -1,0 +1,124 @@
+{
+  "name": "RetirBas 0.9.5",
+  "slug": "RetirBas-0.9.5",
+  "saved_at": "2026-12-23T22:31:13+05:00",
+  "source_job_id": "78a4a26a10e7",
+  "source_filename": "вфефыуеь.txt",
+  "model_config": {
+    "vocab_size": 265,
+    "d": 104,
+    "n_layers": 1,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "parameter_count": 139155,
+  "tokenizer": {
+    "characters": 67197,
+    "char_alphabet": 112,
+    "tokens": 36781,
+    "vocab_size": 265,
+    "merges": 153,
+    "chars_per_token": 1.826948696337783,
+    "stages": [
+      {
+        "min_freq": 60,
+        "min_len": 2
+      },
+      {
+        "min_freq": 35,
+        "min_len": 3
+      }
+    ],
+    "stage_stats": [
+      {
+        "stage": 1,
+        "min_freq": 60,
+        "min_len": 2,
+        "vocab_before": 112,
+        "vocab_after": 221,
+        "merges": 109,
+        "added_tokens": 109
+      },
+      {
+        "stage": 2,
+        "min_freq": 35,
+        "min_len": 3,
+        "vocab_before": 221,
+        "vocab_after": 265,
+        "merges": 44,
+        "added_tokens": 44
+      }
+    ]
+  },
+  "training": {
+    "epochs_requested": 281,
+    "epochs_run": 158,
+    "steps": 1100,
+    "best_step": 1001,
+    "best_val_loss": 3.293992822430399,
+    "stopped_early": true,
+    "test": {
+      "loss": 3.143929823713442,
+      "perplexity": 23.194839618952777,
+      "bits_per_token": 4.535731965574295,
+      "tokens": 3556
+    },
+    "device": "cpu",
+    "train_config": {
+      "epochs": 281,
+      "batch_size": 34,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "grad_clip": 1.0,
+      "warmup_steps": 100,
+      "min_lr_ratio": 0.05,
+      "label_smoothing": 0.0,
+      "eval_every": 100,
+      "patience": 15,
+      "min_delta": 0.0001,
+      "seed": 42
+    }
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 679594,
+      "sha256": "ca78b743f3b8ee952c5654acc62445f1146d37bc7df137698aef15afb7fa521e"
+    },
+    "metrics.json": {
+      "bytes": 54354,
+      "sha256": "5ad82ec44b224ece0e31faa46d768dd746666c3cb79f0566c422d3efbc76536a"
+    },
+    "README.md": {
+      "bytes": 2045,
+      "sha256": "66739e13d141db2511cb802dbc161ea992154496f3910e0e7dda6820911ef7f6"
+    },
+    "snapshot.json": {
+      "bytes": 246480,
+      "sha256": "e4d44f95b6f91395f8a9b278000d3a040d5e2b533bac3aa88e4e7e7d602ac647"
+    },
+    "tokenized_ids.json": {
+      "bytes": 115516,
+      "sha256": "1bf392e64851a6bf83bd1014a39da4bb79a9bbd4f29c8785ec66a0bd2121a504"
+    },
+    "tokenizer.json": {
+      "bytes": 11185,
+      "sha256": "0085689028f842ea842d6435fb5b8e394e896e0e8da8583db1eac81861a705fc"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-0.9.5/best.pt')"
+}
