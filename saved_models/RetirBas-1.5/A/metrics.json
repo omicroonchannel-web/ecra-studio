@@ -1,0 +1,48 @@
+{
+  "name": "RetirBas 1.5 A",
+  "ensemble": "RetirBas 1.5",
+  "member": "A",
+  "seed": 43,
+  "val": {
+    "loss": 3.201904571498875,
+    "perplexity": 24.579298677738382,
+    "bits_per_token": 4.619371846701129,
+    "tokens": 3556
+  },
+  "test": {
+    "loss": 3.0725674366387796,
+    "perplexity": 21.597281205212948,
+    "bits_per_token": 4.432777803635682,
+    "tokens": 3556
+  },
+  "best_val_loss": 3.201904571498875,
+  "best_step": 369,
+  "epochs_run": 55,
+  "steps": 495,
+  "stopped_early": true,
+  "training_seconds": 259.5566191673279,
+  "parameter_count": 731651,
+  "model_config": {
+    "vocab_size": 265,
+    "d": 256,
+    "n_layers": 1,
+    "dropout": 0.1,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "tokenization": {
+    "vocab_size": 265,
+    "merges": 153,
+    "tokens": 36781
+  }
+}

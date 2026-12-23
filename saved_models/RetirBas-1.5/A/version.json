@@ -1,0 +1,68 @@
+{
+  "name": "RetirBas 1.5 A",
+  "slug": "RetirBas-1.5-A",
+  "ensemble": "RetirBas 1.5",
+  "member": "A",
+  "seed": 43,
+  "source_experiment": "experiments/seed_ensemble_115_retirbas115_result.json",
+  "model_config": {
+    "vocab_size": 265,
+    "d": 256,
+    "n_layers": 1,
+    "dropout": 0.1,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "parameter_count": 731651,
+  "training": {
+    "epochs_requested": 240,
+    "epochs_run": 55,
+    "steps": 495,
+    "best_step": 369,
+    "best_val_loss": 3.201904571498875,
+    "stopped_early": true,
+    "batch_size": 28,
+    "lr": 0.0003,
+    "warmup_steps": 100,
+    "eval_every": 100,
+    "patience": 15,
+    "test": {
+      "loss": 3.0725674366387796,
+      "perplexity": 21.597281205212948,
+      "bits_per_token": 4.432777803635682,
+      "tokens": 3556
+    }
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 3210730,
+      "sha256": "0c4ef246e8c39fe334b79b706e58129107f50e3462af3e58435f29248d635d5a"
+    },
+    "metrics.json": {
+      "bytes": 958,
+      "sha256": "b86c56f6172934487e16eb4201551d0c916ee870bdf2f9166348973027ccc287"
+    },
+    "README.md": {
+      "bytes": 1332,
+      "sha256": "2d6db8eeebaeb59d380a95b8b55088f1d5857839842c1863c344ddb714272792"
+    },
+    "tokenized_ids.json": {
+      "bytes": 115516,
+      "sha256": "1bf392e64851a6bf83bd1014a39da4bb79a9bbd4f29c8785ec66a0bd2121a504"
+    },
+    "tokenizer.json": {
+      "bytes": 11185,
+      "sha256": "0085689028f842ea842d6435fb5b8e394e896e0e8da8583db1eac81861a705fc"
+    }
+  }
+}
