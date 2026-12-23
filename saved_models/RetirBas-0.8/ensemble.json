@@ -2,8 +2,70 @@
   "name": "RetirBas 0.8",
   "type": "seed_ensemble",
   "n_models": 5,
-  "description": "4+1 seed ensemble: RetirBas 0.6 (seed 42) + seeds 43, 44, 45, 46",
+  "description": "4+1 seed ensemble: RetirBas 0.6 (seed 42, unchanged name) + RetirBas 0.8 A-D (seeds 43-46)",
   "inference": "arithmetic mean of per-model softmax probabilities before sampling/argmax",
+  "baseline_plus_one": {
+    "name": "RetirBas 0.6",
+    "seed": 42,
+    "checkpoint": "../RetirBas-0.6/best.pt",
+    "directory": "../RetirBas-0.6",
+    "val_loss": 3.3477957589285716,
+    "test_loss": 3.151258436445444,
+    "test_perplexity": 23.365450021080978,
+    "test_bits_per_token": 4.546304918819351,
+    "best_step": 1560,
+    "epochs_run": 274
+  },
+  "members": [
+    {
+      "letter": "A",
+      "name": "RetirBas 0.8 A",
+      "seed": 43,
+      "directory": "A",
+      "val_loss": 3.3614717532866987,
+      "test_loss": 3.1521262478908887,
+      "test_perplexity": 23.38573562680456,
+      "test_bits_per_token": 4.54755690608812,
+      "best_step": 1458,
+      "epochs_run": 258
+    },
+    {
+      "letter": "B",
+      "name": "RetirBas 0.8 B",
+      "seed": 44,
+      "directory": "B",
+      "val_loss": 3.281376876230315,
+      "test_loss": 3.0766049568510967,
+      "test_perplexity": 21.684656936554003,
+      "test_bits_per_token": 4.438602714023481,
+      "best_step": 1560,
+      "epochs_run": 274
+    },
+    {
+      "letter": "C",
+      "name": "RetirBas 0.8 C",
+      "seed": 45,
+      "directory": "C",
+      "val_loss": 3.278625419625281,
+      "test_loss": 3.0771478882522496,
+      "test_perplexity": 21.696433414348597,
+      "test_bits_per_token": 4.439385998463467,
+      "best_step": 1536,
+      "epochs_run": 270
+    },
+    {
+      "letter": "D",
+      "name": "RetirBas 0.8 D",
+      "seed": 46,
+      "directory": "D",
+      "val_loss": 3.299918107160433,
+      "test_loss": 3.105831802762936,
+      "test_perplexity": 22.327783565226614,
+      "test_bits_per_token": 4.480768139681317,
+      "best_step": 1452,
+      "epochs_run": 257
+    }
+  ],
   "architecture": {
     "vocab_size": 266,
     "d": 64,
@@ -31,68 +93,6 @@
     "patience": 15,
     "seed": 42
   },
-  "members": [
-    {
-      "letter": "A",
-      "name": "RetirBas 0.8 A",
-      "seed": 42,
-      "directory": "A",
-      "val_loss": 3.3477957589285716,
-      "test_loss": 3.151258436445444,
-      "test_perplexity": 23.365450021080978,
-      "test_bits_per_token": 4.546304918819351,
-      "best_step": 1560,
-      "epochs_run": 274
-    },
-    {
-      "letter": "B",
-      "name": "RetirBas 0.8 B",
-      "seed": 43,
-      "directory": "B",
-      "val_loss": 3.3614717532866987,
-      "test_loss": 3.1521262478908887,
-      "test_perplexity": 23.38573562680456,
-      "test_bits_per_token": 4.54755690608812,
-      "best_step": 1458,
-      "epochs_run": 258
-    },
-    {
-      "letter": "C",
-      "name": "RetirBas 0.8 C",
-      "seed": 44,
-      "directory": "C",
-      "val_loss": 3.281376876230315,
-      "test_loss": 3.0766049568510967,
-      "test_perplexity": 21.684656936554003,
-      "test_bits_per_token": 4.438602714023481,
-      "best_step": 1560,
-      "epochs_run": 274
-    },
-    {
-      "letter": "D",
-      "name": "RetirBas 0.8 D",
-      "seed": 45,
-      "directory": "D",
-      "val_loss": 3.278625419625281,
-      "test_loss": 3.0771478882522496,
-      "test_perplexity": 21.696433414348597,
-      "test_bits_per_token": 4.439385998463467,
-      "best_step": 1536,
-      "epochs_run": 270
-    },
-    {
-      "letter": "E",
-      "name": "RetirBas 0.8 E",
-      "seed": 46,
-      "directory": "E",
-      "val_loss": 3.299918107160433,
-      "test_loss": 3.105831802762936,
-      "test_perplexity": 22.327783565226614,
-      "test_bits_per_token": 4.480768139681317,
-      "best_step": 1452,
-      "epochs_run": 257
-    }
-  ],
   "parameter_count_per_member": 60099,
   "parameter_count_total": 300495,
   "ensemble_metrics": {
@@ -176,5 +176,5 @@
     }
   ],
   "source_experiment": "experiments/seed_ensemble_retirbas06_result.json",
-  "created_at": "2026-12-23T20:55:14+05:00"
+  "created_at": "2026-12-23T20:57:28+05:00"
 }

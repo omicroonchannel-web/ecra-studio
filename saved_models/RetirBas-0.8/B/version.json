@@ -3,8 +3,7 @@
   "slug": "RetirBas-0.8-B",
   "ensemble": "RetirBas 0.8",
   "member": "B",
-  "seed": 43,
-  "source_job_id": null,
+  "seed": 44,
   "source_experiment": "experiments/seed_ensemble_retirbas06_result.json",
   "model_config": {
     "vocab_size": 266,
@@ -27,10 +26,10 @@
   "parameter_count": 60099,
   "training": {
     "epochs_requested": 560,
-    "epochs_run": 258,
-    "steps": 1548,
-    "best_step": 1458,
-    "best_val_loss": 3.3614717532866987,
+    "epochs_run": 274,
+    "steps": 1644,
+    "best_step": 1560,
+    "best_val_loss": 3.281376876230315,
     "stopped_early": true,
     "batch_size": 38,
     "lr": 0.0003,
@@ -38,24 +37,24 @@
     "eval_every": 100,
     "patience": 15,
     "test": {
-      "loss": 3.1521262478908887,
-      "perplexity": 23.38573562680456,
-      "bits_per_token": 4.54755690608812,
+      "loss": 3.0766049568510967,
+      "perplexity": 21.684656936554003,
+      "bits_per_token": 4.438602714023481,
       "tokens": 3556
     }
   },
   "files": {
     "best.pt": {
       "bytes": 321258,
-      "sha256": "d94bcde5401bc848384e400803e7deb8c987185e0ef1e897f6f8846aefd4a762"
+      "sha256": "b2e4e1066a2240ee93ab0f840000ed823971a20d9c26400a4e07483585b88961"
     },
     "metrics.json": {
-      "bytes": 958,
-      "sha256": "28b6ce61d234fc34e5a952eba50c6e704ea19ae4b0096f18214a8d967679f675"
+      "bytes": 961,
+      "sha256": "53c7fbc9edfece2772915fe9e1aefd7a4640c54a202a17e606a60300c9dec1b0"
     },
     "README.md": {
-      "bytes": 1156,
-      "sha256": "fd2090b00c4fb254e1d2b1a7c3e714f33fa08451ca52dee0583a9acabe9b83c1"
+      "bytes": 1298,
+      "sha256": "28a5bfc9b9b53f815d51fede9bc38f5e8ae56aa401a7992716e4cb4f805cc1b8"
     },
     "tokenized_ids.json": {
       "bytes": 114638,

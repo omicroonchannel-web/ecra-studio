@@ -265,11 +265,11 @@ idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V
 
 | Версия | Job | Архитектура | Параметров | Best val loss | Test loss | Test PPL | Папка / архив |
 |---|---|---|---:|---:|---:|---:|---|
-| **RetirBas 0.8 A–E** (seed-ансамбль, 5 моделей) | seeds 42–46 | 5 × (`d=64`, 1 слой) | 300 495 суммарно | **3.0289** | **2.8505** | **17.30** | `saved_models/RetirBas-0.8/`, `saved_models/RetirBas-0.8.zip` |
-| **RetirBas 0.6** | `26200e213618` | `d=64`, 1 слой | 60 099 | **3.3478** | **3.1513** | **23.37** | `saved_models/RetirBas-0.6/`, `saved_models/RetirBas-0.6.zip` |
+| **RetirBas 0.8** (seed-ансамбль: RetirBas 0.6 + A–D) | seeds 42–46 | 5 × (`d=64`, 1 слой) | 300 495 суммарно | **3.0289** | **2.8505** | **17.30** | `saved_models/RetirBas-0.8/`, `saved_models/RetirBas-0.8.zip` |
+| RetirBas 0.6 | `26200e213618` | `d=64`, 1 слой | 60 099 | 3.3478 | 3.1513 | 23.37 | `saved_models/RetirBas-0.6/`, `saved_models/RetirBas-0.6.zip` |
 | RetirBas 0.5 | `1359755aa3ab` | `d=64`, 3 слоя | 145 993 | 3.4325 | 3.1767 | 23.97 | `saved_models/RetirBas-0.5/`, `saved_models/RetirBas-0.5.zip` |
 
-RetirBas 0.8 — **ансамбль из пяти моделей** A–E: на инференсе усредняются их вероятности. В папках `A/`…`E/` лежат отдельные чекпоинты (`best.pt`), токенизатор, метрики, `version.json` и README; `ensemble.json` — манифест ансамбля. У одиночных версий 0.5/0.6 в папках ещё есть `tokenized_ids.json`, `metrics.json`, `snapshot.json` и README. Удаление задачи в Studio или очистка `runs/web` эти копии не затрагивают.
+RetirBas 0.8 — **ансамбль из пяти моделей**: неизменённая RetirBas 0.6 (seed 42, «+1», старое имя) и четыре новых RetirBas 0.8 A–D (seeds 43–46). На инференсе усредняются их вероятности. В папках `A/`…`D/` лежат отдельные чекпоинты (`best.pt`), токенизатор, метрики, `version.json` и README; `ensemble.json` — манифест ансамбля. RetirBas 0.6 остаётся в `saved_models/RetirBas-0.6/` со старым названием. У одиночных версий 0.5/0.6 в папках ещё есть `tokenized_ids.json`, `metrics.json`, `snapshot.json` и README. Удаление задачи в Studio или очистка `runs/web` эти копии не затрагивают.
 
 ## Эксперименты
 
