@@ -261,12 +261,12 @@ idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V
 
 ## Сохранённые версии моделей
 
-Лучшая версия на 23.12.2026 сохранена независимо от истории Studio:
+Сохранённая версия **RetirBas 0.5** (job `1359755aa3ab`) лежит независимо от истории Studio:
 
-* `saved_models/ecra-datasetum-v3-3layer/` — `best.pt`, BPE-токенизатор, id корпуса, метрики, снимок задачи, `version.json` с SHA-256 и README;
-* `saved_models/ecra-datasetum-v3-3layer.zip` — тот же набор одним архивом.
+* `saved_models/RetirBas-0.5/` — `best.pt`, BPE-токенизатор, id корпуса, метрики, снимок задачи, `version.json` с SHA-256 и README;
+* `saved_models/RetirBas-0.5.zip` — тот же набор одним архивом.
 
-Модель: `d=64`, `n_layers=3`, 145 993 параметра, `best_val_loss=3.4325`, `test_loss=3.1767`, `test perplexity=23.97`. Удаление задачи `1359755aa3ab` в Studio или очистка `runs/web` эту копию не затрагивают.
+RetirBas 0.5: `d=64`, `n_layers=3`, 145 993 параметра, `best_val_loss=3.4325`, `test_loss=3.1767`, `test perplexity=23.97`. Удаление задачи `1359755aa3ab` в Studio или очистка `runs/web` эту копию не затрагивают.
 
 ## Тесты
 

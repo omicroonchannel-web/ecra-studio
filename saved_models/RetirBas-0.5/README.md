@@ -1,6 +1,7 @@
-# ECRA — Datasetum v3 (3 слоя, 145 993 параметра)
+# RetirBas 0.5 — ECRA (Datasetum v3, 3 слоя, 145 993 параметра)
 
-Сохранённая версия лучшей модели из задачи Studio `1359755aa3ab` (`Datasetum (1).txt`).
+**RetirBas 0.5** — сохранённая версия модели из задачи Studio `1359755aa3ab` (`Datasetum (1).txt`).
+В `best.pt` также записано поле `model_name = "RetirBas 0.5"`.
 
 ## Метрики
 
@@ -33,7 +34,7 @@
 Из корня проекта:
 
 ```powershell
-python -m ecra generate --checkpoint saved_models/ecra-datasetum-v3-3layer/best.pt `
+python -m ecra generate --checkpoint saved_models/RetirBas-0.5/best.pt `
   --prompt "Lotatuna" --max-new-tokens 64 `
   --temperature 0.9 --top-k 40 --top-p 0.95 --seed 42
 ```
@@ -52,7 +53,7 @@ import torch
 from ecra import load_model_from_checkpoint, generate, tokenizer_from_dict
 
 model, checkpoint = load_model_from_checkpoint(
-    "saved_models/ecra-datasetum-v3-3layer/best.pt"
+    "saved_models/RetirBas-0.5/best.pt"
 )
 tokenizer = tokenizer_from_dict(checkpoint["tokenizer"])
 prompt_ids = tokenizer.encode("Lotatuna")
@@ -62,4 +63,4 @@ new_ids = generate(prompt_ids, model, max_new_tokens=64,
 print(tokenizer.decode(prompt_ids + new_ids))
 ```
 
-Эта папка — независимая копия: удаление задачи `1359755aa3ab` в интерфейсе Studio или очистка `runs/web` её не затронет.
+RetirBas 0.5 — независимая копия: удаление задачи `1359755aa3ab` в интерфейсе Studio или очистка `runs/web` её не затронет.

@@ -1,6 +1,7 @@
 {
-  "name": "ecra-datasetum-v3-3layer",
-  "saved_at": "2026-12-23T12:05:24+05:00",
+  "name": "RetirBas 0.5",
+  "slug": "RetirBas-0.5",
+  "saved_at": "2026-12-23T19:48:33+05:00",
   "source_job_id": "1359755aa3ab",
   "source_filename": "Datasetum (1).txt",
   "model_config": {
@@ -74,16 +75,16 @@
   },
   "files": {
     "best.pt": {
-      "bytes": 675163,
-      "sha256": "89daeedd9db97fd004b6a9d1fc49c494bf44c44446242f307a5fb218e569dd85"
+      "bytes": 674000,
+      "sha256": "06f956056fada05f55a1b90448b50bd1607f730c3053bcffd5e8c821e9d75f76"
     },
     "metrics.json": {
       "bytes": 90437,
       "sha256": "991f2dd606d8d0df4fdabc5022debc4b7b4b4d2fdc267f47d0e8a62ffc2e9da9"
     },
     "README.md": {
-      "bytes": 2782,
-      "sha256": "b8e9044fc225c3052230342f1bdbc13426590b49d73064ef45a68f60717d756b"
+      "bytes": 2856,
+      "sha256": "eb152a13b0c18558c4ef426cb96c2dbcc8acdf464c51d4fb3b4a63821248783f"
     },
     "snapshot.json": {
       "bytes": 455844,
@@ -98,5 +99,5 @@
       "sha256": "0552894eb2306c0834068200c7f5f57554526c67ff475175ec963fb98d570097"
     }
   },
-  "load_example": "python -m ecra generate --checkpoint saved_models/ecra-datasetum-v3-3layer/best.pt --prompt Lotatuna --max-new-tokens 64 --temperature 0.9 --top-k 40 --top-p 0.95 --seed 42"
+  "load_example": "python -m ecra generate --checkpoint saved_models/RetirBas-0.5/best.pt --prompt Lotatuna --max-new-tokens 64 --temperature 0.9 --top-k 40 --top-p 0.95 --seed 42"
 }
