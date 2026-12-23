@@ -1,0 +1,180 @@
+{
+  "name": "RetirBas 0.8",
+  "type": "seed_ensemble",
+  "n_models": 5,
+  "description": "4+1 seed ensemble: RetirBas 0.6 (seed 42) + seeds 43, 44, 45, 46",
+  "inference": "arithmetic mean of per-model softmax probabilities before sampling/argmax",
+  "architecture": {
+    "vocab_size": 266,
+    "d": 64,
+    "n_layers": 1,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "training": {
+    "epochs": 560,
+    "batch_size": 38,
+    "lr": 0.0003,
+    "warmup_steps": 100,
+    "eval_every": 100,
+    "patience": 15,
+    "seed": 42
+  },
+  "members": [
+    {
+      "letter": "A",
+      "name": "RetirBas 0.8 A",
+      "seed": 42,
+      "directory": "A",
+      "val_loss": 3.3477957589285716,
+      "test_loss": 3.151258436445444,
+      "test_perplexity": 23.365450021080978,
+      "test_bits_per_token": 4.546304918819351,
+      "best_step": 1560,
+      "epochs_run": 274
+    },
+    {
+      "letter": "B",
+      "name": "RetirBas 0.8 B",
+      "seed": 43,
+      "directory": "B",
+      "val_loss": 3.3614717532866987,
+      "test_loss": 3.1521262478908887,
+      "test_perplexity": 23.38573562680456,
+      "test_bits_per_token": 4.54755690608812,
+      "best_step": 1458,
+      "epochs_run": 258
+    },
+    {
+      "letter": "C",
+      "name": "RetirBas 0.8 C",
+      "seed": 44,
+      "directory": "C",
+      "val_loss": 3.281376876230315,
+      "test_loss": 3.0766049568510967,
+      "test_perplexity": 21.684656936554003,
+      "test_bits_per_token": 4.438602714023481,
+      "best_step": 1560,
+      "epochs_run": 274
+    },
+    {
+      "letter": "D",
+      "name": "RetirBas 0.8 D",
+      "seed": 45,
+      "directory": "D",
+      "val_loss": 3.278625419625281,
+      "test_loss": 3.0771478882522496,
+      "test_perplexity": 21.696433414348597,
+      "test_bits_per_token": 4.439385998463467,
+      "best_step": 1536,
+      "epochs_run": 270
+    },
+    {
+      "letter": "E",
+      "name": "RetirBas 0.8 E",
+      "seed": 46,
+      "directory": "E",
+      "val_loss": 3.299918107160433,
+      "test_loss": 3.105831802762936,
+      "test_perplexity": 22.327783565226614,
+      "test_bits_per_token": 4.480768139681317,
+      "best_step": 1452,
+      "epochs_run": 257
+    }
+  ],
+  "parameter_count_per_member": 60099,
+  "parameter_count_total": 300495,
+  "ensemble_metrics": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_models": 5,
+    "val_loss": 3.0288857630589145,
+    "val_perplexity": 20.674183811544662,
+    "test_loss": 2.8504656522426886,
+    "test_perplexity": 17.295833809516015,
+    "test_bits_per_token": 4.112352660714851
+  },
+  "prefix_ensembles": [
+    {
+      "seeds": [
+        42
+      ],
+      "n_models": 1,
+      "val_loss": 3.3477960335524464,
+      "test_loss": 3.151258436445444,
+      "test_perplexity": 23.365450021080978
+    },
+    {
+      "seeds": [
+        42,
+        43
+      ],
+      "n_models": 2,
+      "val_loss": 3.1663210067491563,
+      "val_perplexity": 23.720057701807843,
+      "test_loss": 2.973400480701631,
+      "test_perplexity": 19.5583143154579,
+      "test_bits_per_token": 4.289710128085104
+    },
+    {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n_models": 3,
+      "val_loss": 3.08709943361572,
+      "val_perplexity": 21.91342436255557,
+      "test_loss": 2.8961350534308212,
+      "test_perplexity": 18.104038834924538,
+      "test_bits_per_token": 4.178239679329339
+    },
+    {
+      "seeds": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "n_models": 4,
+      "val_loss": 3.0495188040459786,
+      "val_perplexity": 21.10518624846886,
+      "test_loss": 2.8645167828142575,
+      "test_perplexity": 17.54057524899651,
+      "test_bits_per_token": 4.132624157109337
+    },
+    {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "n_models": 5,
+      "val_loss": 3.0288857630589145,
+      "val_perplexity": 20.674183811544662,
+      "test_loss": 2.8504656522426886,
+      "test_perplexity": 17.295833809516015,
+      "test_bits_per_token": 4.112352660714851
+    }
+  ],
+  "source_experiment": "experiments/seed_ensemble_retirbas06_result.json",
+  "created_at": "2026-12-23T20:55:14+05:00"
+}
