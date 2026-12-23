@@ -261,12 +261,14 @@ idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V
 
 ## Сохранённые версии моделей
 
-Сохранённая версия **RetirBas 0.5** (job `1359755aa3ab`) лежит независимо от истории Studio:
+Сохранённые версии лежат независимо от истории Studio:
 
-* `saved_models/RetirBas-0.5/` — `best.pt`, BPE-токенизатор, id корпуса, метрики, снимок задачи, `version.json` с SHA-256 и README;
-* `saved_models/RetirBas-0.5.zip` — тот же набор одним архивом.
+| Версия | Job | Архитектура | Параметров | Best val loss | Test loss | Test PPL | Папка / архив |
+|---|---|---|---:|---:|---:|---:|---|
+| **RetirBas 0.6** | `26200e213618` | `d=64`, 1 слой | 60 099 | **3.3478** | **3.1513** | **23.37** | `saved_models/RetirBas-0.6/`, `saved_models/RetirBas-0.6.zip` |
+| RetirBas 0.5 | `1359755aa3ab` | `d=64`, 3 слоя | 145 993 | 3.4325 | 3.1767 | 23.97 | `saved_models/RetirBas-0.5/`, `saved_models/RetirBas-0.5.zip` |
 
-RetirBas 0.5: `d=64`, `n_layers=3`, 145 993 параметра, `best_val_loss=3.4325`, `test_loss=3.1767`, `test perplexity=23.97`. Удаление задачи `1359755aa3ab` в Studio или очистка `runs/web` эту копию не затрагивают.
+В каждой папке: `best.pt`, BPE-токенизатор, id корпуса, метрики, снимок задачи, `version.json` с SHA-256 и README. Удаление задачи в Studio или очистка `runs/web` эти копии не затрагивают.
 
 ## Тесты
 

@@ -1,0 +1,105 @@
+{
+  "name": "RetirBas 0.6",
+  "slug": "RetirBas-0.6",
+  "saved_at": "2026-12-23T20:03:15+05:00",
+  "source_job_id": "26200e213618",
+  "source_filename": "Datasetum (1).txt",
+  "model_config": {
+    "vocab_size": 266,
+    "d": 64,
+    "n_layers": 1,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "parameter_count": 60099,
+  "tokenizer": {
+    "type": "bpe",
+    "vocab_size": 266,
+    "merges": 154,
+    "stages": [
+      {
+        "min_freq": 60,
+        "min_len": 2
+      },
+      {
+        "min_freq": 35,
+        "min_len": 3
+      }
+    ],
+    "stage_stats": [
+      {
+        "stage": 1,
+        "min_freq": 60,
+        "min_len": 2,
+        "vocab_before": 112,
+        "vocab_after": 219,
+        "merges": 107,
+        "added_tokens": 107
+      },
+      {
+        "stage": 2,
+        "min_freq": 35,
+        "min_len": 3,
+        "vocab_before": 219,
+        "vocab_after": 266,
+        "merges": 47,
+        "added_tokens": 47
+      }
+    ]
+  },
+  "training": {
+    "epochs_requested": 560,
+    "epochs_run": 274,
+    "stopped_early": true,
+    "steps": 1644,
+    "best_step": 1560,
+    "best_val_loss": 3.3477957589285716,
+    "test": {
+      "loss": 3.151258436445444,
+      "perplexity": 23.365450021080978,
+      "bits_per_token": 4.546304918819351,
+      "tokens": 3556
+    },
+    "device": "cpu",
+    "batch_size": 38,
+    "lr": 0.0003
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 321130,
+      "sha256": "9644451e67560d474235cce5932f1925ebb7976295a95d7360966d1248d4ea73"
+    },
+    "metrics.json": {
+      "bytes": 91604,
+      "sha256": "3927a9237415dbfe5de86e39c0231f214296446ef1a85e418378c8a6b685380c"
+    },
+    "README.md": {
+      "bytes": 3294,
+      "sha256": "d34b53ffc76c43b75679d04b2398391966f8ea734410af9bbc4806a0fa148bae"
+    },
+    "snapshot.json": {
+      "bytes": 386360,
+      "sha256": "da44dda2cb56096920cddfc67bef28aaca2da1a35dcc2d4e05e69e4ee856e1a9"
+    },
+    "tokenized_ids.json": {
+      "bytes": 114638,
+      "sha256": "b43ef7905428675774f8b1be85b4c3c9d560f9c7171885198a1d8c5647ba70b2"
+    },
+    "tokenizer.json": {
+      "bytes": 11246,
+      "sha256": "0552894eb2306c0834068200c7f5f57554526c67ff475175ec963fb98d570097"
+    }
+  },
+  "load_example": "python -m ecra generate --checkpoint saved_models/RetirBas-0.6/best.pt --prompt Lotatuna --max-new-tokens 64 --temperature 0.9 --top-k 40 --top-p 0.95 --seed 42"
+}
