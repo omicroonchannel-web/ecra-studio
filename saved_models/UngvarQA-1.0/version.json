@@ -1,0 +1,105 @@
+{
+  "name": "UngvarQA 1.0",
+  "slug": "UngvarQA-1.0",
+  "saved_at": "2026-12-24T18:07:13+05:00",
+  "task": "qa",
+  "description": "QA по Унгвару · test F1 0.462 · EM 0.000",
+  "base_model": "RetirBas 2.0",
+  "parameter_count": 267078,
+  "model_config": {
+    "vocab_size": 798,
+    "d": 96,
+    "n_layers": 2,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "qa": {
+    "format": "K: <context>\\nQ: <question>\\nA: <answer>\\n",
+    "answer_only_loss": true,
+    "validation": {
+      "exact_match": 0.0,
+      "token_f1": 0.4739682936111508
+    },
+    "test": {
+      "exact_match": 0.0,
+      "token_f1": 0.46175810721265265
+    }
+  },
+  "training": {
+    "method": "SFT from RetirBas 2.0 with prompt-masked answer-only cross-entropy",
+    "best_val_loss": 0.9261061928488992,
+    "val": {
+      "loss": 0.9261061928488992,
+      "perplexity": 2.5246594765206756,
+      "bits_per_token": 1.3360888117596648,
+      "tokens": 792
+    },
+    "test": {
+      "loss": 1.073524018839167,
+      "perplexity": 2.925671476166143,
+      "bits_per_token": 1.5487677782544564,
+      "tokens": 811
+    },
+    "best_epoch": 32,
+    "best_step": 1100,
+    "epochs_run": 39,
+    "stopped_early": true,
+    "training_seconds": 198.52591156959534,
+    "config": {
+      "epochs": 80,
+      "batch_size": 16,
+      "lr": 0.0001,
+      "weight_decay": 0.01,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "grad_clip": 1.0,
+      "warmup_steps": 40,
+      "min_lr_ratio": 0.05,
+      "label_smoothing": 0.0,
+      "eval_every": 50,
+      "patience": 12,
+      "min_delta": 0.0001,
+      "seed": 42
+    }
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 1408893,
+      "sha256": "f47b7c3e8b178de6314a35180b7e70b976f40b9512bf294a81d0d632d7c8edfe"
+    },
+    "metrics.json": {
+      "bytes": 16471,
+      "sha256": "b95cbf41d2b23a29bc9b6ed807689879061fe04ec8861a535e5b20e656de13a9"
+    },
+    "predictions.jsonl": {
+      "bytes": 43148,
+      "sha256": "4c0c40b9ae108e0ffc005483023b654a21dc77cf89ebbf2201cbf804b84f0f20"
+    },
+    "README.md": {
+      "bytes": 2265,
+      "sha256": "63b24590bc640fe98e8f02630ed6982b6236ddb4b9c8881eb2fb8b5683f988be"
+    },
+    "tokenizer.json": {
+      "bytes": 45259,
+      "sha256": "993fa89edb63cdca03a34c6e64cfdb555763aa69212fefb1ca81f2f5998bf160"
+    },
+    "training_result.json": {
+      "bytes": 21572,
+      "sha256": "fcf079ac3ba3d6f7234c6189f52e65063a904b31edc2ec88ebe4bb64d5a9a526"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/UngvarQA-1.0/best.pt')"
+}

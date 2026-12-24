@@ -117,6 +117,36 @@ class YttriumService:
                 seq_len=seq_len,
             )
 
+    def answer(self, payload: dict[str, Any]) -> dict[str, Any]:
+        """Answer a question with a saved QA checkpoint."""
+        info = resolve_model(payload.get("model"), self.models_dir)
+        if info.task != "qa":
+            raise ValueError("Выбранная модель не является QA-моделью")
+        question = payload.get("question", "")
+        context = payload.get("context", "") or ""
+        if not isinstance(question, str) or not question.strip():
+            raise ValueError("Введите вопрос.")
+        if not isinstance(context, str):
+            raise ValueError("context должен быть строкой")
+        prompt = (f"K: {context.strip()}\n" if context.strip() else "") + f"Q: {question.strip()}\nA: "
+        result = self.generate(
+            {
+                "model": info.id,
+                "prompt": prompt,
+                "max_new_tokens": payload.get("max_new_tokens", 24),
+                "temperature": 0.0,
+                "top_k": 0,
+                "top_p": 1.0,
+                "repetition_penalty": 1.0,
+                "seed": payload.get("seed", 42),
+            }
+        )
+        result["task"] = "qa"
+        result["question"] = question.strip()
+        result["context"] = context.strip()
+        result["answer"] = str(result.get("new_text", "")).split("\n", 1)[0].strip()
+        return result
+
 
 class YttriumHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
@@ -190,7 +220,7 @@ class YttriumHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         try:
             path = unquote(urlparse(self.path).path)
-            if path != "/api/generate":
+            if path not in ("/api/generate", "/api/qa"):
                 self._json(404, {"error": "Не найдено"})
                 return
             raw_length = self.headers.get("Content-Length", "0")
@@ -207,7 +237,7 @@ class YttriumHandler(BaseHTTPRequestHandler):
                 raise ValueError("Ожидался JSON") from None
             if not isinstance(payload, dict):
                 raise ValueError("JSON должен быть объектом")
-            result = self.server.service.generate(payload)
+            result = self.server.service.generate(payload) if path == "/api/generate" else self.server.service.answer(payload)
             self._json(200, result)
         except (BrokenPipeError, ConnectionResetError):
             pass

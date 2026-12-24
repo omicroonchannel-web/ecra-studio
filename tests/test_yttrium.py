@@ -54,6 +54,11 @@ class YttriumDiscoveryTests(unittest.TestCase):
         self.assertEqual(singleton.parameter_count, 60099)
         self.assertAlmostEqual(singleton.val_loss, 3.3477957589285716, places=7)
 
+        qa = resolve_model("UngvarQA 1.0", MODELS_DIR)
+        self.assertEqual(qa.kind, "single")
+        self.assertEqual(qa.task, "qa")
+        self.assertEqual(qa.parameter_count, 267078)
+
     def test_resolve_accepts_names_aliases_and_numbers(self):
         self.assertEqual(resolve_model("0.8", MODELS_DIR).name, "RetirBas 0.8")
         self.assertEqual(resolve_model("0.8 a", MODELS_DIR).name, "RetirBas 0.8 A")
@@ -149,12 +154,15 @@ class YttriumWebTests(unittest.TestCase):
         self.assertIn("Yttrium", text)
         self.assertIn('id="modelSelect"', text)
         self.assertIn('id="generateBtn"', text)
+        self.assertIn('id="qaPanel"', text)
+        self.assertIn('id="qaQuestion"', text)
 
         status, payload = http_json("GET", self.base + "/api/models")
         self.assertEqual(status, 200)
         names = [m["name"] for m in payload["models"]]
         self.assertIn("RetirBas 0.8", names)
         self.assertIn("RetirBas 0.6", names)
+        self.assertIn("UngvarQA 1.0", names)
         ensemble = next(m for m in payload["models"] if m["name"] == "RetirBas 0.8")
         self.assertEqual(ensemble["kind"], "ensemble")
         self.assertEqual(ensemble["n_members"], 5)
@@ -192,6 +200,29 @@ class YttriumWebTests(unittest.TestCase):
             {"model": "RetirBas 0.6", "prompt": "", "max_new_tokens": 1},
         )
         self.assertEqual(status, 400)
+
+    def test_qa_endpoint(self):
+        status, result = http_json(
+            "POST",
+            self.base + "/api/qa",
+            {"model": "UngvarQA 1.0", "question": "Naenu - utts?"},
+        )
+        self.assertEqual(status, 200, msg=result)
+        self.assertEqual(result["task"], "qa")
+        self.assertTrue(result["answer"])
+        self.assertNotIn("\n", result["answer"])
+        self.assertNotIn("\n", result["answer"].strip())
+
+        status, error = http_json(
+            "POST", self.base + "/api/qa", {"model": "UngvarQA 1.0", "question": ""}
+        )
+        self.assertEqual(status, 400)
+        self.assertIn("error", error)
+        status, error = http_json(
+            "POST", self.base + "/api/qa", {"model": "RetirBas 0.6", "question": "Naenu - utts?"}
+        )
+        self.assertEqual(status, 400)
+        self.assertIn("QA", error["error"])
 
 
 if __name__ == "__main__":

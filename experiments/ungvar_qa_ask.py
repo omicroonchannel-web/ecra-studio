@@ -10,7 +10,7 @@ from ecra import generate, load_model_from_checkpoint
 from ecra.bpe import BPETokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CHECKPOINT = ROOT / "runs" / "ungvar_qa" / "sft_v1" / "best.pt"
+DEFAULT_CHECKPOINT = ROOT / "saved_models" / "UngvarQA-1.0" / "best.pt"
 DEFAULT_DATASET = ROOT / "ungvar_qa" / "ungvar_qa_v1.jsonl"
 
 

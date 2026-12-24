@@ -39,6 +39,9 @@ select:focus,textarea:focus,input:focus{border-color:var(--violet);box-shadow:0 
 input[type=number]{font-family:var(--mono);font-size:12px}
 textarea{resize:vertical;min-height:95px;font-family:var(--mono);font-size:12.5px;line-height:1.6}
 .model-meta{margin:12px 0 16px;border:1px solid var(--line-soft,rgba(39,53,83,.65));border-radius:12px;padding:11px 12px;background:rgba(7,13,28,.52)}
+.qa-panel{margin:14px 0 16px;padding:12px 12px 2px;border:1px solid rgba(110,231,183,.25);border-radius:12px;background:rgba(110,231,183,.045)}
+.qa-panel h2{margin-top:0}
+.qa-hint{font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 10px}
 .model-title{font-size:14px;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .kind{font-size:9.5px;font-weight:700;letter-spacing:.03em;padding:3px 8px;border-radius:99px;border:1px solid rgba(34,211,238,.28);color:#67e8f9;background:rgba(34,211,238,.07);white-space:nowrap}
 .kind.ensemble{border-color:rgba(167,139,250,.35);color:#c4b5fd;background:rgba(167,139,250,.09)}
@@ -95,12 +98,26 @@ footer{max-width:1220px;margin:0 auto;padding:0 24px 24px;display:flex;justify-c
     <div class="model-meta" id="modelMeta">загрузка моделей…</div>
 
     <form id="genForm">
-      <h2>Промпт</h2>
-      <label class="field">
-        <span>Начальный текст</span>
-        <textarea id="prompt" rows="3" spellcheck="false" placeholder="Например, Lotatuna">Lotatuna</textarea>
-      </label>
-      <div class="grid">
+      <div id="promptSection">
+        <h2>Промпт</h2>
+        <label class="field">
+          <span>Начальный текст</span>
+          <textarea id="prompt" rows="3" spellcheck="false" placeholder="Например, Lotatuna">Lotatuna</textarea>
+        </label>
+      </div>
+      <div id="qaPanel" class="qa-panel hidden">
+        <h2>Вопрос по Унгвару</h2>
+        <label class="field">
+          <span>Контекст — необязательно</span>
+          <textarea id="qaContext" rows="2" spellcheck="false" placeholder="Для вопросов по тексту: вставьте контекст"></textarea>
+        </label>
+        <label class="field">
+          <span>Вопрос</span>
+          <textarea id="qaQuestion" rows="2" spellcheck="false" placeholder="Например, Naenu - utts?"></textarea>
+        </label>
+        <div class="qa-hint">QA-режим: вопрос и контекст сами оборачиваются в формат K:/Q:/A:, ответ — жадный, до первого переноса строки.</div>
+      </div>
+      <div class="grid" id="settingsGrid">
         <label class="field"><span>max_new_tokens</span><input id="maxTokens" type="number" required min="0" max="2048" step="1" value="64"></label>
         <label class="field"><span>temperature · 0 = greedy</span><input id="temperature" type="number" required min="0" max="2" step="0.05" value="0.9"></label>
         <label class="field"><span>top_k · 0 = выкл</span><input id="topK" type="number" required min="0" max="10000" step="1" value="40"></label>
@@ -127,6 +144,7 @@ footer{max-width:1220px;margin:0 auto;padding:0 24px 24px;display:flex;justify-c
       <h2>Что такое Yttrium</h2>
       <p>Отдельный движок запуска ECRA. Он не обучает модели, а загружает уже сохранённые версии из <code>saved_models/</code> и даёт выбрать одну из них.</p>
       <p><b>RetirBas 0.8</b> — seed-ансамбль из пяти моделей: RetirBas 0.6 + A–D. Для него Yttrium усредняет вероятности (softmax) пяти моделей на каждом шаге. Одиночные <b>RetirBas 0.6</b>, <b>0.5</b>, а также участники <b>0.8 A–D</b> доступны для прямого запуска.</p>
+      <p><b>UngvarQA 1.0</b> — отдельная QA-модель. При её выборе вместо промпта появятся поля «Контекст» и «Вопрос»; Yttrium сам добавит формат <code>K:/Q:/A:</code> и вернёт ответ до переноса строки.</p>
       <div class="chips"><span class="chip">ECRA</span><span class="chip">RetirBas 0.5 / 0.6</span><span class="chip">RetirBas 0.8 ensemble</span><span class="chip">100% local</span></div>
     </section>
   </section>
@@ -172,13 +190,24 @@ footer{max-width:1220px;margin:0 auto;padding:0 24px 24px;display:flex;justify-c
   function currentModel() {
     return state.models.find((m) => m.id === $('modelSelect').value) || null;
   }
+  function isQaModel(model) {
+    return !!(model && model.task === 'qa');
+  }
+  function applyMode() {
+    const qa = isQaModel(currentModel());
+    $('promptSection').classList.toggle('hidden', qa);
+    $('qaPanel').classList.toggle('hidden', !qa);
+    $('settingsGrid').classList.toggle('hidden', qa);
+    if (!state.generating) $('generateBtn').textContent = qa ? '✦ Ответить' : '✦ Сгенерировать';
+  }
   function renderModelMeta() {
     const m = currentModel();
     if (!m) {
       $('modelMeta').textContent = 'Модель не выбрана';
+      applyMode();
       return;
     }
-    const kind = m.kind === 'ensemble' ? ('ансамбль · ' + m.n_members + ' моделей') : 'одна модель';
+    const kind = isQaModel(m) ? 'QA-модель' : (m.kind === 'ensemble' ? ('ансамбль · ' + m.n_members + ' моделей') : 'одна модель');
     const desc = m.description ? '<div class="model-desc">' + esc(m.description) + '</div>' : '';
     $('modelMeta').innerHTML =
       '<div class="model-title"><span>' + esc(m.name) + '</span><span class="kind ' + (m.kind === 'ensemble' ? 'ensemble' : '') + '">' + esc(kind) + '</span></div>' +
@@ -188,6 +217,7 @@ footer{max-width:1220px;margin:0 auto;padding:0 24px 24px;display:flex;justify-c
         '<div><strong>' + esc(fmt(m.test_loss, 4)) + '</strong><span>test loss</span></div>' +
         '<div><strong>' + esc(fmt(m.test_perplexity, 2)) + '</strong><span>test PPL</span></div>' +
       '</div>' + desc;
+    applyMode();
   }
   function fillModels(previousId) {
     const select = $('modelSelect');
@@ -195,7 +225,7 @@ footer{max-width:1220px;margin:0 auto;padding:0 24px 24px;display:flex;justify-c
     for (const m of state.models) {
       const option = document.createElement('option');
       option.value = m.id;
-      option.textContent = m.name + (m.kind === 'ensemble' ? ' — ансамбль ' + m.n_members + ' моделей' : ' — single');
+      option.textContent = m.name + (isQaModel(m) ? ' — QA' : (m.kind === 'ensemble' ? ' — ансамбль ' + m.n_members + ' моделей' : ' — single'));
       select.appendChild(option);
     }
     if (previousId && state.models.some((m) => m.id === previousId)) {
@@ -233,31 +263,49 @@ footer{max-width:1220px;margin:0 auto;padding:0 24px 24px;display:flex;justify-c
     if (ev) ev.preventDefault();
     if (state.generating) return;
     hideError();
-    const prompt = $('prompt').value;
-    if (!prompt) {
-      showError('Введите промпт.');
-      return;
-    }
     const model = currentModel();
     if (!model) {
       showError('Сначала выберите модель.');
       return;
     }
-    const payload = {
-      model: model.id,
-      prompt: prompt,
-      max_new_tokens: Number($('maxTokens').value),
-      temperature: Number($('temperature').value),
-      top_k: Number($('topK').value),
-      top_p: Number($('topP').value),
-      repetition_penalty: Number($('repetition').value),
-      seed: Number($('seed').value)
-    };
+    const qa = isQaModel(model);
+    let payload;
+    if (qa) {
+      const question = $('qaQuestion').value.trim();
+      const context = $('qaContext').value.trim();
+      if (!question) {
+        showError('Введите вопрос.');
+        return;
+      }
+      payload = {
+        model: model.id,
+        question: question,
+        context: context,
+        max_new_tokens: 24,
+        seed: 42
+      };
+    } else {
+      const prompt = $('prompt').value;
+      if (!prompt) {
+        showError('Введите промпт.');
+        return;
+      }
+      payload = {
+        model: model.id,
+        prompt: prompt,
+        max_new_tokens: Number($('maxTokens').value),
+        temperature: Number($('temperature').value),
+        top_k: Number($('topK').value),
+        top_p: Number($('topP').value),
+        repetition_penalty: Number($('repetition').value),
+        seed: Number($('seed').value)
+      };
+    }
     state.generating = true;
     $('generateBtn').disabled = true;
-    $('generateBtn').textContent = 'Генерация…';
+    $('generateBtn').textContent = qa ? 'Ответ…' : 'Генерация…';
     try {
-      const response = await fetch('/api/generate', {
+      const response = await fetch(qa ? '/api/qa' : '/api/generate', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(payload)
@@ -265,16 +313,22 @@ footer{max-width:1220px;margin:0 auto;padding:0 24px 24px;display:flex;justify-c
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
       const output = $('output');
-      output.textContent = data.text;
-      const label = data.kind === 'ensemble' ? (' · ансамбль ' + data.n_members + ' моделей') : '';
-      $('meta').textContent = data.model + label + ' · промпт ' + data.prompt_tokens + ' ток. → +' +
-        data.new_tokens + ' новых · ' + Number(data.elapsed_seconds).toFixed(2) + ' с';
+      if (qa) {
+        output.textContent = data.answer || '(пустой ответ)';
+        $('meta').textContent = 'QA · ' + data.model + ' · ответ ' + data.new_tokens + ' ток. · ' +
+          Number(data.elapsed_seconds).toFixed(2) + ' с';
+      } else {
+        output.textContent = data.text;
+        const label = data.kind === 'ensemble' ? (' · ансамбль ' + data.n_members + ' моделей') : '';
+        $('meta').textContent = data.model + label + ' · промпт ' + data.prompt_tokens + ' ток. → +' +
+          data.new_tokens + ' новых · ' + Number(data.elapsed_seconds).toFixed(2) + ' с';
+      }
     } catch (err) {
       showError('Ошибка генерации: ' + err.message);
     } finally {
       state.generating = false;
       $('generateBtn').disabled = false;
-      $('generateBtn').textContent = '✦ Сгенерировать';
+      $('generateBtn').textContent = qa ? '✦ Ответить' : '✦ Сгенерировать';
     }
   }
   function wire() {

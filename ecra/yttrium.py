@@ -63,6 +63,7 @@ class ModelInfo:
     seed: Optional[int] = None
     description: str = ""
     member_names: tuple[str, ...] = ()
+    task: str = "language_model"
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -116,7 +117,8 @@ def discover_models(models_dir: str | Path | None = None) -> list[ModelInfo]:
             test_loss=_float_or_none(test.get("loss")),
             test_perplexity=_float_or_none(test.get("perplexity")),
             seed=int(seed) if isinstance(seed, (int, float)) else None,
-            description="одна ECRA-модель",
+            description=str(data.get("description") or "одна ECRA-модель"),
+            task=str(data.get("task") or "language_model"),
         )
 
     # Ensembles have ensemble.json at their root.
