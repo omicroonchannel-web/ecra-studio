@@ -1,0 +1,502 @@
+{
+  "experiment": "seed_ensemble_16_independent_8_models",
+  "description": "RetirBas 1.6 (hard seed42+KD50) + 7 independent hard-trained RMSNorm+MTP3 variants (hard 43..49 -> KD51..57)",
+  "created_at": "2026-12-24T09:39:52+05:00",
+  "base": {
+    "name": "RetirBas 1.6",
+    "hard_seed": 42,
+    "kd_seed": 50,
+    "checkpoint": "saved_models/RetirBas-1.6/best.pt",
+    "val_loss": 3.1242508260686166,
+    "test_loss": 2.938795126195163,
+    "test_perplexity": 18.89306882928891
+  },
+  "new_models": [
+    {
+      "hard_seed": 43,
+      "kd_seed": 51,
+      "hard": {
+        "val_loss": 3.190450558914511,
+        "test_loss": 3.0595519127003654,
+        "test_perplexity": 21.318002695307825,
+        "best_step": 459,
+        "epochs_run": 65,
+        "stopped_early": true,
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-43\\best.pt"
+      },
+      "converted_init": {
+        "val": {
+          "loss": 3.1914337123875143,
+          "perplexity": 24.323275037137396,
+          "bits_per_token": 4.604265590187321,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 3.062017760475253,
+          "perplexity": 21.37063450917109,
+          "bits_per_token": 4.417557838151577,
+          "tokens": 3556
+        },
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-43\\vocab266_init.pt"
+      },
+      "kd": {
+        "name": "RetirBas 1.6 seed 51",
+        "seed": 51,
+        "val": {
+          "loss": 3.1177037928852642,
+          "perplexity": 22.59443852172396,
+          "bits_per_token": 4.497895800956282,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 2.9659427947483126,
+          "perplexity": 19.412997088148717,
+          "bits_per_token": 4.278950961543743,
+          "tokens": 3556
+        },
+        "best_epoch": 12,
+        "epochs_run": 27,
+        "training_seconds": 110.12110304832458,
+        "checkpoint": "runs\\seed_ensemble_16_independent\\seed-51\\best.pt"
+      }
+    },
+    {
+      "hard_seed": 44,
+      "kd_seed": 52,
+      "hard": {
+        "val_loss": 3.242880650660855,
+        "test_loss": 3.0806509904035435,
+        "test_perplexity": 21.77257151883448,
+        "best_step": 477,
+        "epochs_run": 67,
+        "stopped_early": true,
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-44\\best.pt"
+      },
+      "converted_init": {
+        "val": {
+          "loss": 3.235255444143701,
+          "perplexity": 25.412862516707136,
+          "bits_per_token": 4.667486985275138,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 3.0699464263744374,
+          "perplexity": 21.540748628088114,
+          "bits_per_token": 4.428996485125196,
+          "tokens": 3556
+        },
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-44\\vocab266_init.pt"
+      },
+      "kd": {
+        "name": "RetirBas 1.6 seed 52",
+        "seed": 52,
+        "val": {
+          "loss": 3.12263713617829,
+          "perplexity": 22.706180046486473,
+          "bits_per_token": 4.505013110860134,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 2.9592622943616425,
+          "perplexity": 19.283740782709682,
+          "bits_per_token": 4.269313036765237,
+          "tokens": 3556
+        },
+        "best_epoch": 38,
+        "epochs_run": 53,
+        "training_seconds": 489.08839106559753,
+        "checkpoint": "runs\\seed_ensemble_16_independent\\seed-52\\best.pt"
+      }
+    },
+    {
+      "hard_seed": 45,
+      "kd_seed": 53,
+      "hard": {
+        "val_loss": 3.156095661382171,
+        "test_loss": 2.9702939354260405,
+        "test_perplexity": 19.497649803836204,
+        "best_step": 522,
+        "epochs_run": 72,
+        "stopped_early": true,
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-45\\best.pt"
+      },
+      "converted_init": {
+        "val": {
+          "loss": 3.1456302947483126,
+          "perplexity": 23.234315326019168,
+          "bits_per_token": 4.538185226703479,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 2.975825958766873,
+          "perplexity": 19.605810154596544,
+          "bits_per_token": 4.293209353261613,
+          "tokens": 3556
+        },
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-45\\vocab266_init.pt"
+      },
+      "kd": {
+        "name": "RetirBas 1.6 seed 53",
+        "seed": 53,
+        "val": {
+          "loss": 3.062559044133155,
+          "perplexity": 21.382205215624555,
+          "bits_per_token": 4.418338745400547,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 2.88533244867829,
+          "perplexity": 17.909520602383687,
+          "bits_per_token": 4.162654815024179,
+          "tokens": 3556
+        },
+        "best_epoch": 21,
+        "epochs_run": 36,
+        "training_seconds": 334.4585928916931,
+        "checkpoint": "runs\\seed_ensemble_16_independent\\seed-53\\best.pt"
+      }
+    },
+    {
+      "hard_seed": 46,
+      "kd_seed": 54,
+      "hard": {
+        "val_loss": 3.206701152102081,
+        "test_loss": 3.080998114981721,
+        "test_perplexity": 21.78013062543874,
+        "best_step": 450,
+        "epochs_run": 64,
+        "stopped_early": true,
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-46\\best.pt"
+      },
+      "converted_init": {
+        "val": {
+          "loss": 3.19998110587739,
+          "perplexity": 24.532066680854754,
+          "bits_per_token": 4.616596872387692,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 3.073285303448397,
+          "perplexity": 21.612790742793223,
+          "bits_per_token": 4.4338134665219355,
+          "tokens": 3556
+        },
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-46\\vocab266_init.pt"
+      },
+      "kd": {
+        "name": "RetirBas 1.6 seed 54",
+        "seed": 54,
+        "val": {
+          "loss": 3.119783244867829,
+          "perplexity": 22.64147145611923,
+          "bits_per_token": 4.500895816019296,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 2.9625984251968505,
+          "perplexity": 19.34818129617772,
+          "bits_per_token": 4.274126056176949,
+          "tokens": 3556
+        },
+        "best_epoch": 40,
+        "epochs_run": 55,
+        "training_seconds": 440.3697910308838,
+        "checkpoint": "runs\\seed_ensemble_16_independent\\seed-54\\best.pt"
+      }
+    },
+    {
+      "hard_seed": 47,
+      "kd_seed": 55,
+      "hard": {
+        "val_loss": 3.3249053096878516,
+        "test_loss": 3.163060946727362,
+        "test_perplexity": 23.642854801400087,
+        "best_step": 468,
+        "epochs_run": 66,
+        "stopped_early": true,
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-47\\best.pt"
+      },
+      "converted_init": {
+        "val": {
+          "loss": 3.3189327896512935,
+          "perplexity": 27.630846892261065,
+          "bits_per_token": 4.788207876673694,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 3.1621261270563834,
+          "perplexity": 23.620763323036705,
+          "bits_per_token": 4.561983682169669,
+          "tokens": 3556
+        },
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-47\\vocab266_init.pt"
+      },
+      "kd": {
+        "name": "RetirBas 1.6 seed 55",
+        "seed": 55,
+        "val": {
+          "loss": 3.1978838033429415,
+          "perplexity": 24.48066943186002,
+          "bits_per_token": 4.613571104421999,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 3.0218600604611923,
+          "perplexity": 20.52944219578305,
+          "bits_per_token": 4.3596225234877855,
+          "tokens": 3556
+        },
+        "best_epoch": 42,
+        "epochs_run": 57,
+        "training_seconds": 439.8091549873352,
+        "checkpoint": "runs\\seed_ensemble_16_independent\\seed-55\\best.pt"
+      }
+    },
+    {
+      "hard_seed": 48,
+      "kd_seed": 56,
+      "hard": {
+        "val_loss": 3.2025227498418167,
+        "test_loss": 2.9856706754429134,
+        "test_perplexity": 19.79977700855569,
+        "best_step": 459,
+        "epochs_run": 65,
+        "stopped_early": true,
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-48\\best.pt"
+      },
+      "converted_init": {
+        "val": {
+          "loss": 3.198217196727362,
+          "perplexity": 24.488832485773262,
+          "bits_per_token": 4.6140520894043675,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 2.9931613162612485,
+          "perplexity": 19.948646895750322,
+          "bits_per_token": 4.318218987550786,
+          "tokens": 3556
+        },
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-48\\vocab266_init.pt"
+      },
+      "kd": {
+        "name": "RetirBas 1.6 seed 56",
+        "seed": 56,
+        "val": {
+          "loss": 3.1154071134174632,
+          "perplexity": 22.54260588294687,
+          "bits_per_token": 4.494582392877574,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 2.9040148362802305,
+          "perplexity": 18.24725825756406,
+          "bits_per_token": 4.189607802969464,
+          "tokens": 3556
+        },
+        "best_epoch": 19,
+        "epochs_run": 34,
+        "training_seconds": 295.2447955608368,
+        "checkpoint": "runs\\seed_ensemble_16_independent\\seed-56\\best.pt"
+      }
+    },
+    {
+      "hard_seed": 49,
+      "kd_seed": 57,
+      "hard": {
+        "val_loss": 3.1491147224760967,
+        "test_loss": 3.020990052024747,
+        "test_perplexity": 20.511589175142593,
+        "best_step": 486,
+        "epochs_run": 67,
+        "stopped_early": true,
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-49\\best.pt"
+      },
+      "converted_init": {
+        "val": {
+          "loss": 3.148445464092379,
+          "perplexity": 23.299816012759297,
+          "bits_per_token": 4.542246657555426,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 3.026539102045838,
+          "perplexity": 20.625725390398404,
+          "bits_per_token": 4.366372953578067,
+          "tokens": 3556
+        },
+        "checkpoint": "runs\\arch_mtp_rmsnorm_independent\\seed-49\\vocab266_init.pt"
+      },
+      "kd": {
+        "name": "RetirBas 1.6 seed 57",
+        "seed": 57,
+        "val": {
+          "loss": 3.067980668676181,
+          "perplexity": 21.49844632730501,
+          "bits_per_token": 4.426160496242332,
+          "tokens": 3556
+        },
+        "test": {
+          "loss": 2.9199537313695165,
+          "perplexity": 18.540429599614868,
+          "bits_per_token": 4.212602767872026,
+          "tokens": 3556
+        },
+        "best_epoch": 27,
+        "epochs_run": 42,
+        "training_seconds": 271.30850195884705,
+        "checkpoint": "runs\\seed_ensemble_16_independent\\seed-57\\best.pt"
+      }
+    }
+  ],
+  "architecture": {
+    "vocab_size": 266,
+    "d": 256,
+    "n_layers": 1,
+    "dropout": 0.1,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "arch_variant": "mtp_rmsnorm",
+  "mtp_n_heads": 3,
+  "mtp_loss_weights": [
+    1.0,
+    0.5,
+    0.25
+  ],
+  "teacher": "RetirBas 0.8 (5-model ensemble)",
+  "data": {
+    "tokenizer": "RetirBas 0.8 / 0.6 (vocab266)",
+    "val_windows": 28,
+    "test_windows": 28
+  },
+  "prefix_ensembles": [
+    {
+      "seeds": [
+        50
+      ],
+      "n_models": 1,
+      "val_loss": 3.1242508260686166,
+      "test_loss": 2.938795126195163,
+      "test_perplexity": 18.89306882928891,
+      "test_bits_per_token": 4.239785154750417
+    },
+    {
+      "seeds": [
+        50,
+        51
+      ],
+      "n_models": 2,
+      "val_loss": 3.0257954205919573,
+      "val_perplexity": 20.610392123192636,
+      "test_loss": 2.8639334817034587,
+      "test_perplexity": 17.530346795393907,
+      "test_bits_per_token": 4.131782631489443
+    },
+    {
+      "seeds": [
+        50,
+        51,
+        52
+      ],
+      "n_models": 3,
+      "val_loss": 2.997732705286839,
+      "val_perplexity": 20.040048678625432,
+      "test_loss": 2.83594766108338,
+      "test_perplexity": 17.046546997585143,
+      "test_bits_per_token": 4.091407626865648
+    },
+    {
+      "seeds": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "n_models": 4,
+      "val_loss": 2.9694681414334925,
+      "val_perplexity": 19.4815554080017,
+      "test_loss": 2.8065456051392013,
+      "test_perplexity": 16.55263999041996,
+      "test_bits_per_token": 4.048989426563041
+    },
+    {
+      "seeds": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "n_models": 5,
+      "val_loss": 2.961711115456271,
+      "val_perplexity": 19.331021080790137,
+      "test_loss": 2.8033204223495503,
+      "test_perplexity": 16.49934069698224,
+      "test_bits_per_token": 4.044336471346451
+    },
+    {
+      "seeds": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "n_models": 6,
+      "val_loss": 2.9571026522075368,
+      "val_perplexity": 19.2421397410772,
+      "test_loss": 2.799769535643982,
+      "test_perplexity": 16.440857302854457,
+      "test_bits_per_token": 4.039213624705569
+    },
+    {
+      "seeds": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "n_models": 7,
+      "val_loss": 2.951273485833802,
+      "val_perplexity": 19.13030038891919,
+      "test_loss": 2.7917115218996065,
+      "test_perplexity": 16.308908983391653,
+      "test_bits_per_token": 4.027588368237143
+    },
+    {
+      "seeds": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "n_models": 8,
+      "val_loss": 2.941524063642435,
+      "val_perplexity": 18.944697245630234,
+      "test_loss": 2.787369169185883,
+      "test_perplexity": 16.238243486505016,
+      "test_bits_per_token": 4.021323677511264
+    }
+  ],
+  "elapsed_seconds": 401.20007252693176,
+  "finished_at": "2026-12-24T09:39:52+05:00"
+}

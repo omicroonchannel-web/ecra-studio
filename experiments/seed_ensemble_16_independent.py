@@ -23,6 +23,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
@@ -59,13 +60,28 @@ def save_json(path: Path, data: dict) -> None:
 def run_logged(cmd: list[str], log_path: Path) -> None:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with log_path.open("a", encoding="utf-8") as log:
-        log.write(f"\n===== {datetime.now().astimezone().isoformat()} =====\n")
-        log.write(" ".join(cmd) + "\n")
-        log.flush()
-        result = subprocess.run(cmd, cwd=ROOT, env=os.environ.copy(), stdout=log, stderr=subprocess.STDOUT)
-    if result.returncode != 0:
+        for attempt in range(2):
+            log.write(f"\n===== {datetime.now().astimezone().isoformat()} attempt {attempt + 1} =====\n")
+            log.write(" ".join(cmd) + "\n")
+            log.flush()
+            try:
+                result = subprocess.run(cmd, cwd=ROOT, env=os.environ.copy(), stdout=log, stderr=subprocess.STDOUT)
+            except OSError as exc:
+                log.write(f"OSError starting subprocess: {exc!r}\n")
+                log.flush()
+                if attempt == 0:
+                    time.sleep(2)
+                    continue
+                raise
+            if result.returncode == 0:
+                return
+            log.write(f"subprocess exited with code {result.returncode}\n")
+            log.flush()
+            if attempt == 0:
+                time.sleep(2)
+                continue
         tail = log_path.read_text(encoding="utf-8", errors="replace")[-2000:]
-        raise RuntimeError(f"command failed ({result.returncode}): {' '.join(cmd)}\n{tail}")
+        raise RuntimeError(f"command failed: {' '.join(cmd)}\n{tail}")
 
 
 def train_one(hard_seed: int, kd_seed: int) -> dict:
@@ -162,13 +178,22 @@ def main() -> int:
 
     say(f"starting 7 independent RetirBas 1.6 trainings with {workers} workers")
     entries: dict[int, dict] = {}
+    errors: dict[int, str] = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(train_one, h, k): (h, k) for h, k in PAIRS}
         for future in as_completed(futures):
             h, k = futures[future]
-            entry = future.result()
+            try:
+                entry = future.result()
+            except Exception as exc:  # one failed seed must not discard completed seeds
+                errors[k] = repr(exc)
+                say(f"worker FAILED hard={h} kd={k}: {exc!r}")
+                traceback.print_exc()
+                continue
             entries[k] = entry
             say(f"worker finished hard={h} kd={k}")
+    if errors:
+        raise RuntimeError(f"{len(errors)} independent training(s) failed: {errors}")
 
     # Evaluate models in stable seed order: base 50, then KD seeds 51..57.
     tokenized_ids = json.loads((DATA / "tokenized_ids.json").read_text(encoding="utf-8"))
