@@ -343,9 +343,15 @@ def train_variant(
     )
 
 
-def main() -> int:
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--out-dir", type=Path, default=None)
+    args = parser.parse_args(argv)
+    out_dir = Path(args.out_dir).resolve() if args.out_dir else OUT_DIR
+    out_json = out_dir / "results.json"
     started = time.time()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     tokenized_ids = json.loads((SOURCE / "tokenized_ids.json").read_text(encoding="utf-8"))
     tokenizer_data = json.loads((SOURCE / "tokenizer.json").read_text(encoding="utf-8"))
     train_ids, val_ids, test_ids = split_contiguous(tokenized_ids, (0.8, 0.1, 0.1))
@@ -354,7 +360,7 @@ def main() -> int:
     test_windows = make_windows(test_ids, 128)
     print(f"data: ids={len(tokenized_ids)} windows={len(train_windows)}/{len(val_windows)}/{len(test_windows)}", flush=True)
 
-    seed = 42
+    seed = int(args.seed)
     torch.manual_seed(seed)
     model = ECRA_MTP_RMSNorm(
         vocab_size=265,
@@ -387,7 +393,7 @@ def main() -> int:
         seed=seed,
     )
     loss_weights = (1.0, 0.5, 0.25)
-    checkpoint_path = OUT_DIR / "best.pt"
+    checkpoint_path = out_dir / "best.pt"
 
     def on_eval(record: dict) -> None:
         ep = record["epoch"] + 1
@@ -439,7 +445,7 @@ def main() -> int:
             **asdict(cfg),
             "loss": "weighted mean of masked next-token CE for +1,+2,+3 heads",
             "loss_weights": list(loss_weights),
-            "optimization": "same recipe as RetirBas 1.1.5 (seed 42, from scratch)",
+            "optimization": f"same recipe as RetirBas 1.1.5 (seed {seed}, from scratch)",
         },
         "data": {
             "tokenizer": "RetirBas 1.1.5 (vocab 265)",
@@ -459,8 +465,8 @@ def main() -> int:
         "checkpoint": str(checkpoint_path.relative_to(ROOT)),
         "history": history.history,
     }
-    OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"saved: {OUT_JSON}", flush=True)
+    out_json.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"saved: {out_json}", flush=True)
     return 0
 
 
