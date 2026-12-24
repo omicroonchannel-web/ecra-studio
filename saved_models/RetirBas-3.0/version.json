@@ -1,6 +1,6 @@
 {
-  "name": "UngvarQA 1.0",
-  "slug": "UngvarQA-1.0",
+  "name": "RetirBas 3.0",
+  "slug": "RetirBas-3.0",
   "saved_at": "2026-12-24T18:07:13+05:00",
   "task": "qa",
   "description": "QA по Унгвару · test F1 0.462 · EM 0.000",
@@ -78,11 +78,11 @@
   "files": {
     "best.pt": {
       "bytes": 1408893,
-      "sha256": "f47b7c3e8b178de6314a35180b7e70b976f40b9512bf294a81d0d632d7c8edfe"
+      "sha256": "6b6d6311d06ccc69c25488bd7b203df1b5ae4ee51734a6603dee87af43e5183d"
     },
     "metrics.json": {
       "bytes": 16471,
-      "sha256": "b95cbf41d2b23a29bc9b6ed807689879061fe04ec8861a535e5b20e656de13a9"
+      "sha256": "656f91f00a54955dd0cb10eca9d5ea1c3533493ac6cd457aeb8740801f0f25fc"
     },
     "predictions.jsonl": {
       "bytes": 43148,
@@ -90,7 +90,7 @@
     },
     "README.md": {
       "bytes": 2265,
-      "sha256": "63b24590bc640fe98e8f02630ed6982b6236ddb4b9c8881eb2fb8b5683f988be"
+      "sha256": "23e9aa2b15edc025a19308ab39fbc96b199c73357aec04ee997120e32bd922fd"
     },
     "tokenizer.json": {
       "bytes": 45259,
@@ -101,5 +101,6 @@
       "sha256": "fcf079ac3ba3d6f7234c6189f52e65063a904b31edc2ec88ebe4bb64d5a9a526"
     }
   },
-  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/UngvarQA-1.0/best.pt')"
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-3.0/best.pt')",
+  "model_version": "3.0"
 }

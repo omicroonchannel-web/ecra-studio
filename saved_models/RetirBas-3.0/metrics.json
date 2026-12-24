@@ -1,6 +1,6 @@
 {
-  "name": "UngvarQA 1.0",
-  "version": "1.0",
+  "name": "RetirBas 3.0",
+  "version": "3.0",
   "task": "qa",
   "description": "QA по Унгвару · test F1 0.462 · EM 0.000",
   "base_model": "RetirBas 2.0",

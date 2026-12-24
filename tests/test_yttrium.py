@@ -54,7 +54,8 @@ class YttriumDiscoveryTests(unittest.TestCase):
         self.assertEqual(singleton.parameter_count, 60099)
         self.assertAlmostEqual(singleton.val_loss, 3.3477957589285716, places=7)
 
-        qa = resolve_model("UngvarQA 1.0", MODELS_DIR)
+        qa = resolve_model("3.0", MODELS_DIR)
+        self.assertEqual(qa.name, "RetirBas 3.0")
         self.assertEqual(qa.kind, "single")
         self.assertEqual(qa.task, "qa")
         self.assertEqual(qa.parameter_count, 267078)
@@ -162,7 +163,7 @@ class YttriumWebTests(unittest.TestCase):
         names = [m["name"] for m in payload["models"]]
         self.assertIn("RetirBas 0.8", names)
         self.assertIn("RetirBas 0.6", names)
-        self.assertIn("UngvarQA 1.0", names)
+        self.assertIn("RetirBas 3.0", names)
         ensemble = next(m for m in payload["models"] if m["name"] == "RetirBas 0.8")
         self.assertEqual(ensemble["kind"], "ensemble")
         self.assertEqual(ensemble["n_members"], 5)
@@ -205,7 +206,7 @@ class YttriumWebTests(unittest.TestCase):
         status, result = http_json(
             "POST",
             self.base + "/api/qa",
-            {"model": "UngvarQA 1.0", "question": "Naenu - utts?"},
+            {"model": "RetirBas 3.0", "question": "Naenu - utts?"},
         )
         self.assertEqual(status, 200, msg=result)
         self.assertEqual(result["task"], "qa")
@@ -214,7 +215,7 @@ class YttriumWebTests(unittest.TestCase):
         self.assertNotIn("\n", result["answer"].strip())
 
         status, error = http_json(
-            "POST", self.base + "/api/qa", {"model": "UngvarQA 1.0", "question": ""}
+            "POST", self.base + "/api/qa", {"model": "RetirBas 3.0", "question": ""}
         )
         self.assertEqual(status, 400)
         self.assertIn("error", error)

@@ -395,8 +395,8 @@ python experiments/ungvar_qa_sft.py --out runs/ungvar_qa/sft_v1 ^
 Это только старт: EM=0 на test означает, что для надёжной QA нужен следующий шаг
 (подбор checkpoint по generation F1, больше данных/ёмкости или retrieval/copy-механизм).
 
-Лучший QA-checkpoint (`sft_v1`, на базе RetirBas 2.0) сохранён как **UngvarQA 1.0**:
-`saved_models/UngvarQA-1.0/` (+ zip). В Yttrium он выбирается как **UngvarQA 1.0**:
+Лучший QA-checkpoint (`sft_v1`, на базе RetirBas 2.0) сохранён как **RetirBas 3.0**:
+`saved_models/RetirBas-3.0/` (+ zip). В Yttrium он выбирается как **RetirBas 3.0**:
 появляются поля «Контекст» и «Вопрос», запрос идёт в `POST /api/qa`
 с JSON `{model, question, context}`. В ответе есть поле `answer`; сервер сам
 добавляет `K:/Q:/A:` и обрезает ответ до первого переноса строки. CLI:
