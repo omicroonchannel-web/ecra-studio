@@ -25,7 +25,7 @@
 | `ecra/yttrium.py`, `yttrium.py` | **Yttrium** — отдельный inference-движок: выбор single-модели или seed-ансамбля, CLI и API |
 | `ecra/yttrium_web.py`, `yttrium.html` | локальный веб-интерфейс Yttrium с выпадающим выбором модели и параметров генерации |
 | `ecra/cli.py`, `ecra/__main__.py` | `python -m ecra train` / `python -m ecra generate` |
-| `tests/` | 59 unittest-тестов, включая end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium и загрузку варианта |
+| `tests/` | 61 unittest-тест, включая end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium, загрузку варианта и проверку QA-маски/метрик |
 
 ## Установка
 
@@ -342,6 +342,7 @@ RetirBas 0.8 — **ансамбль из пяти моделей**: неизме
 * **Дистилляция RMSNorm+MTP3 от ансамблей 0.8 и 1.5**: у них разные токенизаторы (266 и 265), поэтому два независимых KD-прогона. От 1.5: `val=3.1606`, `test=2.9964`, `PPL=20.01`. От 0.8 (после конвертации весов варианта в vocab266): **новая лучшая одиночная модель** — `val=3.12425`, `test=2.93880`, `PPL=18.893`, 867 587 параметров; лучше RetirBas 0.9, но хуже ансамблей. Сохранено как **RetirBas 1.6**: `saved_models/RetirBas-1.6/`. Скрипты: `experiments/distill_variant_mtp.py`, `experiments/convert_variant_vocab.py`; результаты: `experiments/distill_variant_mtp_teacher08_result.json`, `experiments/distill_variant_mtp_teacher15_result.json`.
 * **Ансамбль RetirBas 1.6 на 8 моделей** (seed 50 + 51–57, одна и та же инициализация и KD от 0.8): `val=3.123103`, `test=2.934955`, `PPL=18.821` — лишь на `0.0038` test loss лучше одиночной 1.6; прирост исчезает после 4–5 моделей из-за малого разнообразия. Скрипт: `experiments/seed_ensemble_16.py`, результаты: `experiments/seed_ensemble_16_result.json`, чекпоинты: `runs/seed_ensemble_16/`.
 * **8-модельный ансамбль RetirBas 1.6 с независимыми инициализациями** (hard seeds 42–49 → KD seeds 50–57): **новый лучший ансамбль** — `val=2.941524`, `test=2.787369`, `PPL=16.238`, лучше RetirBas 1.5 на `0.0482` test loss / −4.7% PPL; лучший сингл KD53 — `val=3.062559`, `test=2.885332`, PPL17.910. Скрипт: `experiments/seed_ensemble_16_independent.py`, результаты: `experiments/seed_ensemble_16_independent_result.json`, чекпоинты: `runs/seed_ensemble_16_independent/`. KD53 сохранён как **RetirBas 1.7** (`saved_models/RetirBas-1.7/`), сам 8-модельный ансамбль пока не оформлен.
+* **Ungvar QA v1 — старт QA-модели**: `experiments/ungvar_qa_sft.py` делает генеративную QA-разметку `K:/Q:/A:` и считает loss только по токенам ответа. Zero-shot RetirBas 2.0: EM 0 / test F1 0.1305; SFT от 2.0: **val F1 0.4740, test F1 0.4618**, test answer NLL 2.75035 → 1.07352, но EM на test всё ещё 0 (модель путает имена/глаголы). SFT от 1.7 дал test F1 0.3610 (NLL в своей токенизации ниже — не сравнивать напрямую). Датасет: `ungvar_qa/ungvar_qa_v1.jsonl` (692 пары, 556/70/66), подробности и чекпоинты — в [experiments/README.md](experiments/README.md) и `runs/ungvar_qa/`.
 
 ## Тесты
 
@@ -357,7 +358,7 @@ $env:PYTHONPATH = "$PWD\.deps;$PWD"
 python -m unittest discover -s tests -t . -v
 ```
 
-Покрыто (59 тестов, все проходят):
+Покрыто (61 тест, все проходят):
 
 * форма/тип `logits`, форма `h` и conv-кэшей, веса-связывание `head.weight is emb.weight` и после шага AdamW, round-trip `state_dict`;
 * точное число параметров для нескольких конфигураций; начальный CE ≈ `ln(V)`; dropout не влияет в `eval()`;

@@ -1,0 +1,1653 @@
+{
+  "experiment": "ungvar_qa_baseline",
+  "base_model": "C:\\Users\\Акбар Недвижимость\\Documents\\deepseek-harness\\default-workspace\\saved_models\\RetirBas-2.0\\best.pt",
+  "base_val_loss": {
+    "loss": 2.9049625396728516,
+    "perplexity": 18.264559443021955,
+    "bits_per_token": 4.190975049954232,
+    "tokens": 792
+  },
+  "base_test_loss": {
+    "loss": 2.7503455052687413,
+    "perplexity": 15.648037429689591,
+    "bits_per_token": 3.9679098211824635,
+    "tokens": 811
+  },
+  "val_generation": {
+    "n": 70,
+    "exact_match": 0.0,
+    "exact_match_casefold": 0.0,
+    "token_f1": 0.13375958775118438,
+    "by_kind": {
+      "possession_what": {
+        "n": 8,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.19087579087579087
+      },
+      "quantity": {
+        "n": 3,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.0861111111111111
+      },
+      "reading_comprehension": {
+        "n": 9,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.10339246809835045
+      },
+      "smalltalk": {
+        "n": 2,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.09090909090909091
+      },
+      "wh_object": {
+        "n": 10,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.10527766351295761
+      },
+      "wh_subject": {
+        "n": 9,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.08931623931623932
+      },
+      "where_direction": {
+        "n": 3,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.2333333333333333
+      },
+      "where_located": {
+        "n": 9,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.161009361009361
+      },
+      "where_origin": {
+        "n": 1,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.0
+      },
+      "yes_no_transitive": {
+        "n": 16,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.15373587809249573
+      }
+    },
+    "_predictions": [
+      {
+        "id": "qa-0007",
+        "kind": "smalltalk",
+        "split": "validation",
+        "prompt": "Q: Naenu unx zels jemosiol?\nA: ",
+        "expected": "Aen unx sćipinat jemosiol.",
+        "predicted": "unisatiolkip.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0009",
+        "kind": "smalltalk",
+        "split": "validation",
+        "prompt": "Q: Naenu unx zels vojlitisiol?\nA: ",
+        "expected": "Aen unx loum vojlitisiol.",
+        "predicted": "uninozj Ijj-ćećè, luns unx xaks unx jarmad",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.18181818181818182
+      },
+      {
+        "id": "qa-0032",
+        "kind": "reading_comprehension",
+        "split": "validation",
+        "prompt": "K: Ta amos lĺa baskret lumiol. Ta amos unx loum vojlitisiol. Ta amos unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.\nQ: Lĺa rjers ta amos lumiol?\nA: ",
+        "expected": "Ta amos lĺa baskret lumiol.",
+        "predicted": "heĺs Sajmanći, luns ĝo ta Ùngwhar ćeaćo unx mage",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.14285714285714285
+      },
+      {
+        "id": "qa-0033",
+        "kind": "reading_comprehension",
+        "split": "validation",
+        "prompt": "K: Ta amos lĺa baskret lumiol. Ta amos unx loum vojlitisiol. Ta amos unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.\nQ: Ta amos unx zels vojlitisiol?\nA: ",
+        "expected": "Ta amos unx loum vojlitisiol.",
+        "predicted": "un ta xaks lĺa otej no sindùn lĺa ulawhnoh luminiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0034",
+        "kind": "reading_comprehension",
+        "split": "validation",
+        "prompt": "K: Ta amos lĺa baskret lumiol. Ta amos unx loum vojlitisiol. Ta amos unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.\nQ: Ta amos unx zels gajausisiol?\nA: ",
+        "expected": "Ta amos unx ofu gajausisiol.",
+        "predicted": "un ta tùkas veks sarla xeruseiolloal. Ta ger unx",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.2857142857142857
+      },
+      {
+        "id": "qa-0041",
+        "kind": "reading_comprehension",
+        "split": "validation",
+        "prompt": "K: Ta bafata lĺa tapkret lumiol. Ta bafata unx sćipinat luns jablokinozj sindètotasiol. Ta bafata unx giapso leminozj lumejeiol.\nQ: Lĺa rjers ta bafata lumiol?\nA: ",
+        "expected": "Ta bafata lĺa tapkret lumiol.",
+        "predicted": "utts unx tewefa veks kewasakinozj luns kloxerj",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0042",
+        "kind": "reading_comprehension",
+        "split": "validation",
+        "prompt": "K: Ta bafata lĺa tapkret lumiol. Ta bafata unx sćipinat luns jablokinozj sindètotasiol. Ta bafata unx giapso leminozj lumejeiol.\nQ: Ta bafata unx zels sindètotasiol?\nA: ",
+        "expected": "Ta bafata unx sćipinat luns jablokinozj sindètotasiol.",
+        "predicted": "un ger. Ger unx bahq zylger ceteje luns vurasebać sitonosiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.23529411764705882
+      },
+      {
+        "id": "qa-0043",
+        "kind": "reading_comprehension",
+        "split": "validation",
+        "prompt": "K: Ta bafata lĺa tapkret lumiol. Ta bafata unx sćipinat luns jablokinozj sindètotasiol. Ta bafata unx giapso leminozj lumejeiol.\nQ: Ta bafata unx emas leminozj lumejeiol?\nA: ",
+        "expected": "Ta bafata unx giapso leminozj lumejeiol.",
+        "predicted": "hunis, zylaen keĺtir kajbas'.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0065",
+        "kind": "reading_comprehension",
+        "split": "validation",
+        "prompt": "K: Ta ging lĺa kret lumiol. Ta ging unx hars lumejeiol. Ta ging unx loum vojlitisiol.\nQ: Lĺa rjers ta ging lumiol?\nA: ",
+        "expected": "Ta ging lĺa kret lumiol.",
+        "predicted": "utts unx tajkis' veks hataninozj unx mage ic",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0066",
+        "kind": "reading_comprehension",
+        "split": "validation",
+        "prompt": "K: Ta ging lĺa kret lumiol. Ta ging unx hars lumejeiol. Ta ging unx loum vojlitisiol.\nQ: Ta ging unx zels lumejeiol?\nA: ",
+        "expected": "Ta ging unx hars lumejeiol.",
+        "predicted": "“Bvan kTnyba veks foto no zylÙngwhar dut no Ongu",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0067",
+        "kind": "reading_comprehension",
+        "split": "validation",
+        "prompt": "K: Ta ging lĺa kret lumiol. Ta ging unx hars lumejeiol. Ta ging unx loum vojlitisiol.\nQ: Ta ging unx zels vojlitisiol?\nA: ",
+        "expected": "Ta ging unx loum vojlitisiol.",
+        "predicted": "un ger. Et Sida lĺa zylger masać sataquiol, luns ta",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0097",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta barata unx nobo vojlita notalitisiolloal?\nA: ",
+        "expected": "Xie, ta barata unx nobo vojlita notalitisiolloal.",
+        "predicted": "- Hhatasember unx varg amos lĺa molkAlo",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.14285714285714285
+      },
+      {
+        "id": "qa-0099",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta ĝeral unx nota totasiolkip?\nA: ",
+        "expected": "Xie, ta ĝeral unx nota totasiolkip.",
+        "predicted": "lĺa guj ta naenu unx sess’ bòdzu.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.30769230769230765
+      },
+      {
+        "id": "qa-0107",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Bededo unx baskret litojiol?\nA: ",
+        "expected": "Xie, bededo unx baskret litojiol.",
+        "predicted": "lĺa dut no gen gasfariol!",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0111",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta gerlutam unx zylaen amos niel xelvojiolkip?\nA: ",
+        "expected": "Niel, ta gerlutam unx zylaen amos niel xelvojiolkip.",
+        "predicted": "un luns lĺa òlj xalos, et ta ger unx res’ niel no",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.3
+      },
+      {
+        "id": "qa-0124",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta amos unx wazak totasiolloal?\nA: ",
+        "expected": "Xie, ta amos unx wazak totasiolloal.",
+        "predicted": "veks Atje no mùrda!",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0127",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ger unx zylaen onćita niel tatuiolloal?\nA: ",
+        "expected": "Niel, ger unx zylaen onćita niel tatuiolloal.",
+        "predicted": "un ger. Ta bere ta ger unx luvum niel sito",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.3529411764705882
+      },
+      {
+        "id": "qa-0131",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta curetinozj unx loum notalitisiol?\nA: ",
+        "expected": "Xie, ta curetinozj unx loum notalitisiol.",
+        "predicted": "un whnoh, utts luns ta Ićanjor unx res’ niel nopao",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.25
+      },
+      {
+        "id": "qa-0137",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta ging unx xerj niel morosiol?\nA: ",
+        "expected": "Niel, ta ging unx xerj niel morosiol.",
+        "predicted": "heĺt luns enwh luns kloxerj sùl lum ferstasiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0140",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta amos unx vals orcetiolloal?\nA: ",
+        "expected": "Xie, ta amos unx vals orcetiolloal.",
+        "predicted": "un ger. Ta Ongu unx sah lĺa vèv no hqoalen",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.25
+      },
+      {
+        "id": "qa-0164",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta atagalar unx nint leminozj niel totasiolloal?\nA: ",
+        "expected": "Niel, ta atagalar unx nint leminozj niel totasiolloal.",
+        "predicted": "- Hhatasember — klos ćećè unx mam no",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.125
+      },
+      {
+        "id": "qa-0167",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta mmen unx hars niel brajuniol?\nA: ",
+        "expected": "Niel, ta mmen unx hars niel brajuniol.",
+        "predicted": "lĺa molk no reun sitonosiolloal. Lĺa enom, ta mas",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.125
+      },
+      {
+        "id": "qa-0171",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta curet unx xelosnj vojvoj novèbasiolloal?\nA: ",
+        "expected": "Xie, ta curet unx xelosnj vojvoj novèbasiolloal.",
+        "predicted": "veks Hhasat ug Ger lĺa òlj rjaro lĺa enom no",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0181",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ando unx olod hars niel litojiolloal?\nA: ",
+        "expected": "Niel, ando unx olod hars niel litojiolloal.",
+        "predicted": "lĺa molk no ćeaćo unx jòrò berd redot lumejeiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.125
+      },
+      {
+        "id": "qa-0194",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta italjerinozj unx biv morosiolloal?\nA: ",
+        "expected": "Xie, ta italjerinozj unx biv morosiolloal.",
+        "predicted": "lĺa enom no seket no olalo veks valan sùl sito",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0211",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta vargar unx nasol jemosiol?\nA: ",
+        "expected": "Xie, ta vargar unx nasol jemosiol.",
+        "predicted": "ta aen unx naenu totasiijkip",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.3636363636363636
+      },
+      {
+        "id": "qa-0223",
+        "kind": "yes_no_transitive",
+        "split": "validation",
+        "prompt": "Q: Ta estin unx xilok niel totasiol?\nA: ",
+        "expected": "Niel, ta estin unx xilok niel totasiol.",
+        "predicted": "un ger. Et zylger igiat veks ćećè cutrictiolloal luns unx",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.11764705882352941
+      },
+      {
+        "id": "qa-0239",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: Ta estininozj unx zels brajuniolloal?\nA: ",
+        "expected": "Ta estininozj unx nobo taega brajuniolloal.",
+        "predicted": "un whnoh lĺa las pilasjosiolloal. Et ta ger unx sah ju",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.23529411764705885
+      },
+      {
+        "id": "qa-0240",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: Ta skahqer unx zels jemosiolloal?\nA: ",
+        "expected": "Ta skahqer unx sćipinat jemosiolloal.",
+        "predicted": "un ta qas, gasfariolloal. Ahcer no òlj bolit",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.15384615384615385
+      },
+      {
+        "id": "qa-0243",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: Ta italjerinozj unx zels ylymiolloal?\nA: ",
+        "expected": "Ta italjerinozj unx oqu ylymiolloal.",
+        "predicted": "un no xaks cutiol! - 201 rot ta Ùngwhar dut",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0250",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: Ta estin unx zels totasiol?\nA: ",
+        "expected": "Ta estin unx loum totasiol.",
+        "predicted": "un ta tùkas veks saron cutrictiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.1818181818181818
+      },
+      {
+        "id": "qa-0263",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: Ta ćećè unx zels novuriolkip?\nA: ",
+        "expected": "Ta ćećè unx narat novuriolkip.",
+        "predicted": "lĺa poĺa no zylha veks naenu jakrasiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0285",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: Ando unx zels xeruseiolkip?\nA: ",
+        "expected": "Ando unx nasol xeruseiolkip.",
+        "predicted": "unisati veks òlj voĺatagalir AlorùnghorAksiolkip. Lĺa 2",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0293",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: Ger unx zels ylymiol?\nA: ",
+        "expected": "Ger unx oqu ylymiol.",
+        "predicted": "- naniir rjaro! Ta masaćiolloal.unxTa bafata unx ćećè",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.16666666666666666
+      },
+      {
+        "id": "qa-0295",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: Ta ofuinozj unx zels brajuniol?\nA: ",
+        "expected": "Ta ofuinozj unx nobo mokoja brajuniol.",
+        "predicted": "- nani! Naenu - bojus.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0322",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: Ta italjer unx zels totasiol?\nA: ",
+        "expected": "Ta italjer unx tarmar totasiol.",
+        "predicted": "un ta tùkas veks saron cutrictiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.1818181818181818
+      },
+      {
+        "id": "qa-0337",
+        "kind": "wh_object",
+        "split": "validation",
+        "prompt": "Q: An unx zels gajausisiol?\nA: ",
+        "expected": "An unx loum gajausisiol.",
+        "predicted": "- Sida lĺa ulawhnoh lĺa sumon grenbò ta naenu",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0349",
+        "kind": "wh_subject",
+        "split": "validation",
+        "prompt": "Q: Utts unx mamok novèbasiolloal?\nA: ",
+        "expected": "Ta ofuinozj unx mamok novèbasiolloal.",
+        "predicted": "un no mùrda!",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0350",
+        "kind": "wh_subject",
+        "split": "validation",
+        "prompt": "Q: Utts unx leminozj novuriolkip?\nA: ",
+        "expected": "Ta barata unx leminozj novuriolkip.",
+        "predicted": "un luns kloxerj sindèiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0359",
+        "kind": "wh_subject",
+        "split": "validation",
+        "prompt": "Q: Utts unx sieć brajuniolloal?\nA: ",
+        "expected": "Ta ćećè unx sieć brajuniolloal.",
+        "predicted": "un whnoh, naf unx hwh ta res'inozj lumiol. Ta Ongu",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0360",
+        "kind": "wh_subject",
+        "split": "validation",
+        "prompt": "Q: Utts unx nobo vojlita notalitisiol?\nA: ",
+        "expected": "Ta ofuinozj unx nobo vojlita notalitisiol.",
+        "predicted": "- Hhatasember unx varg amos lĺa molkAlo",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.15384615384615383
+      },
+      {
+        "id": "qa-0373",
+        "kind": "wh_subject",
+        "split": "validation",
+        "prompt": "Q: Utts unx sieć brajuniolkip?\nA: ",
+        "expected": "Ta narat unx sieć brajuniolkip.",
+        "predicted": "un whnoh.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0377",
+        "kind": "wh_subject",
+        "split": "validation",
+        "prompt": "Q: Utts unx vojvoj notalitisiolloal?\nA: ",
+        "expected": "Ta italjerinozj unx vojvoj notalitisiolloal.",
+        "predicted": "un kontraktu lĺa kontraktu luns kontraktu",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0378",
+        "kind": "wh_subject",
+        "split": "validation",
+        "prompt": "Q: Utts unx klos loum vojlitisiol?\nA: ",
+        "expected": "Ta italjer unx klos loum vojlitisiol.",
+        "predicted": "un ta naenu unx zels niel veks ger veletiolloal: \"Amam",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.25
+      },
+      {
+        "id": "qa-0386",
+        "kind": "wh_subject",
+        "split": "validation",
+        "prompt": "Q: Utts unx naratinozj gajausisiol?\nA: ",
+        "expected": "Ta italjer unx naratinozj gajausisiol.",
+        "predicted": "- lominonon or varg luns relet ohhar no sindùn unx",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0396",
+        "kind": "wh_subject",
+        "split": "validation",
+        "prompt": "Q: Utts unx jablok totasiolkip?\nA: ",
+        "expected": "Ta fars’ar unx jablok totasiolkip.",
+        "predicted": "un whnoh, veks zylhasinozj veks Ùngwhar dut cutrictiol",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0406",
+        "kind": "where_located",
+        "split": "validation",
+        "prompt": "Q: Lĺa rjers ta gerlutam lumiolkip?\nA: ",
+        "expected": "Ta gerlutam lĺa agan lumiolkip.",
+        "predicted": "un luns kloxerj sindèat, lĺa KADA - mes",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.15384615384615385
+      },
+      {
+        "id": "qa-0410",
+        "kind": "where_located",
+        "split": "validation",
+        "prompt": "Q: Lĺa rjers ta ofu lumiolloal?\nA: ",
+        "expected": "Lĺa hars.",
+        "predicted": "unx zels ju ta naenu nitesaiolloal. Ta ger unx bir",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0416",
+        "kind": "where_located",
+        "split": "validation",
+        "prompt": "Q: Lĺa rjers ta atagalar lumiol?\nA: ",
+        "expected": "Ta atagalar lĺa tapkret lumiol.",
+        "predicted": "lĺa poĺa no zyltwoĺataOpet no VAS ta",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.3333333333333333
+      },
+      {
+        "id": "qa-0431",
+        "kind": "where_located",
+        "split": "validation",
+        "prompt": "Q: Lĺa rjers naenuinozj lumiol?\nA: ",
+        "expected": "Bul lĺa kilj lumiol.",
+        "predicted": "mirioli Opwha ta jaćakes unx maĺt",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0435",
+        "kind": "where_located",
+        "split": "validation",
+        "prompt": "Q: Lĺa rjers ta narat lumiolloal?\nA: ",
+        "expected": "Ta narat lĺa as’isèdut lumiolloal.",
+        "predicted": "un aen unx naenu lĺa òlj sitonosbasiolloal. Ta ger",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.2857142857142857
+      },
+      {
+        "id": "qa-0452",
+        "kind": "where_located",
+        "split": "validation",
+        "prompt": "Q: Lĺa rjers ta ofuinozj lumiolloal?\nA: ",
+        "expected": "Ta ofuinozj lĺa as’isèdut lumiolloal.",
+        "predicted": "un no xaks lĺa reun unx jòrò uleĝi unx",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.14285714285714285
+      },
+      {
+        "id": "qa-0461",
+        "kind": "where_located",
+        "split": "validation",
+        "prompt": "Q: Lĺa rjers ta atagalarinozj lumiolloal?\nA: ",
+        "expected": "Lĺa bores.",
+        "predicted": "- naniir rjaro - mos no 162 rot lĺa òlj",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.16666666666666669
+      },
+      {
+        "id": "qa-0469",
+        "kind": "where_located",
+        "split": "validation",
+        "prompt": "Q: Lĺa rjers ta atagalarinozj lumiolkip?\nA: ",
+        "expected": "Ta atagalarinozj lĺa baskret lumiolkip.",
+        "predicted": "Jaćis, unx foxis lĺa polkta unx opeta",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.16666666666666666
+      },
+      {
+        "id": "qa-0479",
+        "kind": "where_located",
+        "split": "validation",
+        "prompt": "Q: Lĺa rjers ger lumiolloal?\nA: ",
+        "expected": "Lĺa drisalde.",
+        "predicted": "un whnoh. Lĺa ny no mùrdadutiradinozj no gus",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.2
+      },
+      {
+        "id": "qa-0493",
+        "kind": "where_direction",
+        "split": "validation",
+        "prompt": "Q: Ta italjer veks rjers cutrictiolkip?\nA: ",
+        "expected": "Ta italjer veks kloxerj cutrictiolkip.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0505",
+        "kind": "where_direction",
+        "split": "validation",
+        "prompt": "Q: Ta ging veks rjers cutrictiolloal?\nA: ",
+        "expected": "Ta ging veks kajbas’ cutrictiolloal.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0532",
+        "kind": "where_direction",
+        "split": "validation",
+        "prompt": "Q: Ando veks rjers cutrictiol?\nA: ",
+        "expected": "Veks sapes.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.16666666666666669
+      },
+      {
+        "id": "qa-0546",
+        "kind": "where_origin",
+        "split": "validation",
+        "prompt": "Q: Ger or rjers ifcutiolloal?\nA: ",
+        "expected": "Ger or zerman ifcutiolloal.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0567",
+        "kind": "possession_what",
+        "split": "validation",
+        "prompt": "Q: Ta curet unx zels lumejeiolkip?\nA: ",
+        "expected": "Ta curet unx mleno lumejeiolkip.",
+        "predicted": "un ger lĺa enom no mage pèkanat unx ger",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.14285714285714285
+      },
+      {
+        "id": "qa-0572",
+        "kind": "possession_what",
+        "split": "validation",
+        "prompt": "Q: Ta italjerinozj unx zels lumejeiolkip?\nA: ",
+        "expected": "Ta italjerinozj unx begene lumejeiolkip.",
+        "predicted": "un ger. Ta obefir ćećè unx zylnameti",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.3333333333333333
+      },
+      {
+        "id": "qa-0576",
+        "kind": "possession_what",
+        "split": "validation",
+        "prompt": "Q: Ta ofu unx zels lumejeiol?\nA: ",
+        "expected": "Ta ofu unx adent lumejeiol.",
+        "predicted": "ta masumèlum lĺa yys no zyls ta ger",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.15384615384615385
+      },
+      {
+        "id": "qa-0582",
+        "kind": "possession_what",
+        "split": "validation",
+        "prompt": "Q: Ta gerlutaminozj unx zels lumejeiol?\nA: ",
+        "expected": "Ta gerlutaminozj unx bafalj lumejeiol.",
+        "predicted": "\"Ta lmak Ict-no - VAS’kr Veks",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0592",
+        "kind": "possession_what",
+        "split": "validation",
+        "prompt": "Q: Naenu unx zels lumejeiol?\nA: ",
+        "expected": "Aen unx dut lumejeiol.",
+        "predicted": "\"Tatrèor zylbul whnoh unx klos hars litojiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.18181818181818182
+      },
+      {
+        "id": "qa-0598",
+        "kind": "possession_what",
+        "split": "validation",
+        "prompt": "Q: Ta vargarinozj unx zels lumejeiolkip?\nA: ",
+        "expected": "Ta vargarinozj unx adent lumejeiolkip.",
+        "predicted": "un ger. Ta obefir ćećè unx zylnameti",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.3333333333333333
+      },
+      {
+        "id": "qa-0611",
+        "kind": "possession_what",
+        "split": "validation",
+        "prompt": "Q: Ta curet unx zels lumejeiolloal?\nA: ",
+        "expected": "Ta curet unx vurasebać lumejeiolloal.",
+        "predicted": "un ger unx ger bòdzu.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.20000000000000004
+      },
+      {
+        "id": "qa-0628",
+        "kind": "possession_what",
+        "split": "validation",
+        "prompt": "Q: Ando unx zels lumejeiol?\nA: ",
+        "expected": "Ando unx tika lumejeiol.",
+        "predicted": "\"Tatrèor zylbul whnoh unx klos hars litojiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.18181818181818182
+      },
+      {
+        "id": "qa-0637",
+        "kind": "quantity",
+        "split": "validation",
+        "prompt": "Q: Ta fars’ar unx emas atagalarinozj lumejeiol?\nA: ",
+        "expected": "Ta fars’ar unx bunt atagalarinozj lumejeiol.",
+        "predicted": "ta Xaći or opesia lĺa òlj bećè dut lumiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0656",
+        "kind": "quantity",
+        "split": "validation",
+        "prompt": "Q: Ta barata unx emas klosvojinozj lumejeiol?\nA: ",
+        "expected": "Ta barata unx qarat klosvojinozj lumejeiol.",
+        "predicted": "- Sida unx naenu lĺa ogainozj no kanainozj no òlj",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.125
+      },
+      {
+        "id": "qa-0668",
+        "kind": "quantity",
+        "split": "validation",
+        "prompt": "Q: An unx emas leminozj lumejeiolkip?\nA: ",
+        "expected": "An unx lurnu leminozj lumejeiolkip.",
+        "predicted": "Jòrò - ljexy luns vewy pilas lĺa Ùngwhar ćeaćo",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      }
+    ]
+  },
+  "test_generation": {
+    "n": 66,
+    "exact_match": 0.0,
+    "exact_match_casefold": 0.0,
+    "token_f1": 0.13047216202296416,
+    "by_kind": {
+      "possession_what": {
+        "n": 6,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.17335858585858588
+      },
+      "quantity": {
+        "n": 7,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.04638218923933209
+      },
+      "reading_comprehension": {
+        "n": 9,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.16503607140862042
+      },
+      "smalltalk": {
+        "n": 1,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.0
+      },
+      "wh_object": {
+        "n": 11,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.17358399176580994
+      },
+      "wh_subject": {
+        "n": 6,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.10317460317460318
+      },
+      "where_direction": {
+        "n": 8,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.2386904761904762
+      },
+      "where_located": {
+        "n": 2,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.14285714285714285
+      },
+      "where_origin": {
+        "n": 2,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.0
+      },
+      "yes_no_transitive": {
+        "n": 14,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.07409297052154194
+      }
+    },
+    "_predictions": [
+      {
+        "id": "qa-0004",
+        "kind": "smalltalk",
+        "split": "test",
+        "prompt": "Q: Naenu lĺa rjers lumiol?\nA: ",
+        "expected": "Aen lĺa whnoh lumiol.",
+        "predicted": "ta utts unx tewefa veks kret frùksiol luns ta",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0050",
+        "kind": "reading_comprehension",
+        "split": "test",
+        "prompt": "K: Ta vargar lĺa vargadis nofoniol. Ta vargar unx nigwas’inozj lumejeiol. Ta vargar unx naratinozj kajhaniol.\nQ: Lĺa rjers ta vargar nofoniol?\nA: ",
+        "expected": "Ta vargar lĺa vargadis nofoniol.",
+        "predicted": "- naniir sks no Alorùnghor unx Alorùnghor Las luns",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0051",
+        "kind": "reading_comprehension",
+        "split": "test",
+        "prompt": "K: Ta vargar lĺa vargadis nofoniol. Ta vargar unx nigwas’inozj lumejeiol. Ta vargar unx naratinozj kajhaniol.\nQ: Ta vargar unx zels lumejeiol?\nA: ",
+        "expected": "Ta vargar unx nigwas’inozj lumejeiol.",
+        "predicted": "ta masumèlum lĺa y'a no whnoh veksejeiolloal. M",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.15384615384615385
+      },
+      {
+        "id": "qa-0052",
+        "kind": "reading_comprehension",
+        "split": "test",
+        "prompt": "K: Ta vargar lĺa vargadis nofoniol. Ta vargar unx nigwas’inozj lumejeiol. Ta vargar unx naratinozj kajhaniol.\nQ: Utts unx naratinozj kajhaniol?\nA: ",
+        "expected": "Ta vargar unx naratinozj kajhaniol.",
+        "predicted": "Jarn Kesj nolkalsiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0057",
+        "kind": "reading_comprehension",
+        "split": "test",
+        "prompt": "K: Ta bafata lĺa jemnif ylymiol. Ta bafata unx oqu luns tarmar ylymiol. Ta narat unx oqu jemosiol.\nQ: Lĺa rjers ta bafata ylymiol?\nA: ",
+        "expected": "Ta bafata lĺa jemnif ylymiol.",
+        "predicted": "ta utts unx tewefaiolloal. Lĺa bojho ta ger",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.3076923076923077
+      },
+      {
+        "id": "qa-0058",
+        "kind": "reading_comprehension",
+        "split": "test",
+        "prompt": "K: Ta bafata lĺa jemnif ylymiol. Ta bafata unx oqu luns tarmar ylymiol. Ta narat unx oqu jemosiol.\nQ: Ta bafata unx zels ylymiol?\nA: ",
+        "expected": "Ta bafata unx oqu luns tarmar ylymiol.",
+        "predicted": "un ta xaks lĺa otej veks kret cutrictiol luns ta",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.23529411764705882
+      },
+      {
+        "id": "qa-0059",
+        "kind": "reading_comprehension",
+        "split": "test",
+        "prompt": "K: Ta bafata lĺa jemnif ylymiol. Ta bafata unx oqu luns tarmar ylymiol. Ta narat unx oqu jemosiol.\nQ: Utts unx oqu jemosiol?\nA: ",
+        "expected": "Ta narat unx oqu jemosiol.",
+        "predicted": "- Lotatuna! Ta aen unx naenu unx vurasebać niel sataquiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0080",
+        "kind": "reading_comprehension",
+        "split": "test",
+        "prompt": "K: Ta ćeaćo no Zena unx noborot wacasiol. Lĺa tapkret ta birr ćećèinozj gaafiol. Ta naratinozj unx klosvoj frùksiol.\nQ: Ta ćeaćo no Zena unx zels wacasiol?\nA: ",
+        "expected": "Ta ćeaćo no Zena unx noborot wacasiol.",
+        "predicted": "- ta aen unx jòrò redot sataquiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.2857142857142857
+      },
+      {
+        "id": "qa-0081",
+        "kind": "reading_comprehension",
+        "split": "test",
+        "prompt": "K: Ta ćeaćo no Zena unx noborot wacasiol. Lĺa tapkret ta birr ćećèinozj gaafiol. Ta naratinozj unx klosvoj frùksiol.\nQ: Lĺa rjers ta birr ćećèinozj gaafiol?\nA: ",
+        "expected": "Lĺa tapkret ta birr ćećèinozj gaafiol.",
+        "predicted": "ta whnoh or zylger barata veks bul unx kalak no vurasebać gasfar",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.1111111111111111
+      },
+      {
+        "id": "qa-0082",
+        "kind": "reading_comprehension",
+        "split": "test",
+        "prompt": "K: Ta ćeaćo no Zena unx noborot wacasiol. Lĺa tapkret ta birr ćećèinozj gaafiol. Ta naratinozj unx klosvoj frùksiol.\nQ: Ta naratinozj unx zels frùksiol?\nA: ",
+        "expected": "Ta naratinozj unx klosvoj frùksiol.",
+        "predicted": "un ger. Et zylger 20 rotinozj ta ger lĺa bores no",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.12500000000000003
+      },
+      {
+        "id": "qa-0087",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta ćećèinozj unx gajau niel gajatotasiol?\nA: ",
+        "expected": "Niel, ta ćećèinozj unx gajau niel gajatotasiol.",
+        "predicted": "\"Ta naenu unx zylbul gen lĺa sever no Ùngwhar dut lumiolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.1111111111111111
+      },
+      {
+        "id": "qa-0101",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta atagalarinozj unx klosvoj niel gajausisiolkip?\nA: ",
+        "expected": "Niel, ta atagalarinozj unx klosvoj niel gajausisiolkip.",
+        "predicted": "- Hhasat napaoiolloal. Erita Iĺa zylger ljezy",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0102",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta ćećè unx ridzisa niel jemosiolloal?\nA: ",
+        "expected": "Niel, ta ćećè unx ridzisa niel jemosiolloal.",
+        "predicted": "- Hhasat napaoiolloal. Erita Iĺa zylger ljezy",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0125",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta atagalarinozj unx sow niel ylymiolloal?\nA: ",
+        "expected": "Niel, ta atagalarinozj unx sow niel ylymiolloal.",
+        "predicted": "un whnoh. Ger lĺa zylger 14 rotinozj ger veks Ùngwhar dut",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0153",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta vargarinozj unx jemna niel ylymiolkip?\nA: ",
+        "expected": "Niel, ta vargarinozj unx jemna niel ylymiolkip.",
+        "predicted": "lĺa òlj rjaro ta latan Sajmanći Begenekolo!",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.14285714285714285
+      },
+      {
+        "id": "qa-0156",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta vargarinozj unx sieć niel litojiol?\nA: ",
+        "expected": "Niel, ta vargarinozj unx sieć niel litojiol.",
+        "predicted": "lĺa molk no reun sitonosiolloal. Lĺa enom, ta mas",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.125
+      },
+      {
+        "id": "qa-0158",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Geraldo unx ridza niel ylymiolkip?\nA: ",
+        "expected": "Niel, geraldo unx ridza niel ylymiolkip.",
+        "predicted": "un luns kloxerj lumiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0180",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta bafata unx nobo sieć brajuniol?\nA: ",
+        "expected": "Xie, ta bafata unx nobo sieć brajuniol.",
+        "predicted": "lĺa molk no reun sitonosiolloal. Lĺa enom, ta rias",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.125
+      },
+      {
+        "id": "qa-0185",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta fars’arinozj unx jemna ylymiolloal?\nA: ",
+        "expected": "Xie, ta fars’arinozj unx jemna ylymiolloal.",
+        "predicted": "un no xaks lĺa reun unx jòrò uleĝi unx",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0208",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ger unx boćex xeruseiolloal?\nA: ",
+        "expected": "Xie, ger unx boćex xeruseiolloal.",
+        "predicted": "un ger. Et zylger masać veks naenu unx rolad niel",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0210",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta fars’arinozj unx nint leminozj totasiol?\nA: ",
+        "expected": "Xie, ta fars’arinozj unx nint leminozj totasiol.",
+        "predicted": "Jòrò - ljexy luns vels no sindùn luns ćeaćo",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0219",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta italjer unx luvum gajatotasiol?\nA: ",
+        "expected": "Xie, ta italjer unx luvum gajatotasiol.",
+        "predicted": "Ću naenu unx zylnaenu kontraktu gasfariol, aen unx rjers",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0221",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta ging unx vojvoj notalitisiolkip?\nA: ",
+        "expected": "Xie, ta ging unx vojvoj notalitisiolkip.",
+        "predicted": "un luns kloxerj sindèiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0228",
+        "kind": "yes_no_transitive",
+        "split": "test",
+        "prompt": "Q: Ta vargar unx nobo vojlita niel vojlitisiolloal?\nA: ",
+        "expected": "Niel, ta vargar unx nobo vojlita niel vojlitisiolloal.",
+        "predicted": "- Hhatasember unx varg amos lĺa molkmars",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0246",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Ta estin unx zels litojiolloal?\nA: ",
+        "expected": "Ta estin unx olod hars litojiolloal.",
+        "predicted": "un ger unx ger bòdzu.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.1818181818181818
+      },
+      {
+        "id": "qa-0257",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Ta italjerinozj unx zels brajuniolkip?\nA: ",
+        "expected": "Ta italjerinozj unx nobo sieć brajuniolkip.",
+        "predicted": "un luns kloxerj lumiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0275",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Bul unx zels gajausisiolloal?\nA: ",
+        "expected": "Bul unx zylaen amos gajausisiolloal.",
+        "predicted": "- Hhatasember unx wes luns adet ta Pent",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.15384615384615385
+      },
+      {
+        "id": "qa-0277",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Ta fars’arinozj unx zels litojiolloal?\nA: ",
+        "expected": "Ta fars’arinozj unx hars litojiolloal.",
+        "predicted": "un ger. Ta Ongu unx sah lĺa vèv no hqoalen",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0288",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Ta narat unx zels jemosiol?\nA: ",
+        "expected": "Ta narat unx nasol jemosiol.",
+        "predicted": "un ta tùkas veks saron sùl cutrict ferstasiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.15384615384615385
+      },
+      {
+        "id": "qa-0303",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Ta gerlutam unx zels xeruseiolkip?\nA: ",
+        "expected": "Ta gerlutam unx boćex xeruseiolkip.",
+        "predicted": "un no sètotasiolloal. Ta an unx jarmad no redot",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.2857142857142857
+      },
+      {
+        "id": "qa-0306",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Ta gerlutaminozj unx zels gajausisiol?\nA: ",
+        "expected": "Ta gerlutaminozj unx narat gajausisiol.",
+        "predicted": "- Sida unx zylnaenu bafalj lumiijkip.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.1818181818181818
+      },
+      {
+        "id": "qa-0312",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Ta skahqer unx zels totasiol?\nA: ",
+        "expected": "Ta skahqer unx wazak totasiol.",
+        "predicted": "un ta naenu unx molk no nobovojinozj niel lumejeiolkip!",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.2857142857142857
+      },
+      {
+        "id": "qa-0313",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: An unx zels morosiol?\nA: ",
+        "expected": "An unx xerjbać no vurasebać morosiol.",
+        "predicted": "unisatiolkip.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0314",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Ta estin unx zels novèbasiol?\nA: ",
+        "expected": "Ta estin unx klosvoj novèbasiol.",
+        "predicted": "un ta tùkas veks sam lumiolloal. Ta iwa unx s",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0325",
+        "kind": "wh_object",
+        "split": "test",
+        "prompt": "Q: Ta barata unx zels gajatotasiol?\nA: ",
+        "expected": "Ta barata unx tia gajatotasiol.",
+        "predicted": "un ta xaks lĺa otej veks kret cutrictiol luns ta",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.13333333333333333
+      },
+      {
+        "id": "qa-0344",
+        "kind": "wh_subject",
+        "split": "test",
+        "prompt": "Q: Utts unx loum gajatotasiol?\nA: ",
+        "expected": "Ta barata unx loum gajatotasiol.",
+        "predicted": "un whnoh, utts unx kontraktuir pentruse tètag",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.16666666666666666
+      },
+      {
+        "id": "qa-0368",
+        "kind": "wh_subject",
+        "split": "test",
+        "prompt": "Q: Utts unx ajac jemosiolloal?\nA: ",
+        "expected": "Ta skahqer unx ajac jemosiolloal.",
+        "predicted": "Jòrò - deru no tatrè pilasjosiolloal. Ta",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.16666666666666666
+      },
+      {
+        "id": "qa-0379",
+        "kind": "wh_subject",
+        "split": "test",
+        "prompt": "Q: Utts unx jarmad jemosiolloal?\nA: ",
+        "expected": "Ta fars’ar unx jarmad jemosiolloal.",
+        "predicted": "lĺa Hhasat \"ierbò",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0390",
+        "kind": "wh_subject",
+        "split": "test",
+        "prompt": "Q: Utts unx ridzisa ylymiolkip?\nA: ",
+        "expected": "Ta estininozj unx ridzisa ylymiolkip.",
+        "predicted": "un luns kloxerj sindèiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0393",
+        "kind": "wh_subject",
+        "split": "test",
+        "prompt": "Q: Utts unx vals tatuiol?\nA: ",
+        "expected": "Ta italjerinozj unx vals tatuiol.",
+        "predicted": "un ta xaks lĺa reun unx jòrò uleĝi unx",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.2857142857142857
+      },
+      {
+        "id": "qa-0399",
+        "kind": "wh_subject",
+        "split": "test",
+        "prompt": "Q: Utts unx peranu xeruseiol?\nA: ",
+        "expected": "Ta bafata unx peranu xeruseiol.",
+        "predicted": "un no zylbul kret!",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0407",
+        "kind": "where_located",
+        "split": "test",
+        "prompt": "Q: Lĺa rjers ta gerlutaminozj lumiol?\nA: ",
+        "expected": "Ta gerlutaminozj lĺa xerj lumiol.",
+        "predicted": "hans, ta jaćaks no mùrdainozj lĺa Ùngwhar dut gasfariolloal.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.2857142857142857
+      },
+      {
+        "id": "qa-0464",
+        "kind": "where_located",
+        "split": "test",
+        "prompt": "Q: Lĺa rjers ta ĝeral lumiol?\nA: ",
+        "expected": "Ta ĝeral lĺa grezji lumiol.",
+        "predicted": "Es Basekolo",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0487",
+        "kind": "where_direction",
+        "split": "test",
+        "prompt": "Q: Ta amos veks rjers cutrictiol?\nA: ",
+        "expected": "Ta amos veks ulawhnoh cutrictiol.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0498",
+        "kind": "where_direction",
+        "split": "test",
+        "prompt": "Q: Ta bafata veks rjers cutrictiol?\nA: ",
+        "expected": "Veks bores.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.16666666666666669
+      },
+      {
+        "id": "qa-0500",
+        "kind": "where_direction",
+        "split": "test",
+        "prompt": "Q: Ando veks rjers cutrictiolloal?\nA: ",
+        "expected": "Ando veks hars cutrictiolloal.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.14285714285714288
+      },
+      {
+        "id": "qa-0501",
+        "kind": "where_direction",
+        "split": "test",
+        "prompt": "Q: Ta fars’arinozj veks rjers cutrictiolkip?\nA: ",
+        "expected": "Ta fars’arinozj veks tapkret cutrictiolkip.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0503",
+        "kind": "where_direction",
+        "split": "test",
+        "prompt": "Q: Ta ćećèinozj veks rjers cutrictiolkip?\nA: ",
+        "expected": "Ta ćećèinozj veks bores cutrictiolkip.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0506",
+        "kind": "where_direction",
+        "split": "test",
+        "prompt": "Q: Ta atagalarinozj veks rjers cutrictiolloal?\nA: ",
+        "expected": "Ta atagalarinozj veks kloxerj cutrictiolloal.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sit",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0507",
+        "kind": "where_direction",
+        "split": "test",
+        "prompt": "Q: Ta barata veks rjers cutrictiol?\nA: ",
+        "expected": "Ta barata veks baskret cutrictiol.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sis",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0513",
+        "kind": "where_direction",
+        "split": "test",
+        "prompt": "Q: Ta estininozj veks rjers cutrictiol?\nA: ",
+        "expected": "Ta estininozj veks drisalde cutrictiol.",
+        "predicted": "veks poĺa cutrictèpoĺaiolloal. Ta Ongu unx sah lĺa reun sit",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.26666666666666666
+      },
+      {
+        "id": "qa-0533",
+        "kind": "where_origin",
+        "split": "test",
+        "prompt": "Q: Ta italjerinozj or rjers ifcutiolkip?\nA: ",
+        "expected": "Or zajre.",
+        "predicted": "unx Vitaèksjemna unx redot sùl totas ferstasiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0552",
+        "kind": "where_origin",
+        "split": "test",
+        "prompt": "Q: Ta ging or rjers ifcutiolkip?\nA: ",
+        "expected": "Or bores.",
+        "predicted": "unx Vitaèksjemna unx redot sùl totas ferstasiol.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0599",
+        "kind": "possession_what",
+        "split": "test",
+        "prompt": "Q: Ta ofu unx zels lumejeiolkip?\nA: ",
+        "expected": "Ta ofu unx biv lumejeiolkip.",
+        "predicted": "un ger lĺa enom no mage Ùngwhar dut unx sah veks",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.12500000000000003
+      },
+      {
+        "id": "qa-0617",
+        "kind": "possession_what",
+        "split": "test",
+        "prompt": "Q: Ta barata unx zels lumejeiolloal?\nA: ",
+        "expected": "Ta barata unx olod loum lumejeiolloal.",
+        "predicted": "un ger unx ger bòdzu.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.1818181818181818
+      },
+      {
+        "id": "qa-0618",
+        "kind": "possession_what",
+        "split": "test",
+        "prompt": "Q: Ta gerlutaminozj unx zels lumejeiolkip?\nA: ",
+        "expected": "Ta gerlutaminozj unx pota lumejeiolkip.",
+        "predicted": "un ger. Ta obefir ćećè unx zylnameti",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.3333333333333333
+      },
+      {
+        "id": "qa-0620",
+        "kind": "possession_what",
+        "split": "test",
+        "prompt": "Q: Ta vargarinozj unx zels lumejeiolloal?\nA: ",
+        "expected": "Ta vargarinozj unx xerj lumejeiolloal.",
+        "predicted": "un ger unx ger bòdzu.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.20000000000000004
+      },
+      {
+        "id": "qa-0627",
+        "kind": "possession_what",
+        "split": "test",
+        "prompt": "Q: Ta gerlutam unx zels lumejeiol?\nA: ",
+        "expected": "Ta gerlutam unx vurasebać lumejeiol.",
+        "predicted": "\"Ta lmak Ict-no - VASar no VA",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0631",
+        "kind": "possession_what",
+        "split": "test",
+        "prompt": "Q: Ta atagalar unx zels lumejeiolloal?\nA: ",
+        "expected": "Ta atagalar unx wazak lumejeiolloal.",
+        "predicted": "un ger unx ger bòdzu.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.20000000000000004
+      },
+      {
+        "id": "qa-0634",
+        "kind": "quantity",
+        "split": "test",
+        "prompt": "Q: Ta nofon unx emas leminozj lumejeiolloal?\nA: ",
+        "expected": "Ta nofon unx ljexy leminozj lumejeiolloal.",
+        "predicted": "- Hhasat iveltiolloal luns lĺa 1033 rot veks",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0659",
+        "kind": "quantity",
+        "split": "test",
+        "prompt": "Q: Ta bafata unx emas whnohinozj lumejeiol?\nA: ",
+        "expected": "Ta bafata unx giapso whnohinozj lumejeiol.",
+        "predicted": "\"Ta merder unx jarn begene veks bahq niqaza",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.14285714285714288
+      },
+      {
+        "id": "qa-0662",
+        "kind": "quantity",
+        "split": "test",
+        "prompt": "Q: Ger unx emas gerlutaminozj lumejeiol?\nA: ",
+        "expected": "Ger unx lurnulunslas gerlutaminozj lumejeiol.",
+        "predicted": "Ću naenu unx uagan siqlan oniiolloal?",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.1818181818181818
+      },
+      {
+        "id": "qa-0671",
+        "kind": "quantity",
+        "split": "test",
+        "prompt": "Q: Naenuinozj unx emas harsinozj lumejeiolkip?\nA: ",
+        "expected": "Bul unx opesia harsinozj lumejeiolkip.",
+        "predicted": "hunis lĺa òlj beĺt-lumiolloal. Lĺa vreva no v",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0673",
+        "kind": "quantity",
+        "split": "test",
+        "prompt": "Q: Ta vargar unx emas sowinozj lumejeiol?\nA: ",
+        "expected": "Ta vargar unx messe sowinozj lumejeiol.",
+        "predicted": "Jozja - Talameti sùl novèbas ferstasiolhiew.",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0685",
+        "kind": "quantity",
+        "split": "test",
+        "prompt": "Q: Ta curet unx emas jablokinozj lumejeiolloal?\nA: ",
+        "expected": "Ta curet unx giapso jablokinozj lumejeiolloal.",
+        "predicted": "lĺa enom no mùrda! Bul - bab no dut!",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      },
+      {
+        "id": "qa-0690",
+        "kind": "quantity",
+        "split": "test",
+        "prompt": "Q: Ta curet unx emas harsinozj lumejeiolloal?\nA: ",
+        "expected": "Ta curet unx nintlunslas harsinozj lumejeiolloal.",
+        "predicted": "lĺa enom no seket no olalo veks valan sùl sito",
+        "exact_match": false,
+        "exact_match_casefold": false,
+        "f1": 0.0
+      }
+    ]
+  },
+  "elapsed_seconds": 22.7897629737854
+}

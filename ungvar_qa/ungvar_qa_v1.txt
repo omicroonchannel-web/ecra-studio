@@ -1,0 +1,2139 @@
+[Q] Buffs lumiol?
+[A] Xelosnj lumiol, tanam.
+
+[Q] Naenu - utts?
+[A] Aen - Xaći.
+
+[Q] Naenu or rjers ifcutiolloal?
+[A] Aen or Zena ifcutiolloal.
+
+[Q] Naenu lĺa rjers lumiol?
+[A] Aen lĺa whnoh lumiol.
+
+[Q] Naenu veks rjers cutodiol?
+[A] Aen veks kret cutodiol.
+
+[Q] Naenu unx zels gajatotasiol?
+[A] Aen unx loum gajatotasiol.
+
+[Q] Naenu unx zels jemosiol?
+[A] Aen unx sćipinat jemosiol.
+
+[Q] Naenu unx zels morosiol?
+[A] Aen unx xerj morosiol.
+
+[Q] Naenu unx zels vojlitisiol?
+[A] Aen unx loum vojlitisiol.
+
+[Q] Naenu unx zels novèbasiol?
+[A] Aen unx mamok novèbasiol.
+
+[Q] Naenu unx zels lumbasiol?
+[A] Aen unx zylaen amos lumbasiol.
+
+[Q] Naenu unx zels novuriol?
+[A] Aen unx whnoh novuriol.
+
+[Q] Ta naenu unx bafalj lumejeiol?
+[A] Xie, aen unx bafalj lumejeiol.
+
+[Q] Ta naenu unx loum lumejeiol?
+[A] Xie, aen unx loum lumejeiol.
+
+[Q] Ta naenu lĺa kret lumiol?
+[A] Xie, aen lĺa kret lumiol.
+
+[Q] Naenu unx xerj lumejeiol?
+[A] Niel, aen unx xerj niel lumejeiol.
+
+[Q] Naenu unx vargar lumejeiol?
+[A] Niel, aen unx vargar niel lumejeiol.
+
+[Q] Naenu lĺa baskret lumiol?
+[A] Xie, aen lĺa baskret lumiol.
+
+[K] Ta narat lĺa baskret lumiol. Ta narat unx loum vojlitisiol. Ta narat unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Lĺa rjers ta narat lumiol?
+[A] Ta narat lĺa baskret lumiol.
+
+[K] Ta narat lĺa baskret lumiol. Ta narat unx loum vojlitisiol. Ta narat unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta narat unx zels vojlitisiol?
+[A] Ta narat unx loum vojlitisiol.
+
+[K] Ta narat lĺa baskret lumiol. Ta narat unx loum vojlitisiol. Ta narat unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta narat unx zels gajausisiol?
+[A] Ta narat unx ofu gajausisiol.
+
+[K] Ta narat lĺa baskret lumiol. Ta narat unx loum vojlitisiol. Ta narat unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Utts unx nakaèprj sataqubasiol?
+[A] Ta ofu unx nakaèprj sataqubasiol.
+
+[K] Ta mosrar lĺa baskret lumiol. Ta mosrar unx loum vojlitisiol. Ta mosrar unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Lĺa rjers ta mosrar lumiol?
+[A] Ta mosrar lĺa baskret lumiol.
+
+[K] Ta mosrar lĺa baskret lumiol. Ta mosrar unx loum vojlitisiol. Ta mosrar unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta mosrar unx zels vojlitisiol?
+[A] Ta mosrar unx loum vojlitisiol.
+
+[K] Ta mosrar lĺa baskret lumiol. Ta mosrar unx loum vojlitisiol. Ta mosrar unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta mosrar unx zels gajausisiol?
+[A] Ta mosrar unx ofu gajausisiol.
+
+[K] Ta moslan lĺa baskret lumiol. Ta moslan unx loum vojlitisiol. Ta moslan unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Lĺa rjers ta moslan lumiol?
+[A] Ta moslan lĺa baskret lumiol.
+
+[K] Ta moslan lĺa baskret lumiol. Ta moslan unx loum vojlitisiol. Ta moslan unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta moslan unx zels vojlitisiol?
+[A] Ta moslan unx loum vojlitisiol.
+
+[K] Ta moslan lĺa baskret lumiol. Ta moslan unx loum vojlitisiol. Ta moslan unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta moslan unx zels gajausisiol?
+[A] Ta moslan unx ofu gajausisiol.
+
+[K] Ta fars’ar lĺa baskret lumiol. Ta fars’ar unx loum vojlitisiol. Ta fars’ar unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Lĺa rjers ta fars’ar lumiol?
+[A] Ta fars’ar lĺa baskret lumiol.
+
+[K] Ta fars’ar lĺa baskret lumiol. Ta fars’ar unx loum vojlitisiol. Ta fars’ar unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta fars’ar unx zels vojlitisiol?
+[A] Ta fars’ar unx loum vojlitisiol.
+
+[K] Ta fars’ar lĺa baskret lumiol. Ta fars’ar unx loum vojlitisiol. Ta fars’ar unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta fars’ar unx zels gajausisiol?
+[A] Ta fars’ar unx ofu gajausisiol.
+
+[K] Ta amos lĺa baskret lumiol. Ta amos unx loum vojlitisiol. Ta amos unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Lĺa rjers ta amos lumiol?
+[A] Ta amos lĺa baskret lumiol.
+
+[K] Ta amos lĺa baskret lumiol. Ta amos unx loum vojlitisiol. Ta amos unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta amos unx zels vojlitisiol?
+[A] Ta amos unx loum vojlitisiol.
+
+[K] Ta amos lĺa baskret lumiol. Ta amos unx loum vojlitisiol. Ta amos unx ofu gajausisiol. Ta ofu unx nakaèprj sataqubasiol.
+[Q] Ta amos unx zels gajausisiol?
+[A] Ta amos unx ofu gajausisiol.
+
+[K] Ta curet lĺa tapkret lumiol. Ta curet unx sćipinat luns jablokinozj sindètotasiol. Ta curet unx nintlunslas leminozj lumejeiol.
+[Q] Lĺa rjers ta curet lumiol?
+[A] Ta curet lĺa tapkret lumiol.
+
+[K] Ta curet lĺa tapkret lumiol. Ta curet unx sćipinat luns jablokinozj sindètotasiol. Ta curet unx nintlunslas leminozj lumejeiol.
+[Q] Ta curet unx zels sindètotasiol?
+[A] Ta curet unx sćipinat luns jablokinozj sindètotasiol.
+
+[K] Ta curet lĺa tapkret lumiol. Ta curet unx sćipinat luns jablokinozj sindètotasiol. Ta curet unx nintlunslas leminozj lumejeiol.
+[Q] Ta curet unx emas leminozj lumejeiol?
+[A] Ta curet unx nintlunslas leminozj lumejeiol.
+
+[K] Ta gerlutam lĺa tapkret lumiol. Ta gerlutam unx sćipinat luns jablokinozj sindètotasiol. Ta gerlutam unx lurnu leminozj lumejeiol.
+[Q] Lĺa rjers ta gerlutam lumiol?
+[A] Ta gerlutam lĺa tapkret lumiol.
+
+[K] Ta gerlutam lĺa tapkret lumiol. Ta gerlutam unx sćipinat luns jablokinozj sindètotasiol. Ta gerlutam unx lurnu leminozj lumejeiol.
+[Q] Ta gerlutam unx zels sindètotasiol?
+[A] Ta gerlutam unx sćipinat luns jablokinozj sindètotasiol.
+
+[K] Ta gerlutam lĺa tapkret lumiol. Ta gerlutam unx sćipinat luns jablokinozj sindètotasiol. Ta gerlutam unx lurnu leminozj lumejeiol.
+[Q] Ta gerlutam unx emas leminozj lumejeiol?
+[A] Ta gerlutam unx lurnu leminozj lumejeiol.
+
+[K] Ta bafata lĺa tapkret lumiol. Ta bafata unx sćipinat luns jablokinozj sindètotasiol. Ta bafata unx giapso leminozj lumejeiol.
+[Q] Lĺa rjers ta bafata lumiol?
+[A] Ta bafata lĺa tapkret lumiol.
+
+[K] Ta bafata lĺa tapkret lumiol. Ta bafata unx sćipinat luns jablokinozj sindètotasiol. Ta bafata unx giapso leminozj lumejeiol.
+[Q] Ta bafata unx zels sindètotasiol?
+[A] Ta bafata unx sćipinat luns jablokinozj sindètotasiol.
+
+[K] Ta bafata lĺa tapkret lumiol. Ta bafata unx sćipinat luns jablokinozj sindètotasiol. Ta bafata unx giapso leminozj lumejeiol.
+[Q] Ta bafata unx emas leminozj lumejeiol?
+[A] Ta bafata unx giapso leminozj lumejeiol.
+
+[K] Ta barata lĺa tapkret lumiol. Ta barata unx sćipinat luns jablokinozj sindètotasiol. Ta barata unx vorx leminozj lumejeiol.
+[Q] Lĺa rjers ta barata lumiol?
+[A] Ta barata lĺa tapkret lumiol.
+
+[K] Ta barata lĺa tapkret lumiol. Ta barata unx sćipinat luns jablokinozj sindètotasiol. Ta barata unx vorx leminozj lumejeiol.
+[Q] Ta barata unx zels sindètotasiol?
+[A] Ta barata unx sćipinat luns jablokinozj sindètotasiol.
+
+[K] Ta barata lĺa tapkret lumiol. Ta barata unx sćipinat luns jablokinozj sindètotasiol. Ta barata unx vorx leminozj lumejeiol.
+[Q] Ta barata unx emas leminozj lumejeiol?
+[A] Ta barata unx vorx leminozj lumejeiol.
+
+[K] Ta estin lĺa tapkret lumiol. Ta estin unx sćipinat luns jablokinozj sindètotasiol. Ta estin unx unus leminozj lumejeiol.
+[Q] Lĺa rjers ta estin lumiol?
+[A] Ta estin lĺa tapkret lumiol.
+
+[K] Ta estin lĺa tapkret lumiol. Ta estin unx sćipinat luns jablokinozj sindètotasiol. Ta estin unx unus leminozj lumejeiol.
+[Q] Ta estin unx zels sindètotasiol?
+[A] Ta estin unx sćipinat luns jablokinozj sindètotasiol.
+
+[K] Ta estin lĺa tapkret lumiol. Ta estin unx sćipinat luns jablokinozj sindètotasiol. Ta estin unx unus leminozj lumejeiol.
+[Q] Ta estin unx emas leminozj lumejeiol?
+[A] Ta estin unx unus leminozj lumejeiol.
+
+[K] Ta vargar lĺa vargadis nofoniol. Ta vargar unx nigwas’inozj lumejeiol. Ta vargar unx naratinozj kajhaniol.
+[Q] Lĺa rjers ta vargar nofoniol?
+[A] Ta vargar lĺa vargadis nofoniol.
+
+[K] Ta vargar lĺa vargadis nofoniol. Ta vargar unx nigwas’inozj lumejeiol. Ta vargar unx naratinozj kajhaniol.
+[Q] Ta vargar unx zels lumejeiol?
+[A] Ta vargar unx nigwas’inozj lumejeiol.
+
+[K] Ta vargar lĺa vargadis nofoniol. Ta vargar unx nigwas’inozj lumejeiol. Ta vargar unx naratinozj kajhaniol.
+[Q] Utts unx naratinozj kajhaniol?
+[A] Ta vargar unx naratinozj kajhaniol.
+
+[K] Ta vargarinozj lĺa vargadis nofoniol. Ta vargarinozj unx nigwas’inozj lumejeiol. Ta vargarinozj unx naratinozj kajhaniol.
+[Q] Lĺa rjers ta vargarinozj nofoniol?
+[A] Ta vargarinozj lĺa vargadis nofoniol.
+
+[K] Ta vargarinozj lĺa vargadis nofoniol. Ta vargarinozj unx nigwas’inozj lumejeiol. Ta vargarinozj unx naratinozj kajhaniol.
+[Q] Ta vargarinozj unx zels lumejeiol?
+[A] Ta vargarinozj unx nigwas’inozj lumejeiol.
+
+[K] Ta italjer lĺa vargadis nofoniol. Ta italjer unx nigwas’inozj lumejeiol. Ta italjer unx naratinozj kajhaniol.
+[Q] Lĺa rjers ta italjer nofoniol?
+[A] Ta italjer lĺa vargadis nofoniol.
+
+[K] Ta italjer lĺa vargadis nofoniol. Ta italjer unx nigwas’inozj lumejeiol. Ta italjer unx naratinozj kajhaniol.
+[Q] Ta italjer unx zels lumejeiol?
+[A] Ta italjer unx nigwas’inozj lumejeiol.
+
+[K] Ta bafata lĺa jemnif ylymiol. Ta bafata unx oqu luns tarmar ylymiol. Ta narat unx oqu jemosiol.
+[Q] Lĺa rjers ta bafata ylymiol?
+[A] Ta bafata lĺa jemnif ylymiol.
+
+[K] Ta bafata lĺa jemnif ylymiol. Ta bafata unx oqu luns tarmar ylymiol. Ta narat unx oqu jemosiol.
+[Q] Ta bafata unx zels ylymiol?
+[A] Ta bafata unx oqu luns tarmar ylymiol.
+
+[K] Ta bafata lĺa jemnif ylymiol. Ta bafata unx oqu luns tarmar ylymiol. Ta narat unx oqu jemosiol.
+[Q] Utts unx oqu jemosiol?
+[A] Ta narat unx oqu jemosiol.
+
+[K] Ta barata lĺa jemnif ylymiol. Ta barata unx oqu luns tarmar ylymiol. Ta narat unx oqu jemosiol.
+[Q] Lĺa rjers ta barata ylymiol?
+[A] Ta barata lĺa jemnif ylymiol.
+
+[K] Ta barata lĺa jemnif ylymiol. Ta barata unx oqu luns tarmar ylymiol. Ta narat unx oqu jemosiol.
+[Q] Ta barata unx zels ylymiol?
+[A] Ta barata unx oqu luns tarmar ylymiol.
+
+[K] Ta mmen lĺa kret lumiol. Ta mmen unx hars lumejeiol. Ta mmen unx loum vojlitisiol.
+[Q] Lĺa rjers ta mmen lumiol?
+[A] Ta mmen lĺa kret lumiol.
+
+[K] Ta mmen lĺa kret lumiol. Ta mmen unx hars lumejeiol. Ta mmen unx loum vojlitisiol.
+[Q] Ta mmen unx zels lumejeiol?
+[A] Ta mmen unx hars lumejeiol.
+
+[K] Ta mmen lĺa kret lumiol. Ta mmen unx hars lumejeiol. Ta mmen unx loum vojlitisiol.
+[Q] Ta mmen unx zels vojlitisiol?
+[A] Ta mmen unx loum vojlitisiol.
+
+[K] Ta ging lĺa kret lumiol. Ta ging unx hars lumejeiol. Ta ging unx loum vojlitisiol.
+[Q] Lĺa rjers ta ging lumiol?
+[A] Ta ging lĺa kret lumiol.
+
+[K] Ta ging lĺa kret lumiol. Ta ging unx hars lumejeiol. Ta ging unx loum vojlitisiol.
+[Q] Ta ging unx zels lumejeiol?
+[A] Ta ging unx hars lumejeiol.
+
+[K] Ta ging lĺa kret lumiol. Ta ging unx hars lumejeiol. Ta ging unx loum vojlitisiol.
+[Q] Ta ging unx zels vojlitisiol?
+[A] Ta ging unx loum vojlitisiol.
+
+[K] Ta amos lĺa kret lumiol. Ta amos unx hars lumejeiol. Ta amos unx loum vojlitisiol.
+[Q] Ta amos unx zels lumejeiol?
+[A] Ta amos unx hars lumejeiol.
+
+[K] Ta italjer lĺa kret lumiol. Ta italjer unx hars lumejeiol. Ta italjer unx loum vojlitisiol.
+[Q] Lĺa rjers ta italjer lumiol?
+[A] Ta italjer lĺa kret lumiol.
+
+[K] Ta italjer lĺa kret lumiol. Ta italjer unx hars lumejeiol. Ta italjer unx loum vojlitisiol.
+[Q] Ta italjer unx zels vojlitisiol?
+[A] Ta italjer unx loum vojlitisiol.
+
+[K] Ta nofon lĺa kret lumiol. Ta nofon unx hars lumejeiol. Ta nofon unx loum vojlitisiol.
+[Q] Lĺa rjers ta nofon lumiol?
+[A] Ta nofon lĺa kret lumiol.
+
+[K] Ta nofon lĺa kret lumiol. Ta nofon unx hars lumejeiol. Ta nofon unx loum vojlitisiol.
+[Q] Ta nofon unx zels lumejeiol?
+[A] Ta nofon unx hars lumejeiol.
+
+[K] Ta nofon lĺa kret lumiol. Ta nofon unx hars lumejeiol. Ta nofon unx loum vojlitisiol.
+[Q] Ta nofon unx zels vojlitisiol?
+[A] Ta nofon unx loum vojlitisiol.
+
+[K] Ta naratinozj lĺa ulawhnoh lumiol. Ta pilas lĺa tewefa frùksiol. Ta xaks lĺa reun xasiol.
+[Q] Lĺa rjers ta naratinozj lumiol?
+[A] Ta naratinozj lĺa ulawhnoh lumiol.
+
+[K] Ta naratinozj lĺa ulawhnoh lumiol. Ta pilas lĺa tewefa frùksiol. Ta xaks lĺa reun xasiol.
+[Q] Lĺa rjers ta pilas frùksiol?
+[A] Ta pilas lĺa tewefa frùksiol.
+
+[K] Ta naratinozj lĺa ulawhnoh lumiol. Ta pilas lĺa tewefa frùksiol. Ta xaks lĺa reun xasiol.
+[Q] Lĺa rjers ta xaks xasiol?
+[A] Ta xaks lĺa reun xasiol.
+
+[K] Yniz ta amos veks whnoh cutrictiolloal. Lĺa whnoh ta ger unx xerj luns sćipinat lumejeiolloal. Lomlosis ta ger lĺa kret lumiol.
+[Q] Ta amos veks rjers cutrictiolloal?
+[A] Ta amos veks whnoh cutrictiolloal.
+
+[K] Yniz ta amos veks whnoh cutrictiolloal. Lĺa whnoh ta ger unx xerj luns sćipinat lumejeiolloal. Lomlosis ta ger lĺa kret lumiol.
+[Q] Ta ger unx zels lumejeiolloal?
+[A] Ta ger unx xerj luns sćipinat lumejeiolloal.
+
+[K] Yniz ta amos veks whnoh cutrictiolloal. Lĺa whnoh ta ger unx xerj luns sćipinat lumejeiolloal. Lomlosis ta ger lĺa kret lumiol.
+[Q] Lĺa rjers ta ger lumiol?
+[A] Ta ger lĺa kret lumiol.
+
+[K] Ta ćeaćo no Zena unx noborot wacasiol. Lĺa tapkret ta birr ćećèinozj gaafiol. Ta naratinozj unx klosvoj frùksiol.
+[Q] Ta ćeaćo no Zena unx zels wacasiol?
+[A] Ta ćeaćo no Zena unx noborot wacasiol.
+
+[K] Ta ćeaćo no Zena unx noborot wacasiol. Lĺa tapkret ta birr ćećèinozj gaafiol. Ta naratinozj unx klosvoj frùksiol.
+[Q] Lĺa rjers ta birr ćećèinozj gaafiol?
+[A] Lĺa tapkret ta birr ćećèinozj gaafiol.
+
+[K] Ta ćeaćo no Zena unx noborot wacasiol. Lĺa tapkret ta birr ćećèinozj gaafiol. Ta naratinozj unx klosvoj frùksiol.
+[Q] Ta naratinozj unx zels frùksiol?
+[A] Ta naratinozj unx klosvoj frùksiol.
+
+[Q] Ta narat unx baskret niel brajuniol?
+[A] Niel, ta narat unx baskret niel brajuniol.
+
+[Q] Naenuinozj unx ajac jemosiol?
+[A] Xie, bul unx ajac jemosiol.
+
+[Q] An unx sindùn niel tatuiolkip?
+[A] Niel, an unx sindùn niel tatuiolkip.
+
+[Q] Ta vargar unx zylaen boćex xeruseiol?
+[A] Xie, ta vargar unx zylaen boćex xeruseiol.
+
+[Q] Ta ćećèinozj unx gajau niel gajatotasiol?
+[A] Niel, ta ćećèinozj unx gajau niel gajatotasiol.
+
+[Q] Ta ćećè unx sak niel gajatotasiolloal?
+[A] Niel, ta ćećè unx sak niel gajatotasiolloal.
+
+[Q] Ta curetinozj unx tarmar gajausisiolloal?
+[A] Xie, ta curetinozj unx tarmar gajausisiolloal.
+
+[Q] Ta atagalar unx nobo leminozj vojlitisiolkip?
+[A] Xie, ta atagalar unx nobo leminozj vojlitisiolkip.
+
+[Q] Ta skahqer unx vojlita niel notalitisiolloal?
+[A] Niel, ta skahqer unx vojlita niel notalitisiolloal.
+
+[Q] Geraldo unx barata niel gajausisiolloal?
+[A] Niel, geraldo unx barata niel gajausisiolloal.
+
+[Q] Ta ofu unx nota niel totasiolloal?
+[A] Niel, ta ofu unx nota niel totasiolloal.
+
+[Q] Ta vargar unx aljan niel totasiol?
+[A] Niel, ta vargar unx aljan niel totasiol.
+
+[Q] Ta mmen unx nobo klosvoj novèbasiolloal?
+[A] Xie, ta mmen unx nobo klosvoj novèbasiolloal.
+
+[Q] Ta ofuinozj unx bafata orcetiolkip?
+[A] Xie, ta ofuinozj unx bafata orcetiolkip.
+
+[Q] Ta barata unx nobo vojlita notalitisiolloal?
+[A] Xie, ta barata unx nobo vojlita notalitisiolloal.
+
+[Q] Ta skahqer unx vojlita vojlitisiol?
+[A] Xie, ta skahqer unx vojlita vojlitisiol.
+
+[Q] Ta ĝeral unx nota totasiolkip?
+[A] Xie, ta ĝeral unx nota totasiolkip.
+
+[Q] Ta curetinozj unx zylaen lewak xeruseiolloal?
+[A] Xie, ta curetinozj unx zylaen lewak xeruseiolloal.
+
+[Q] Ta atagalarinozj unx klosvoj niel gajausisiolkip?
+[A] Niel, ta atagalarinozj unx klosvoj niel gajausisiolkip.
+
+[Q] Ta ćećè unx ridzisa niel jemosiolloal?
+[A] Niel, ta ćećè unx ridzisa niel jemosiolloal.
+
+[Q] Ta estininozj unx vargar niel xelvojiolloal?
+[A] Niel, ta estininozj unx vargar niel xelvojiolloal.
+
+[Q] Ta ging unx xerj gajatotasiolkip?
+[A] Xie, ta ging unx xerj gajatotasiolkip.
+
+[Q] Ta fars’ar unx whnoh niel gajausisiolloal?
+[A] Niel, ta fars’ar unx whnoh niel gajausisiolloal.
+
+[Q] Ta skahqer unx bunt leminozj totasiolloal?
+[A] Xie, ta skahqer unx bunt leminozj totasiolloal.
+
+[Q] Bededo unx baskret litojiol?
+[A] Xie, bededo unx baskret litojiol.
+
+[Q] Ta atagalarinozj unx lomval novèbasiolloal?
+[A] Xie, ta atagalarinozj unx lomval novèbasiolloal.
+
+[Q] Ta narat unx mleno niel morosiol?
+[A] Niel, ta narat unx mleno niel morosiol.
+
+[Q] Ta fars’arinozj unx zylnaenu amos niel gajausisiolloal?
+[A] Niel, ta fars’arinozj unx zylnaenu amos niel gajausisiolloal.
+
+[Q] Ta gerlutam unx zylaen amos niel xelvojiolkip?
+[A] Niel, ta gerlutam unx zylaen amos niel xelvojiolkip.
+
+[Q] Ta ćećè unx xilok totasiol?
+[A] Xie, ta ćećè unx xilok totasiol.
+
+[Q] An unx narat xelvojiol?
+[A] Xie, an unx narat xelvojiol.
+
+[Q] Ta vargar unx kret orcetiolloal?
+[A] Xie, ta vargar unx kret orcetiolloal.
+
+[Q] Ta vargar unx mleno gajatotasiol?
+[A] Xie, ta vargar unx mleno gajatotasiol.
+
+[Q] Ta ĝeral unx amos niel gajausisiolloal?
+[A] Niel, ta ĝeral unx amos niel gajausisiolloal.
+
+[Q] Ta vargarinozj unx barata niel xelvojiol?
+[A] Niel, ta vargarinozj unx barata niel xelvojiol.
+
+[Q] Ta narat unx xerjbać no vurasebać niel morosiol?
+[A] Niel, ta narat unx xerjbać no vurasebać niel morosiol.
+
+[Q] Ta ćećè unx klos tarmar niel jemosiolloal?
+[A] Niel, ta ćećè unx klos tarmar niel jemosiolloal.
+
+[Q] Naenu unx vals tatuiol?
+[A] Xie, aen unx vals tatuiol.
+
+[Q] Ta fars’ar unx nobo loum niel notalitisiolkip?
+[A] Niel, ta fars’ar unx nobo loum niel notalitisiolkip.
+
+[Q] Ando unx ridza ylymiol?
+[A] Xie, ando unx ridza ylymiol.
+
+[Q] Ta gerlutam unx adent niel jemosiol?
+[A] Niel, ta gerlutam unx adent niel jemosiol.
+
+[Q] Ta amos unx wazak totasiolloal?
+[A] Xie, ta amos unx wazak totasiolloal.
+
+[Q] Ta atagalarinozj unx sow niel ylymiolloal?
+[A] Niel, ta atagalarinozj unx sow niel ylymiolloal.
+
+[Q] Ta naratinozj unx bores orcetiol?
+[A] Xie, ta naratinozj unx bores orcetiol.
+
+[Q] Ger unx zylaen onćita niel tatuiolloal?
+[A] Niel, ger unx zylaen onćita niel tatuiolloal.
+
+[Q] Ta ofu unx mamok gajausisiol?
+[A] Xie, ta ofu unx mamok gajausisiol.
+
+[Q] Ta narat unx nota vojlitisiolloal?
+[A] Xie, ta narat unx nota vojlitisiolloal.
+
+[Q] Ando unx zylaen loum tatuiolkip?
+[A] Xie, ando unx zylaen loum tatuiolkip.
+
+[Q] Ta curetinozj unx loum notalitisiol?
+[A] Xie, ta curetinozj unx loum notalitisiol.
+
+[Q] Geraldo unx mleno gajatotasiol?
+[A] Xie, geraldo unx mleno gajatotasiol.
+
+[Q] Ta amos unx mleno morosiol?
+[A] Xie, ta amos unx mleno morosiol.
+
+[Q] Ta estininozj unx vojvoj vojlitisiolkip?
+[A] Xie, ta estininozj unx vojvoj vojlitisiolkip.
+
+[Q] Bul unx xerjbać niel morosiolloal?
+[A] Niel, bul unx xerjbać niel morosiolloal.
+
+[Q] Ta ĝeral unx mamok tatuiol?
+[A] Xie, ta ĝeral unx mamok tatuiol.
+
+[Q] Ta ging unx xerj niel morosiol?
+[A] Niel, ta ging unx xerj niel morosiol.
+
+[Q] Naenu unx xerj morosiolloal?
+[A] Xie, aen unx xerj morosiolloal.
+
+[Q] Ta italjerinozj unx kret niel orcetiol?
+[A] Niel, ta italjerinozj unx kret niel orcetiol.
+
+[Q] Ta amos unx vals orcetiolloal?
+[A] Xie, ta amos unx vals orcetiolloal.
+
+[Q] Ta atagalar unx mokoja niel brajuniolloal?
+[A] Niel, ta atagalar unx mokoja niel brajuniolloal.
+
+[Q] Ta vargar unx mleno niel gajatotasiolloal?
+[A] Niel, ta vargar unx mleno niel gajatotasiolloal.
+
+[Q] Ta italjer unx xelosnj tarmar niel jemosiol?
+[A] Niel, ta italjer unx xelosnj tarmar niel jemosiol.
+
+[Q] Ta narat unx olod whnoh litojiolloal?
+[A] Xie, ta narat unx olod whnoh litojiolloal.
+
+[Q] Ta italjer unx nobo bas niel novèbasiol?
+[A] Niel, ta italjer unx nobo bas niel novèbasiol.
+
+[Q] Ta ofuinozj unx zylaen lewak niel xeruseiol?
+[A] Niel, ta ofuinozj unx zylaen lewak niel xeruseiol.
+
+[Q] Ta skahqer unx zylaen amos gajausisiolkip?
+[A] Xie, ta skahqer unx zylaen amos gajausisiolkip.
+
+[Q] An unx ecer brajuniolloal?
+[A] Xie, an unx ecer brajuniolloal.
+
+[Q] Ta fars’ar unx vurasebać xeruseiolkip?
+[A] Xie, ta fars’ar unx vurasebać xeruseiolkip.
+
+[Q] Ta atagalar unx whnoh novuriol?
+[A] Xie, ta atagalar unx whnoh novuriol.
+
+[Q] An unx klosvoj niel tatuiolkip?
+[A] Niel, an unx klosvoj niel tatuiolkip.
+
+[Q] Ta naratinozj unx ecer brajuniolloal?
+[A] Xie, ta naratinozj unx ecer brajuniolloal.
+
+[Q] Ta vargarinozj unx jemna niel ylymiolkip?
+[A] Niel, ta vargarinozj unx jemna niel ylymiolkip.
+
+[Q] Ta barata unx jablok niel ylymiolloal?
+[A] Niel, ta barata unx jablok niel ylymiolloal.
+
+[Q] Ta atagalarinozj unx hars niel litojiol?
+[A] Niel, ta atagalarinozj unx hars niel litojiol.
+
+[Q] Ta vargarinozj unx sieć niel litojiol?
+[A] Niel, ta vargarinozj unx sieć niel litojiol.
+
+[Q] Ta italjerinozj unx gajau niel gajatotasiol?
+[A] Niel, ta italjerinozj unx gajau niel gajatotasiol.
+
+[Q] Geraldo unx ridza niel ylymiolkip?
+[A] Niel, geraldo unx ridza niel ylymiolkip.
+
+[Q] Ta fars’arinozj unx xerjbać morosiol?
+[A] Xie, ta fars’arinozj unx xerjbać morosiol.
+
+[Q] Ta gerlutam unx jemna niel ylymiolloal?
+[A] Niel, ta gerlutam unx jemna niel ylymiolloal.
+
+[Q] Ta estin unx zylaen ofu niel xelvojiol?
+[A] Niel, ta estin unx zylaen ofu niel xelvojiol.
+
+[Q] Ta amos unx peranu ylymiolloal?
+[A] Xie, ta amos unx peranu ylymiolloal.
+
+[Q] Ta italjerinozj unx xerj gajatotasiolkip?
+[A] Xie, ta italjerinozj unx xerj gajatotasiolkip.
+
+[Q] Ta atagalar unx nint leminozj niel totasiolloal?
+[A] Niel, ta atagalar unx nint leminozj niel totasiolloal.
+
+[Q] An unx barata gajausisiol?
+[A] Xie, an unx barata gajausisiol.
+
+[Q] Ta ofuinozj unx sieć brajuniolkip?
+[A] Xie, ta ofuinozj unx sieć brajuniolkip.
+
+[Q] Ta mmen unx hars niel brajuniol?
+[A] Niel, ta mmen unx hars niel brajuniol.
+
+[Q] Ta atagalarinozj unx anuj xeruseiolkip?
+[A] Xie, ta atagalarinozj unx anuj xeruseiolkip.
+
+[Q] Ta curetinozj unx boć xeruseiolloal?
+[A] Xie, ta curetinozj unx boć xeruseiolloal.
+
+[Q] Ta estininozj unx amos xelvojiolloal?
+[A] Xie, ta estininozj unx amos xelvojiolloal.
+
+[Q] Ta curet unx xelosnj vojvoj novèbasiolloal?
+[A] Xie, ta curet unx xelosnj vojvoj novèbasiolloal.
+
+[Q] Ta vargarinozj unx xerj niel morosiol?
+[A] Niel, ta vargarinozj unx xerj niel morosiol.
+
+[Q] Bul unx sćipinat gajatotasiolloal?
+[A] Xie, bul unx sćipinat gajatotasiolloal.
+
+[Q] Naenu unx vojvoj niel notalitisiol?
+[A] Niel, aen unx vojvoj niel notalitisiol.
+
+[Q] Ger unx biv niel gajatotasiolloal?
+[A] Niel, ger unx biv niel gajatotasiolloal.
+
+[Q] Ta ćećè unx nofon niel novuriol?
+[A] Niel, ta ćećè unx nofon niel novuriol.
+
+[Q] Ta italjerinozj unx leminozj niel vojlitisiolkip?
+[A] Niel, ta italjerinozj unx leminozj niel vojlitisiolkip.
+
+[Q] Ta vargar unx zylaen whnoh niel gajausisiol?
+[A] Niel, ta vargar unx zylaen whnoh niel gajausisiol.
+
+[Q] Naenuinozj unx klosvoj notalitisiol?
+[A] Xie, bul unx klosvoj notalitisiol.
+
+[Q] Ta bafata unx nobo sieć brajuniol?
+[A] Xie, ta bafata unx nobo sieć brajuniol.
+
+[Q] Ando unx olod hars niel litojiolloal?
+[A] Niel, ando unx olod hars niel litojiolloal.
+
+[Q] Ta curet unx bafata xelvojiol?
+[A] Xie, ta curet unx bafata xelvojiol.
+
+[Q] Ta fars’ar unx oqu niel ylymiol?
+[A] Niel, ta fars’ar unx oqu niel ylymiol.
+
+[Q] Naenuinozj unx vojlita notalitisiolloal?
+[A] Xie, bul unx vojlita notalitisiolloal.
+
+[Q] Ta fars’arinozj unx jemna ylymiolloal?
+[A] Xie, ta fars’arinozj unx jemna ylymiolloal.
+
+[Q] Ta ćećèinozj unx nobo loum niel vojlitisiolloal?
+[A] Niel, ta ćećèinozj unx nobo loum niel vojlitisiolloal.
+
+[Q] Ando unx whnoh gajausisiol?
+[A] Xie, ando unx whnoh gajausisiol.
+
+[Q] Ta nofon unx lomval niel tatuiolkip?
+[A] Niel, ta nofon unx lomval niel tatuiolkip.
+
+[Q] Ta barata unx vojvojinozj niel vojlitisiolloal?
+[A] Niel, ta barata unx vojvojinozj niel vojlitisiolloal.
+
+[Q] Ta atagalar unx jarmad niel jemosiol?
+[A] Niel, ta atagalar unx jarmad niel jemosiol.
+
+[Q] Ta amos unx jablokinozj niel jemosiol?
+[A] Niel, ta amos unx jablokinozj niel jemosiol.
+
+[Q] Ta ging unx xerj morosiolkip?
+[A] Xie, ta ging unx xerj morosiolkip.
+
+[Q] Geraldo unx tarmar totasiol?
+[A] Xie, geraldo unx tarmar totasiol.
+
+[Q] Ta italjerinozj unx biv morosiolloal?
+[A] Xie, ta italjerinozj unx biv morosiolloal.
+
+[Q] Ta ofu unx loum totasiolloal?
+[A] Xie, ta ofu unx loum totasiolloal.
+
+[Q] Ta estininozj unx luvum niel tatuiolloal?
+[A] Niel, ta estininozj unx luvum niel tatuiolloal.
+
+[Q] Ta atagalarinozj unx tarmar niel ylymiol?
+[A] Niel, ta atagalarinozj unx tarmar niel ylymiol.
+
+[Q] Ta vargar unx tarmarinozj jemosiol?
+[A] Xie, ta vargar unx tarmarinozj jemosiol.
+
+[Q] Ta ĝeral unx zylbul whnoh orcetiol?
+[A] Xie, ta ĝeral unx zylbul whnoh orcetiol.
+
+[Q] Ando unx jemna ylymiol?
+[A] Xie, ando unx jemna ylymiol.
+
+[Q] Ta fars’arinozj unx tarmar totasiol?
+[A] Xie, ta fars’arinozj unx tarmar totasiol.
+
+[Q] Ger unx kret niel orcetiolloal?
+[A] Niel, ger unx kret niel orcetiolloal.
+
+[Q] Ta narat unx loum notalitisiolkip?
+[A] Xie, ta narat unx loum notalitisiolkip.
+
+[Q] Ta narat unx bafalj gajatotasiol?
+[A] Xie, ta narat unx bafalj gajatotasiol.
+
+[Q] Ta vargarinozj unx tarmar niel gajausisiolloal?
+[A] Niel, ta vargarinozj unx tarmar niel gajausisiolloal.
+
+[Q] Ta ging unx amos niel xelvojiol?
+[A] Niel, ta ging unx amos niel xelvojiol.
+
+[Q] Ta barata unx s’i jemosiol?
+[A] Xie, ta barata unx s’i jemosiol.
+
+[Q] Ger unx boćex xeruseiolloal?
+[A] Xie, ger unx boćex xeruseiolloal.
+
+[Q] Ta ofu unx ofu xelvojiol?
+[A] Xie, ta ofu unx ofu xelvojiol.
+
+[Q] Ta fars’arinozj unx nint leminozj totasiol?
+[A] Xie, ta fars’arinozj unx nint leminozj totasiol.
+
+[Q] Ta vargar unx nasol jemosiol?
+[A] Xie, ta vargar unx nasol jemosiol.
+
+[Q] Ta nofon unx olod lomval novèbasiolloal?
+[A] Xie, ta nofon unx olod lomval novèbasiolloal.
+
+[Q] Ta amos unx ridza niel ylymiolloal?
+[A] Niel, ta amos unx ridza niel ylymiolloal.
+
+[Q] Ger unx vals niel orcetiol?
+[A] Niel, ger unx vals niel orcetiol.
+
+[Q] Ta estin unx ćećè niel xelvojiolloal?
+[A] Niel, ta estin unx ćećè niel xelvojiolloal.
+
+[Q] Ta vargarinozj unx xerjbać niel morosiol?
+[A] Niel, ta vargarinozj unx xerjbać niel morosiol.
+
+[Q] Ta fars’arinozj unx lomval niel tatuiolkip?
+[A] Niel, ta fars’arinozj unx lomval niel tatuiolkip.
+
+[Q] Ger unx relet loum vojlitisiol?
+[A] Xie, ger unx relet loum vojlitisiol.
+
+[Q] Ta italjer unx luvum gajatotasiol?
+[A] Xie, ta italjer unx luvum gajatotasiol.
+
+[Q] Naenuinozj unx tarmar ylymiol?
+[A] Xie, bul unx tarmar ylymiol.
+
+[Q] Ta ging unx vojvoj notalitisiolkip?
+[A] Xie, ta ging unx vojvoj notalitisiolkip.
+
+[Q] Ta gerlutaminozj unx zylbul dut niel gajausisiolloal?
+[A] Niel, ta gerlutaminozj unx zylbul dut niel gajausisiolloal.
+
+[Q] Ta estin unx xilok niel totasiol?
+[A] Niel, ta estin unx xilok niel totasiol.
+
+[Q] An unx xerj morosiolkip?
+[A] Xie, an unx xerj morosiolkip.
+
+[Q] Ta ĝeral unx nint leminozj niel vojlitisiolkip?
+[A] Niel, ta ĝeral unx nint leminozj niel vojlitisiolkip.
+
+[Q] Ta gerlutaminozj unx barata orcetiol?
+[A] Xie, ta gerlutaminozj unx barata orcetiol.
+
+[Q] Ta ćećè unx nobo taega niel brajuniol?
+[A] Niel, ta ćećè unx nobo taega niel brajuniol.
+
+[Q] Ta vargar unx nobo vojlita niel vojlitisiolloal?
+[A] Niel, ta vargar unx nobo vojlita niel vojlitisiolloal.
+
+[Q] Ta estininozj unx zylaen loum niel tatuiolkip?
+[A] Niel, ta estininozj unx zylaen loum niel tatuiolkip.
+
+[Q] Ta mmen unx nofon novuriol?
+[A] Xie, ta mmen unx nofon novuriol.
+
+[Q] Ta nofon unx zylaen lewak niel xeruseiolloal?
+[A] Niel, ta nofon unx zylaen lewak niel xeruseiolloal.
+
+[Q] Ta atagalarinozj unx ofu gajausisiol?
+[A] Xie, ta atagalarinozj unx ofu gajausisiol.
+
+[Q] Ta ofuinozj unx zels litojiol?
+[A] Ta ofuinozj unx olod whnoh litojiol.
+
+[Q] Naenuinozj unx zels tatuiolloal?
+[A] Bul unx klosvoj tatuiolloal.
+
+[Q] Ta naratinozj unx zels tatuiol?
+[A] Ta naratinozj unx lomval tatuiol.
+
+[Q] Ta fars’ar unx zels totasiol?
+[A] Ta fars’ar unx xilok totasiol.
+
+[Q] Ta italjer unx zels litojiolloal?
+[A] Ta italjer unx olod hars litojiolloal.
+
+[Q] Ta ofuinozj unx zels jemosiolloal?
+[A] Ta ofuinozj unx bors’ jemosiolloal.
+
+[Q] Ta estininozj unx zels brajuniolloal?
+[A] Ta estininozj unx nobo taega brajuniolloal.
+
+[Q] Ta skahqer unx zels jemosiolloal?
+[A] Ta skahqer unx sćipinat jemosiolloal.
+
+[Q] Ta atagalar unx zels orcetiolkip?
+[A] Ta atagalar unx valte orcetiolkip.
+
+[Q] Ta vargar unx zels notalitisiolloal?
+[A] Ta vargar unx vojvoj notalitisiolloal.
+
+[Q] Ta italjerinozj unx zels ylymiolloal?
+[A] Ta italjerinozj unx oqu ylymiolloal.
+
+[Q] Ta naratinozj unx zels notalitisiolloal?
+[A] Ta naratinozj unx nobo klosvoj notalitisiolloal.
+
+[Q] Bul unx zels brajuniolloal?
+[A] Bul unx whnoh brajuniolloal.
+
+[Q] Ta estin unx zels litojiolloal?
+[A] Ta estin unx olod hars litojiolloal.
+
+[Q] Ta vargar unx zels gajatotasiol?
+[A] Ta vargar unx tarmar gajatotasiol.
+
+[Q] Ta barata unx zels tatuiolloal?
+[A] Ta barata unx vulta tatuiolloal.
+
+[Q] Ta narat unx zels notalitisiolloal?
+[A] Ta narat unx vojvoj notalitisiolloal.
+
+[Q] Ta estin unx zels totasiol?
+[A] Ta estin unx loum totasiol.
+
+[Q] Ta estin unx zels gajatotasiolloal?
+[A] Ta estin unx sćipinat gajatotasiolloal.
+
+[Q] Ta fars’arinozj unx zels litojiol?
+[A] Ta fars’arinozj unx olod whnoh litojiol.
+
+[Q] Ta curetinozj unx zels gajausisiolloal?
+[A] Ta curetinozj unx bas gajausisiolloal.
+
+[Q] Ta vargar unx zels morosiol?
+[A] Ta vargar unx xerj morosiol.
+
+[Q] Ta bafata unx zels morosiol?
+[A] Ta bafata unx tia morosiol.
+
+[Q] Ta nofon unx zels novèbasiol?
+[A] Ta nofon unx nakaèprj novèbasiol.
+
+[Q] Ta italjerinozj unx zels brajuniolkip?
+[A] Ta italjerinozj unx nobo sieć brajuniolkip.
+
+[Q] Ta vargarinozj unx zels novuriol?
+[A] Ta vargarinozj unx ĝeral novuriol.
+
+[Q] Ta estininozj unx zels novuriolloal?
+[A] Ta estininozj unx hars novuriolloal.
+
+[Q] Ta gerlutam unx zels litojiolloal?
+[A] Ta gerlutam unx relet hars litojiolloal.
+
+[Q] Naenu unx zels notalitisiolkip?
+[A] Aen unx nobo vojlita notalitisiolkip.
+
+[Q] Ta gerlutam unx zels novuriol?
+[A] Ta gerlutam unx agan novuriol.
+
+[Q] Ta ćećè unx zels novuriolkip?
+[A] Ta ćećè unx narat novuriolkip.
+
+[Q] Ta curetinozj unx zels jemosiolloal?
+[A] Ta curetinozj unx begene jemosiolloal.
+
+[Q] Geraldo unx zels notalitisiolkip?
+[A] Geraldo unx nobo klosvoj notalitisiolkip.
+
+[Q] Ger unx zels novèbasiol?
+[A] Ger unx nobo klosvoj novèbasiol.
+
+[Q] Ger unx zels brajuniol?
+[A] Ger unx nofolit brajuniol.
+
+[Q] Ta atagalar unx zels tatuiolloal?
+[A] Ta atagalar unx pota tatuiolloal.
+
+[Q] Ta curet unx zels novèbasiol?
+[A] Ta curet unx nobo klosvoj novèbasiol.
+
+[Q] Ta ofuinozj unx zels notalitisiol?
+[A] Ta ofuinozj unx nobo klosvoj notalitisiol.
+
+[Q] Ta atagalar unx zels brajuniol?
+[A] Ta atagalar unx sieć brajuniol.
+
+[Q] Bul unx zels orcetiolkip?
+[A] Bul unx vals orcetiolkip.
+
+[Q] Ta gerlutaminozj unx zels novèbasiolkip?
+[A] Ta gerlutaminozj unx nobo bas novèbasiolkip.
+
+[Q] Ta amos unx zels brajuniolkip?
+[A] Ta amos unx ecer brajuniolkip.
+
+[Q] Bul unx zels gajausisiolloal?
+[A] Bul unx zylaen amos gajausisiolloal.
+
+[Q] Ta bafata unx zels totasiolkip?
+[A] Ta bafata unx nint leminozj totasiolkip.
+
+[Q] Ta fars’arinozj unx zels litojiolloal?
+[A] Ta fars’arinozj unx hars litojiolloal.
+
+[Q] Ta barata unx zels orcetiol?
+[A] Ta barata unx bafata orcetiol.
+
+[Q] Ta atagalar unx zels ylymiol?
+[A] Ta atagalar unx tarmar ylymiol.
+
+[Q] Ta atagalar unx zels novèbasiolloal?
+[A] Ta atagalar unx lomval novèbasiolloal.
+
+[Q] Naenu unx zels morosiolloal?
+[A] Aen unx xerj morosiolloal.
+
+[Q] Ta italjer unx zels vojlitisiolkip?
+[A] Ta italjer unx nakaèprj vojlitisiolkip.
+
+[Q] Ta barata unx zels totasiolloal?
+[A] Ta barata unx tarmar totasiolloal.
+
+[Q] Ta mmen unx zels totasiolloal?
+[A] Ta mmen unx tarmar totasiolloal.
+
+[Q] Ando unx zels xeruseiolkip?
+[A] Ando unx nasol xeruseiolkip.
+
+[Q] Ta ćećè unx zels morosiol?
+[A] Ta ćećè unx xerj morosiol.
+
+[Q] Ta atagalar unx zels novuriolkip?
+[A] Ta atagalar unx nobo whnoh novuriolkip.
+
+[Q] Ta narat unx zels jemosiol?
+[A] Ta narat unx nasol jemosiol.
+
+[Q] Ta ćećè unx zels jemosiol?
+[A] Ta ćećè unx ajac jemosiol.
+
+[Q] Ta gerlutam unx zels gajausisiol?
+[A] Ta gerlutam unx amos gajausisiol.
+
+[Q] Ta ĝeral unx zels gajausisiolkip?
+[A] Ta ĝeral unx vals gajausisiolkip.
+
+[Q] Ta estin unx zels morosiolkip?
+[A] Ta estin unx xerjbać morosiolkip.
+
+[Q] Ger unx zels ylymiol?
+[A] Ger unx oqu ylymiol.
+
+[Q] Ta ofu unx zels notalitisiolloal?
+[A] Ta ofu unx loum notalitisiolloal.
+
+[Q] Ta ofuinozj unx zels brajuniol?
+[A] Ta ofuinozj unx nobo mokoja brajuniol.
+
+[Q] Ta fars’ar unx zels novuriolloal?
+[A] Ta fars’ar unx barata novuriolloal.
+
+[Q] Ta barata unx zels novuriolloal?
+[A] Ta barata unx estin novuriolloal.
+
+[Q] Ta naratinozj unx zels jemosiolkip?
+[A] Ta naratinozj unx jablokinozj jemosiolkip.
+
+[Q] Ta atagalarinozj unx zels gajausisiolloal?
+[A] Ta atagalarinozj unx zylnaenu amos gajausisiolloal.
+
+[Q] Ta atagalarinozj unx zels jemosiol?
+[A] Ta atagalarinozj unx felseĺter jemosiol.
+
+[Q] Ta estin unx zels brajuniolloal?
+[A] Ta estin unx nobo mokoja brajuniolloal.
+
+[Q] Ger unx zels gajausisiol?
+[A] Ger unx bores gajausisiol.
+
+[Q] Ta gerlutam unx zels xeruseiolkip?
+[A] Ta gerlutam unx boćex xeruseiolkip.
+
+[Q] Naenu unx zels gajausisiolkip?
+[A] Aen unx zylbul whnoh gajausisiolkip.
+
+[Q] Ger unx zels novèbasiolkip?
+[A] Ger unx olod lomval novèbasiolkip.
+
+[Q] Ta gerlutaminozj unx zels gajausisiol?
+[A] Ta gerlutaminozj unx narat gajausisiol.
+
+[Q] Ta ofuinozj unx zels novuriolkip?
+[A] Ta ofuinozj unx leminozj novuriolkip.
+
+[Q] Ta ofu unx zels totasiolloal?
+[A] Ta ofu unx bunt leminozj totasiolloal.
+
+[Q] Ta atagalarinozj unx zels ylymiolloal?
+[A] Ta atagalarinozj unx jablok ylymiolloal.
+
+[Q] Ta ćećè unx zels brajuniolkip?
+[A] Ta ćećè unx nobo taega brajuniolkip.
+
+[Q] An unx zels totasiolloal?
+[A] An unx bunt leminozj totasiolloal.
+
+[Q] Ta skahqer unx zels totasiol?
+[A] Ta skahqer unx wazak totasiol.
+
+[Q] An unx zels morosiol?
+[A] An unx xerjbać no vurasebać morosiol.
+
+[Q] Ta estin unx zels novèbasiol?
+[A] Ta estin unx klosvoj novèbasiol.
+
+[Q] Ta barata unx zels jemosiolkip?
+[A] Ta barata unx begene jemosiolkip.
+
+[Q] Ta bafata unx zels vojlitisiolkip?
+[A] Ta bafata unx olod nakaèprj vojlitisiolkip.
+
+[Q] Ta vargarinozj unx zels gajatotasiolloal?
+[A] Ta vargarinozj unx tika gajatotasiolloal.
+
+[Q] Ta curet unx zels vojlitisiolkip?
+[A] Ta curet unx klos loum vojlitisiolkip.
+
+[Q] Ta ĝeral unx zels orcetiolkip?
+[A] Ta ĝeral unx narat orcetiolkip.
+
+[Q] Ta fars’arinozj unx zels totasiolkip?
+[A] Ta fars’arinozj unx sindùn totasiolkip.
+
+[Q] Ta ĝeral unx zels gajatotasiolloal?
+[A] Ta ĝeral unx mleno gajatotasiolloal.
+
+[Q] Ta italjer unx zels totasiol?
+[A] Ta italjer unx tarmar totasiol.
+
+[Q] Ta narat unx zels novuriol?
+[A] Ta narat unx naratinozj novuriol.
+
+[Q] Ta ging unx zels totasiolkip?
+[A] Ta ging unx nota totasiolkip.
+
+[Q] Ta barata unx zels gajatotasiol?
+[A] Ta barata unx tia gajatotasiol.
+
+[Q] Ta estininozj unx zels tatuiolloal?
+[A] Ta estininozj unx onćita tatuiolloal.
+
+[Q] Ta estininozj unx zels litojiolkip?
+[A] Ta estininozj unx baskret litojiolkip.
+
+[Q] Ta ofuinozj unx zels gajatotasiolloal?
+[A] Ta ofuinozj unx bafalj gajatotasiolloal.
+
+[Q] Ta atagalar unx zels gajatotasiol?
+[A] Ta atagalar unx sak gajatotasiol.
+
+[Q] Ta atagalarinozj unx zels vojlitisiol?
+[A] Ta atagalarinozj unx nobo klosvoj vojlitisiol.
+
+[Q] Ta bafata unx zels xeruseiol?
+[A] Ta bafata unx jablok xeruseiol.
+
+[Q] Naenuinozj unx zels vojlitisiolkip?
+[A] Bul unx nint leminozj vojlitisiolkip.
+
+[Q] Ta vargar unx zels jemosiolkip?
+[A] Ta vargar unx ajac jemosiolkip.
+
+[Q] Ando unx zels brajuniolloal?
+[A] Ando unx ecer brajuniolloal.
+
+[Q] Ta vargar unx zels ylymiolloal?
+[A] Ta vargar unx bors’ ylymiolloal.
+
+[Q] Ta curet unx zels brajuniolkip?
+[A] Ta curet unx ecer brajuniolkip.
+
+[Q] An unx zels gajausisiol?
+[A] An unx loum gajausisiol.
+
+[Q] Ta naratinozj unx zels morosiolkip?
+[A] Ta naratinozj unx biv morosiolkip.
+
+[Q] Ta ging unx zels totasiol?
+[A] Ta ging unx wazak totasiol.
+
+[Q] Geraldo unx zels litojiol?
+[A] Geraldo unx whnoh litojiol.
+
+[Q] Ta bafata unx zels gajausisiol?
+[A] Ta bafata unx bafata gajausisiol.
+
+[Q] Ta vargar unx zels novèbasiolloal?
+[A] Ta vargar unx vojvoj novèbasiolloal.
+
+[Q] Utts unx narat xelvojiol?
+[A] Ta estin unx narat xelvojiol.
+
+[Q] Utts unx loum gajatotasiol?
+[A] Ta barata unx loum gajatotasiol.
+
+[Q] Utts unx xerjbać morosiolkip?
+[A] Ta mmen unx xerjbać morosiolkip.
+
+[Q] Utts unx xelosnj tarmar jemosiol?
+[A] Ta italjerinozj unx xelosnj tarmar jemosiol.
+
+[Q] Utts unx nobo vojlita notalitisiolkip?
+[A] Ta vargarinozj unx nobo vojlita notalitisiolkip.
+
+[Q] Utts unx ridzisa ylymiolloal?
+[A] Ta vargarinozj unx ridzisa ylymiolloal.
+
+[Q] Utts unx mamok novèbasiolloal?
+[A] Ta ofuinozj unx mamok novèbasiolloal.
+
+[Q] Utts unx leminozj novuriolkip?
+[A] Ta barata unx leminozj novuriolkip.
+
+[Q] Utts unx whnoh litojiol?
+[A] Ta italjerinozj unx whnoh litojiol.
+
+[Q] Utts unx zylaen hars tatuiol?
+[A] Ta vargar unx zylaen hars tatuiol.
+
+[Q] Utts unx vojlita notalitisiolkip?
+[A] Ta curetinozj unx vojlita notalitisiolkip.
+
+[Q] Utts unx skahqer novuriolloal?
+[A] Ta atagalar unx skahqer novuriolloal.
+
+[Q] Utts unx mleno morosiol?
+[A] Ta fars’ar unx mleno morosiol.
+
+[Q] Utts unx sindùn tatuiolloal?
+[A] Ta italjer unx sindùn tatuiolloal.
+
+[Q] Utts unx olod hars litojiolloal?
+[A] Ta fars’ar unx olod hars litojiolloal.
+
+[Q] Utts unx mamok novèbasiol?
+[A] Ta atagalarinozj unx mamok novèbasiol.
+
+[Q] Utts unx sieć brajuniolloal?
+[A] Ta ćećè unx sieć brajuniolloal.
+
+[Q] Utts unx nobo vojlita notalitisiol?
+[A] Ta ofuinozj unx nobo vojlita notalitisiol.
+
+[Q] Utts unx hars litojiol?
+[A] Ta atagalar unx hars litojiol.
+
+[Q] Utts unx ging gajausisiolloal?
+[A] Ta italjerinozj unx ging gajausisiolloal.
+
+[Q] Utts unx biv gajatotasiolloal?
+[A] Ta curetinozj unx biv gajatotasiolloal.
+
+[Q] Utts unx olod nakaèprj vojlitisiolloal?
+[A] Ta gerlutaminozj unx olod nakaèprj vojlitisiolloal.
+
+[Q] Utts unx olod hars litojiolkip?
+[A] Ta mmen unx olod hars litojiolkip.
+
+[Q] Utts unx nota totasiolkip?
+[A] Ta ĝeral unx nota totasiolkip.
+
+[Q] Utts unx bores orcetiolloal?
+[A] Ta italjerinozj unx bores orcetiolloal.
+
+[Q] Utts unx ajac jemosiolloal?
+[A] Ta skahqer unx ajac jemosiolloal.
+
+[Q] Utts unx taega brajuniol?
+[A] Ta skahqer unx taega brajuniol.
+
+[Q] Utts unx onćita orcetiolloal?
+[A] Ta curet unx onćita orcetiolloal.
+
+[Q] Utts unx skahqer novuriolkip?
+[A] Ta curetinozj unx skahqer novuriolkip.
+
+[Q] Utts unx amos xelvojiolkip?
+[A] Ta ĝeral unx amos xelvojiolkip.
+
+[Q] Utts unx sieć brajuniolkip?
+[A] Ta narat unx sieć brajuniolkip.
+
+[Q] Utts unx zylnaenu amos xelvojiol?
+[A] Ta ofuinozj unx zylnaenu amos xelvojiol.
+
+[Q] Utts unx luvum tatuiol?
+[A] Ta italjer unx luvum tatuiol.
+
+[Q] Utts unx lita notalitisiol?
+[A] Ta ging unx lita notalitisiol.
+
+[Q] Utts unx vojvoj notalitisiolloal?
+[A] Ta italjerinozj unx vojvoj notalitisiolloal.
+
+[Q] Utts unx klos loum vojlitisiol?
+[A] Ta italjer unx klos loum vojlitisiol.
+
+[Q] Utts unx jarmad jemosiolloal?
+[A] Ta fars’ar unx jarmad jemosiolloal.
+
+[Q] Utts unx vojvojinozj notalitisiolloal?
+[A] Ta gerlutaminozj unx vojvojinozj notalitisiolloal.
+
+[Q] Utts unx adent jemosiol?
+[A] Ta atagalar unx adent jemosiol.
+
+[Q] Utts unx tarmarinozj jemosiolkip?
+[A] Ta barata unx tarmarinozj jemosiolkip.
+
+[Q] Utts unx biv morosiolloal?
+[A] Ta ofu unx biv morosiolloal.
+
+[Q] Utts unx amos gajausisiolkip?
+[A] Ta fars’arinozj unx amos gajausisiolkip.
+
+[Q] Utts unx vojvoj vojlitisiolloal?
+[A] Ta bafata unx vojvoj vojlitisiolloal.
+
+[Q] Utts unx naratinozj gajausisiol?
+[A] Ta italjer unx naratinozj gajausisiol.
+
+[Q] Utts unx vojvojinozj vojlitisiolloal?
+[A] Ta narat unx vojvojinozj vojlitisiolloal.
+
+[Q] Utts unx naratinozj orcetiolloal?
+[A] Ta vargar unx naratinozj orcetiolloal.
+
+[Q] Utts unx ofu xelvojiolkip?
+[A] Ta gerlutam unx ofu xelvojiolkip.
+
+[Q] Utts unx ridzisa ylymiolkip?
+[A] Ta estininozj unx ridzisa ylymiolkip.
+
+[Q] Utts unx vojvoj vojlitisiol?
+[A] Ta fars’ar unx vojvoj vojlitisiol.
+
+[Q] Utts unx hars litojiolloal?
+[A] Ta italjer unx hars litojiolloal.
+
+[Q] Utts unx vals tatuiol?
+[A] Ta italjerinozj unx vals tatuiol.
+
+[Q] Utts unx nobo nota notalitisiol?
+[A] Ta curetinozj unx nobo nota notalitisiol.
+
+[Q] Utts unx whnoh orcetiolloal?
+[A] Ta amos unx whnoh orcetiolloal.
+
+[Q] Utts unx jablok totasiolkip?
+[A] Ta fars’ar unx jablok totasiolkip.
+
+[Q] Utts unx oteninozj novuriolkip?
+[A] Ta fars’arinozj unx oteninozj novuriolkip.
+
+[Q] Utts unx vurasebać xeruseiolkip?
+[A] Ta gerlutam unx vurasebać xeruseiolkip.
+
+[Q] Utts unx peranu xeruseiol?
+[A] Ta bafata unx peranu xeruseiol.
+
+[Q] Utts unx vargar xelvojiolkip?
+[A] Ta amos unx vargar xelvojiolkip.
+
+[Q] Utts unx klos hars brajuniol?
+[A] Ta estin unx klos hars brajuniol.
+
+[Q] Utts unx ofu novuriolkip?
+[A] Ta italjer unx ofu novuriolkip.
+
+[Q] Lĺa rjers ta bafata lumiolkip?
+[A] Ta bafata lĺa whnoh lumiolkip.
+
+[Q] Lĺa rjers ta mmen lumiolkip?
+[A] Ta mmen lĺa drisalde lumiolkip.
+
+[Q] Lĺa rjers ando lumiolloal?
+[A] Lĺa xerj.
+
+[Q] Lĺa rjers ta gerlutam lumiolkip?
+[A] Ta gerlutam lĺa agan lumiolkip.
+
+[Q] Lĺa rjers ta gerlutaminozj lumiol?
+[A] Ta gerlutaminozj lĺa xerj lumiol.
+
+[Q] Lĺa rjers ta ofuinozj lumiolkip?
+[A] Ta ofuinozj lĺa kilj lumiolkip.
+
+[Q] Lĺa rjers ta ćećèinozj lumiol?
+[A] Ta ćećèinozj lĺa ulawhnoh lumiol.
+
+[Q] Lĺa rjers ta ofu lumiolloal?
+[A] Lĺa hars.
+
+[Q] Lĺa rjers ger lumiol?
+[A] Lĺa kajbas’.
+
+[Q] Lĺa rjers ta italjerinozj lumiolloal?
+[A] Ta italjerinozj lĺa drisalde lumiolloal.
+
+[Q] Lĺa rjers ta vargarinozj lumiolkip?
+[A] Lĺa bores.
+
+[Q] Lĺa rjers ta vargar lumiolkip?
+[A] Lĺa baskret.
+
+[Q] Lĺa rjers ger lumiolkip?
+[A] Ger lĺa jemnawhnoh lumiolkip.
+
+[Q] Lĺa rjers ta atagalar lumiol?
+[A] Ta atagalar lĺa tapkret lumiol.
+
+[Q] Lĺa rjers ta vargar lumiol?
+[A] Ta vargar lĺa drisalde lumiol.
+
+[Q] Lĺa rjers ta atagalar lumiolkip?
+[A] Ta atagalar lĺa as’isèdut lumiolkip.
+
+[Q] Lĺa rjers ta italjer lumiolkip?
+[A] Ta italjer lĺa tapkret lumiolkip.
+
+[Q] Lĺa rjers bededo lumiol?
+[A] Bededo lĺa fexrjaro lumiol.
+
+[Q] Lĺa rjers naenu lumiolloal?
+[A] Lĺa sapes.
+
+[Q] Lĺa rjers bul lumiol?
+[A] Bul lĺa nofonrjaro lumiol.
+
+[Q] Lĺa rjers ta ćećèinozj lumiolloal?
+[A] Ta ćećèinozj lĺa zajre lumiolloal.
+
+[Q] Lĺa rjers geraldo lumiolloal?
+[A] Geraldo lĺa fexrjaro lumiolloal.
+
+[Q] Lĺa rjers ta curet lumiolloal?
+[A] Ta curet lĺa vargadis lumiolloal.
+
+[Q] Lĺa rjers ta fars’arinozj lumiolloal?
+[A] Lĺa baskret.
+
+[Q] Lĺa rjers ta ćećèinozj lumiolkip?
+[A] Ta ćećèinozj lĺa kilj lumiolkip.
+
+[Q] Lĺa rjers ta estininozj lumiolkip?
+[A] Ta estininozj lĺa tapkretadis lumiolkip.
+
+[Q] Lĺa rjers ta estin lumiolloal?
+[A] Lĺa kajbas’.
+
+[Q] Lĺa rjers ta ofu lumiol?
+[A] Ta ofu lĺa tapkretadis lumiol.
+
+[Q] Lĺa rjers naenuinozj lumiol?
+[A] Bul lĺa kilj lumiol.
+
+[Q] Lĺa rjers ta gerlutaminozj lumiolloal?
+[A] Ta gerlutaminozj lĺa kajbas’ lumiolloal.
+
+[Q] Lĺa rjers ta ofuinozj lumiol?
+[A] Lĺa agan.
+
+[Q] Lĺa rjers ta vargarinozj lumiol?
+[A] Ta vargarinozj lĺa as’isèdut lumiol.
+
+[Q] Lĺa rjers ta narat lumiolloal?
+[A] Ta narat lĺa as’isèdut lumiolloal.
+
+[Q] Lĺa rjers ta ĝeral lumiolkip?
+[A] Lĺa baskret.
+
+[Q] Lĺa rjers ta estininozj lumiol?
+[A] Ta estininozj lĺa kret lumiol.
+
+[Q] Lĺa rjers ta skahqer lumiol?
+[A] Ta skahqer lĺa grezji lumiol.
+
+[Q] Lĺa rjers an lumiol?
+[A] Lĺa kloxerj.
+
+[Q] Lĺa rjers ta fars’arinozj lumiolkip?
+[A] Ta fars’arinozj lĺa as’isèdut lumiolkip.
+
+[Q] Lĺa rjers bededo lumiolkip?
+[A] Bededo lĺa kret lumiolkip.
+
+[Q] Lĺa rjers ando lumiol?
+[A] Ando lĺa fexrjaro lumiol.
+
+[Q] Lĺa rjers ta curet lumiolkip?
+[A] Lĺa jemnawhnoh.
+
+[Q] Lĺa rjers ta barata lumiolloal?
+[A] Lĺa agan.
+
+[Q] Lĺa rjers ta skahqer lumiolkip?
+[A] Ta skahqer lĺa bores lumiolkip.
+
+[Q] Lĺa rjers ta curetinozj lumiolkip?
+[A] Ta curetinozj lĺa jemnawhnoh lumiolkip.
+
+[Q] Lĺa rjers ta skahqer lumiolloal?
+[A] Ta skahqer lĺa zerman lumiolloal.
+
+[Q] Lĺa rjers ta curetinozj lumiol?
+[A] Ta curetinozj lĺa whnoh lumiol.
+
+[Q] Lĺa rjers ta curetinozj lumiolloal?
+[A] Ta curetinozj lĺa kilj lumiolloal.
+
+[Q] Lĺa rjers ta naratinozj lumiolloal?
+[A] Ta naratinozj lĺa drisalde lumiolloal.
+
+[Q] Lĺa rjers geraldo lumiol?
+[A] Geraldo lĺa xerj lumiol.
+
+[Q] Lĺa rjers ta ofuinozj lumiolloal?
+[A] Ta ofuinozj lĺa as’isèdut lumiolloal.
+
+[Q] Lĺa rjers ta italjer lumiolloal?
+[A] Ta italjer lĺa tapkretadis lumiolloal.
+
+[Q] Lĺa rjers ta amos lumiolloal?
+[A] Lĺa bores.
+
+[Q] Lĺa rjers ta barata lumiolkip?
+[A] Ta barata lĺa kajbas’ lumiolkip.
+
+[Q] Lĺa rjers ta mmen lumiolloal?
+[A] Ta mmen lĺa drisalde lumiolloal.
+
+[Q] Lĺa rjers ta ging lumiolloal?
+[A] Ta ging lĺa vargadis lumiolloal.
+
+[Q] Lĺa rjers ta vargar lumiolloal?
+[A] Ta vargar lĺa nofonrjaro lumiolloal.
+
+[Q] Lĺa rjers geraldo lumiolkip?
+[A] Geraldo lĺa whnoh lumiolkip.
+
+[Q] Lĺa rjers ta estininozj lumiolloal?
+[A] Lĺa whnoh.
+
+[Q] Lĺa rjers ta atagalarinozj lumiolloal?
+[A] Lĺa bores.
+
+[Q] Lĺa rjers ta narat lumiolkip?
+[A] Ta narat lĺa nofonrjaro lumiolkip.
+
+[Q] Lĺa rjers ta atagalarinozj lumiol?
+[A] Ta atagalarinozj lĺa fexrjaro lumiol.
+
+[Q] Lĺa rjers ta ĝeral lumiol?
+[A] Ta ĝeral lĺa grezji lumiol.
+
+[Q] Lĺa rjers ta gerlutaminozj lumiolkip?
+[A] Ta gerlutaminozj lĺa hars lumiolkip.
+
+[Q] Lĺa rjers ta vargarinozj lumiolloal?
+[A] Ta vargarinozj lĺa sapes lumiolloal.
+
+[Q] Lĺa rjers ta atagalar lumiolloal?
+[A] Ta atagalar lĺa drisalde lumiolloal.
+
+[Q] Lĺa rjers ta ćećè lumiolkip?
+[A] Ta ćećè lĺa ulawhnoh lumiolkip.
+
+[Q] Lĺa rjers ta atagalarinozj lumiolkip?
+[A] Ta atagalarinozj lĺa baskret lumiolkip.
+
+[Q] Lĺa rjers ta ćećè lumiol?
+[A] Ta ćećè lĺa vargadis lumiol.
+
+[Q] Lĺa rjers naenuinozj lumiolloal?
+[A] Bul lĺa drisalde lumiolloal.
+
+[Q] Lĺa rjers ta ćećè lumiolloal?
+[A] Ta ćećè lĺa zerman lumiolloal.
+
+[Q] Lĺa rjers ta ofu lumiolkip?
+[A] Ta ofu lĺa as’isèdut lumiolkip.
+
+[Q] Lĺa rjers ta ging lumiolkip?
+[A] Ta ging lĺa ulawhnoh lumiolkip.
+
+[Q] Lĺa rjers ando lumiolkip?
+[A] Lĺa kloxerj.
+
+[Q] Lĺa rjers ta fars’arinozj lumiol?
+[A] Ta fars’arinozj lĺa kloxerj lumiol.
+
+[Q] Lĺa rjers naenuinozj lumiolkip?
+[A] Bul lĺa zerman lumiolkip.
+
+[Q] Lĺa rjers ta naratinozj lumiolkip?
+[A] Ta naratinozj lĺa grezji lumiolkip.
+
+[Q] Lĺa rjers ger lumiolloal?
+[A] Lĺa drisalde.
+
+[Q] Lĺa rjers ta italjerinozj lumiol?
+[A] Ta italjerinozj lĺa as’isèdut lumiol.
+
+[Q] Lĺa rjers naenu lumiolkip?
+[A] Aen lĺa vargadis lumiolkip.
+
+[Q] Lĺa rjers ta fars’ar lumiolkip?
+[A] Ta fars’ar lĺa zajre lumiolkip.
+
+[Q] Ta vargarinozj veks rjers cutrictiolkip?
+[A] Ta vargarinozj veks bores cutrictiolkip.
+
+[Q] Ta curetinozj veks rjers cutrictiolloal?
+[A] Ta curetinozj veks sapes cutrictiolloal.
+
+[Q] Geraldo veks rjers cutrictiolloal?
+[A] Geraldo veks bores cutrictiolloal.
+
+[Q] Naenu veks rjers cutrictiolkip?
+[A] Aen veks zajre cutrictiolkip.
+
+[Q] Ta amos veks rjers cutrictiol?
+[A] Ta amos veks ulawhnoh cutrictiol.
+
+[Q] Bul veks rjers cutrictiolloal?
+[A] Bul veks drisalde cutrictiolloal.
+
+[Q] Ta ofu veks rjers cutrictiolloal?
+[A] Ta ofu veks hars cutrictiolloal.
+
+[Q] Ta fars’ar veks rjers cutrictiolkip?
+[A] Ta fars’ar veks hars cutrictiolkip.
+
+[Q] Ta italjer veks rjers cutrictiol?
+[A] Ta italjer veks tapkretadis cutrictiol.
+
+[Q] Ta ćećèinozj veks rjers cutrictiol?
+[A] Veks kloxerj.
+
+[Q] Ta italjer veks rjers cutrictiolkip?
+[A] Ta italjer veks kloxerj cutrictiolkip.
+
+[Q] Ta bafata veks rjers cutrictiolkip?
+[A] Ta bafata veks zajre cutrictiolkip.
+
+[Q] Ta ofu veks rjers cutrictiolkip?
+[A] Ta ofu veks as’isèdut cutrictiolkip.
+
+[Q] Ta naratinozj veks rjers cutrictiolkip?
+[A] Veks harat.
+
+[Q] Ta vargar veks rjers cutrictiolloal?
+[A] Ta vargar veks as’isèdut cutrictiolloal.
+
+[Q] Ta bafata veks rjers cutrictiol?
+[A] Veks bores.
+
+[Q] Ta italjerinozj veks rjers cutrictiolloal?
+[A] Ta italjerinozj veks whnoh cutrictiolloal.
+
+[Q] Ando veks rjers cutrictiolloal?
+[A] Ando veks hars cutrictiolloal.
+
+[Q] Ta fars’arinozj veks rjers cutrictiolkip?
+[A] Ta fars’arinozj veks tapkret cutrictiolkip.
+
+[Q] Ta atagalarinozj veks rjers cutrictiol?
+[A] Ta atagalarinozj veks bores cutrictiol.
+
+[Q] Ta ćećèinozj veks rjers cutrictiolkip?
+[A] Ta ćećèinozj veks bores cutrictiolkip.
+
+[Q] Ta vargarinozj veks rjers cutrictiol?
+[A] Ta vargarinozj veks drisalde cutrictiol.
+
+[Q] Ta ging veks rjers cutrictiolloal?
+[A] Ta ging veks kajbas’ cutrictiolloal.
+
+[Q] Ta atagalarinozj veks rjers cutrictiolloal?
+[A] Ta atagalarinozj veks kloxerj cutrictiolloal.
+
+[Q] Ta barata veks rjers cutrictiol?
+[A] Ta barata veks baskret cutrictiol.
+
+[Q] Naenu veks rjers cutrictiol?
+[A] Veks dut.
+
+[Q] Ta estin veks rjers cutrictiol?
+[A] Ta estin veks sapes cutrictiol.
+
+[Q] An veks rjers cutrictiol?
+[A] An veks zerman cutrictiol.
+
+[Q] Ta ćećèinozj veks rjers cutrictiolloal?
+[A] Ta ćećèinozj veks zajre cutrictiolloal.
+
+[Q] Ger veks rjers cutrictiolloal?
+[A] Veks hars.
+
+[Q] Ta estininozj veks rjers cutrictiol?
+[A] Ta estininozj veks drisalde cutrictiol.
+
+[Q] Ta ofuinozj veks rjers cutrictiolkip?
+[A] Ta ofuinozj veks kilj cutrictiolkip.
+
+[Q] Ta ĝeral veks rjers cutrictiolkip?
+[A] Ta ĝeral veks whnoh cutrictiolkip.
+
+[Q] Ta curet veks rjers cutrictiol?
+[A] Ta curet veks sapes cutrictiol.
+
+[Q] Naenu veks rjers cutrictiolloal?
+[A] Aen veks whnoh cutrictiolloal.
+
+[Q] Bul veks rjers cutrictiol?
+[A] Veks bores.
+
+[Q] Ta curet veks rjers cutrictiolkip?
+[A] Veks tapkretadis.
+
+[Q] Ta mmen veks rjers cutrictiolloal?
+[A] Ta mmen veks kret cutrictiolloal.
+
+[Q] Ta vargar veks rjers cutrictiolkip?
+[A] Ta vargar veks hars cutrictiolkip.
+
+[Q] Ta curet veks rjers cutrictiolloal?
+[A] Ta curet veks kilj cutrictiolloal.
+
+[Q] Ta ĝeral veks rjers cutrictiol?
+[A] Ta ĝeral veks harat cutrictiol.
+
+[Q] Ta vargarinozj veks rjers cutrictiolloal?
+[A] Ta vargarinozj veks tapkret cutrictiolloal.
+
+[Q] Ta nofon veks rjers cutrictiolloal?
+[A] Ta nofon veks harat cutrictiolloal.
+
+[Q] Ta ofu veks rjers cutrictiol?
+[A] Ta ofu veks baskret cutrictiol.
+
+[Q] Ta narat veks rjers cutrictiolkip?
+[A] Ta narat veks tapkretadis cutrictiolkip.
+
+[Q] Geraldo veks rjers cutrictiolkip?
+[A] Geraldo veks kajbas’ cutrictiolkip.
+
+[Q] Ta atagalar veks rjers cutrictiol?
+[A] Ta atagalar veks zerman cutrictiol.
+
+[Q] Ta ćećè veks rjers cutrictiolloal?
+[A] Ta ćećè veks hars cutrictiolloal.
+
+[Q] Ta ging veks rjers cutrictiolkip?
+[A] Ta ging veks dut cutrictiolkip.
+
+[Q] Ando veks rjers cutrictiol?
+[A] Veks sapes.
+
+[Q] Ta italjerinozj or rjers ifcutiolkip?
+[A] Or zajre.
+
+[Q] Geraldo or rjers ifcutiolkip?
+[A] Geraldo or kajbas’ ifcutiolkip.
+
+[Q] Ta barata or rjers ifcutiolloal?
+[A] Or hars.
+
+[Q] Ta fars’arinozj or rjers ifcutiolloal?
+[A] Ta fars’arinozj or kilj ifcutiolloal.
+
+[Q] Naenuinozj or rjers ifcutiol?
+[A] Bul or sapes ifcutiol.
+
+[Q] Ta estininozj or rjers ifcutiol?
+[A] Ta estininozj or ulawhnoh ifcutiol.
+
+[Q] Ta fars’arinozj or rjers ifcutiol?
+[A] Ta fars’arinozj or zerman ifcutiol.
+
+[Q] Ando or rjers ifcutiolkip?
+[A] Ando or kret ifcutiolkip.
+
+[Q] Ta vargar or rjers ifcutiolkip?
+[A] Ta vargar or drisalde ifcutiolkip.
+
+[Q] Ta fars’arinozj or rjers ifcutiolkip?
+[A] Ta fars’arinozj or zerman ifcutiolkip.
+
+[Q] Ta atagalar or rjers ifcutiolloal?
+[A] Ta atagalar or dut ifcutiolloal.
+
+[Q] Ta ćećè or rjers ifcutiolkip?
+[A] Ta ćećè or zajre ifcutiolkip.
+
+[Q] Ta atagalarinozj or rjers ifcutiolloal?
+[A] Ta atagalarinozj or tapkretadis ifcutiolloal.
+
+[Q] Ger or rjers ifcutiolloal?
+[A] Ger or zerman ifcutiolloal.
+
+[Q] Ta narat or rjers ifcutiol?
+[A] Or ulawhnoh.
+
+[Q] Ta narat or rjers ifcutiolloal?
+[A] Ta narat or lo ifcutiolloal.
+
+[Q] Ta curetinozj or rjers ifcutiolloal?
+[A] Ta curetinozj or lo ifcutiolloal.
+
+[Q] Ta italjerinozj or rjers ifcutiol?
+[A] Ta italjerinozj or bores ifcutiol.
+
+[Q] Ta estin or rjers ifcutiol?
+[A] Ta estin or dut ifcutiol.
+
+[Q] Ta ging or rjers ifcutiolkip?
+[A] Or bores.
+
+[Q] Ta curetinozj or rjers ifcutiol?
+[A] Ta curetinozj or kret ifcutiol.
+
+[Q] Ta atagalar or rjers ifcutiol?
+[A] Or zajre.
+
+[Q] Ta ĝeral or rjers ifcutiol?
+[A] Ta ĝeral or kajbas’ ifcutiol.
+
+[Q] Ta ćećèinozj or rjers ifcutiol?
+[A] Or whnoh.
+
+[Q] Ta estin or rjers ifcutiolkip?
+[A] Ta estin or tapkret ifcutiolkip.
+
+[Q] An or rjers ifcutiolloal?
+[A] An or kret ifcutiolloal.
+
+[Q] Geraldo or rjers ifcutiolloal?
+[A] Geraldo or lo ifcutiolloal.
+
+[Q] Ta ofuinozj or rjers ifcutiolkip?
+[A] Ta ofuinozj or dut ifcutiolkip.
+
+[Q] Ta naratinozj or rjers ifcutiol?
+[A] Ta naratinozj or drisalde ifcutiol.
+
+[Q] Ta estininozj or rjers ifcutiolkip?
+[A] Ta estininozj or kloxerj ifcutiolkip.
+
+[Q] Ta ĝeral unx zels lumejeiol?
+[A] Ta ĝeral unx sak lumejeiol.
+
+[Q] Ta naratinozj unx zels lumejeiol?
+[A] Ta naratinozj unx hars lumejeiol.
+
+[Q] Ta naratinozj unx zels lumejeiolloal?
+[A] Ta naratinozj unx xieljos lumejeiolloal.
+
+[Q] Bul unx zels lumejeiolloal?
+[A] Bul unx olod loum lumejeiolloal.
+
+[Q] Ta curet unx zels lumejeiolkip?
+[A] Ta curet unx mleno lumejeiolkip.
+
+[Q] Ta estininozj unx zels lumejeiol?
+[A] Ta estininozj unx klosvoj lumejeiol.
+
+[Q] Geraldo unx zels lumejeiolkip?
+[A] Geraldo unx vals lumejeiolkip.
+
+[Q] Ta barata unx zels lumejeiolkip?
+[A] Ta barata unx loum lumejeiolkip.
+
+[Q] Ta ćećèinozj unx zels lumejeiol?
+[A] Ta ćećèinozj unx whnoh lumejeiol.
+
+[Q] Ta italjerinozj unx zels lumejeiolkip?
+[A] Ta italjerinozj unx begene lumejeiolkip.
+
+[Q] Ta narat unx zels lumejeiol?
+[A] Ta narat unx adent lumejeiol.
+
+[Q] Bul unx zels lumejeiol?
+[A] Bul unx jemna lumejeiol.
+
+[Q] Ger unx zels lumejeiolloal?
+[A] Ger unx tarmar lumejeiolloal.
+
+[Q] Ta ofu unx zels lumejeiol?
+[A] Ta ofu unx adent lumejeiol.
+
+[Q] Ta curet unx zels lumejeiol?
+[A] Ta curet unx bas lumejeiol.
+
+[Q] Ta italjerinozj unx zels lumejeiol?
+[A] Ta italjerinozj unx peranu lumejeiol.
+
+[Q] Ta fars’arinozj unx zels lumejeiolkip?
+[A] Ta fars’arinozj unx vurasebać lumejeiolkip.
+
+[Q] Ta curetinozj unx zels lumejeiol?
+[A] Ta curetinozj unx peranu lumejeiol.
+
+[Q] Ta mmen unx zels lumejeiolloal?
+[A] Ta mmen unx xerj lumejeiolloal.
+
+[Q] Ta gerlutaminozj unx zels lumejeiol?
+[A] Ta gerlutaminozj unx bafalj lumejeiol.
+
+[Q] Ta italjer unx zels lumejeiolloal?
+[A] Ta italjer unx bòdzu lumejeiolloal.
+
+[Q] Ta mmen unx zels lumejeiolkip?
+[A] Ta mmen unx nobo loum lumejeiolkip.
+
+[Q] Ta gerlutam unx zels lumejeiolloal?
+[A] Ta gerlutam unx vals lumejeiolloal.
+
+[Q] Ta estin unx zels lumejeiol?
+[A] Ta estin unx vals lumejeiol.
+
+[Q] Ando unx zels lumejeiolkip?
+[A] Ando unx sow lumejeiolkip.
+
+[Q] Ta fars’arinozj unx zels lumejeiol?
+[A] Ta fars’arinozj unx dut lumejeiol.
+
+[Q] Naenu unx zels lumejeiolloal?
+[A] Aen unx nobo loum lumejeiolloal.
+
+[Q] Ta curetinozj unx zels lumejeiolkip?
+[A] Ta curetinozj unx gajau lumejeiolkip.
+
+[Q] Ta atagalarinozj unx zels lumejeiol?
+[A] Ta atagalarinozj unx nobo loum lumejeiol.
+
+[Q] Naenu unx zels lumejeiol?
+[A] Aen unx dut lumejeiol.
+
+[Q] Ta atagalarinozj unx zels lumejeiolloal?
+[A] Ta atagalarinozj unx olod loum lumejeiolloal.
+
+[Q] Ta ćećè unx zels lumejeiol?
+[A] Ta ćećè unx gajau lumejeiol.
+
+[Q] Ta ofuinozj unx zels lumejeiol?
+[A] Ta ofuinozj unx bas lumejeiol.
+
+[Q] Geraldo unx zels lumejeiolloal?
+[A] Geraldo unx masać lumejeiolloal.
+
+[Q] Ta fars’ar unx zels lumejeiol?
+[A] Ta fars’ar unx xerjbać lumejeiol.
+
+[Q] Ta vargarinozj unx zels lumejeiolkip?
+[A] Ta vargarinozj unx adent lumejeiolkip.
+
+[Q] Ta ofu unx zels lumejeiolkip?
+[A] Ta ofu unx biv lumejeiolkip.
+
+[Q] Ta skahqer unx zels lumejeiol?
+[A] Ta skahqer unx begene lumejeiol.
+
+[Q] Ta amos unx zels lumejeiolkip?
+[A] Ta amos unx adent lumejeiolkip.
+
+[Q] Naenuinozj unx zels lumejeiolloal?
+[A] Bul unx tia lumejeiolloal.
+
+[Q] Ta estininozj unx zels lumejeiolkip?
+[A] Ta estininozj unx vojlita lumejeiolkip.
+
+[Q] Ta atagalar unx zels lumejeiolkip?
+[A] Ta atagalar unx nobo loum lumejeiolkip.
+
+[Q] Ta ćećè unx zels lumejeiolkip?
+[A] Ta ćećè unx vurasebać lumejeiolkip.
+
+[Q] Ta fars’ar unx zels lumejeiolloal?
+[A] Ta fars’ar unx tarmar lumejeiolloal.
+
+[Q] Ta estin unx zels lumejeiolkip?
+[A] Ta estin unx sow lumejeiolkip.
+
+[Q] Naenuinozj unx zels lumejeiol?
+[A] Bul unx peranu lumejeiol.
+
+[Q] Ta italjer unx zels lumejeiolkip?
+[A] Ta italjer unx kret lumejeiolkip.
+
+[Q] Ta ging unx zels lumejeiolloal?
+[A] Ta ging unx dut lumejeiolloal.
+
+[Q] Ta curet unx zels lumejeiolloal?
+[A] Ta curet unx vurasebać lumejeiolloal.
+
+[Q] Bededo unx zels lumejeiolloal?
+[A] Bededo unx vals lumejeiolloal.
+
+[Q] Bededo unx zels lumejeiol?
+[A] Bededo unx xilok lumejeiol.
+
+[Q] Ta ćećèinozj unx zels lumejeiolkip?
+[A] Ta ćećèinozj unx pota lumejeiolkip.
+
+[Q] Ta gerlutam unx zels lumejeiolkip?
+[A] Ta gerlutam unx hars lumejeiolkip.
+
+[Q] Ta estin unx zels lumejeiolloal?
+[A] Ta estin unx sak lumejeiolloal.
+
+[Q] Ta barata unx zels lumejeiolloal?
+[A] Ta barata unx olod loum lumejeiolloal.
+
+[Q] Ta gerlutaminozj unx zels lumejeiolkip?
+[A] Ta gerlutaminozj unx pota lumejeiolkip.
+
+[Q] An unx zels lumejeiolkip?
+[A] An unx dut lumejeiolkip.
+
+[Q] Ta vargarinozj unx zels lumejeiolloal?
+[A] Ta vargarinozj unx xerj lumejeiolloal.
+
+[Q] Ta ćećèinozj unx zels lumejeiolloal?
+[A] Ta ćećèinozj unx sow lumejeiolloal.
+
+[Q] Ta fars’arinozj unx zels lumejeiolloal?
+[A] Ta fars’arinozj unx wazak lumejeiolloal.
+
+[Q] Ta bafata unx zels lumejeiolloal?
+[A] Ta bafata unx xerjbać lumejeiolloal.
+
+[Q] Ta narat unx zels lumejeiolloal?
+[A] Ta narat unx xerj lumejeiolloal.
+
+[Q] Geraldo unx zels lumejeiol?
+[A] Geraldo unx xieljos lumejeiol.
+
+[Q] Ta italjerinozj unx zels lumejeiolloal?
+[A] Ta italjerinozj unx sćipinat lumejeiolloal.
+
+[Q] Ta gerlutam unx zels lumejeiol?
+[A] Ta gerlutam unx vurasebać lumejeiol.
+
+[Q] Ando unx zels lumejeiol?
+[A] Ando unx tika lumejeiol.
+
+[Q] Ger unx zels lumejeiolkip?
+[A] Ger unx sow lumejeiolkip.
+
+[Q] Ando unx zels lumejeiolloal?
+[A] Ando unx loum lumejeiolloal.
+
+[Q] Ta atagalar unx zels lumejeiolloal?
+[A] Ta atagalar unx wazak lumejeiolloal.
+
+[Q] Ta bafata unx zels lumejeiolkip?
+[A] Ta bafata unx vojlita lumejeiolkip.
+
+[Q] Geraldo unx emas whnohinozj lumejeiol?
+[A] Geraldo unx qarat whnohinozj lumejeiol.
+
+[Q] Ta nofon unx emas leminozj lumejeiolloal?
+[A] Ta nofon unx ljexy leminozj lumejeiolloal.
+
+[Q] Ta nofon unx emas curetinozj lumejeiol?
+[A] Ta nofon unx las curet lumejeiol.
+
+[Q] Ta barata unx emas leminozj lumejeiolkip?
+[A] Ta barata unx giapso leminozj lumejeiolkip.
+
+[Q] Ta fars’ar unx emas atagalarinozj lumejeiol?
+[A] Ta fars’ar unx bunt atagalarinozj lumejeiol.
+
+[Q] Ta narat unx emas jablokinozj lumejeiol?
+[A] Ta narat unx nintlunslas jablokinozj lumejeiol.
+
+[Q] Ta estininozj unx emas jablokinozj lumejeiol?
+[A] Ta estininozj unx ljexy jablokinozj lumejeiol.
+
+[Q] Ta italjerinozj unx emas gerlutaminozj lumejeiolkip?
+[A] Ta italjerinozj unx las gerlutam lumejeiolkip.
+
+[Q] Ando unx emas leminozj lumejeiolloal?
+[A] Ando unx messe leminozj lumejeiolloal.
+
+[Q] Bul unx emas harsinozj lumejeiol?
+[A] Bul unx messe harsinozj lumejeiol.
+
+[Q] Ta atagalarinozj unx emas sowinozj lumejeiol?
+[A] Ta atagalarinozj unx las sow lumejeiol.
+
+[Q] Bededo unx emas leminozj lumejeiolkip?
+[A] Bededo unx gesas leminozj lumejeiolkip.
+
+[Q] Ta nofon unx emas leminozj lumejeiolkip?
+[A] Ta nofon unx lurnulunslas leminozj lumejeiolkip.
+
+[Q] Ta fars’ar unx emas gerlutaminozj lumejeiolkip?
+[A] Ta fars’ar unx unus gerlutaminozj lumejeiolkip.
+
+[Q] Ta curetinozj unx emas leminozj lumejeiol?
+[A] Ta curetinozj unx qarat leminozj lumejeiol.
+
+[Q] Ger unx emas jablokinozj lumejeiol?
+[A] Ger unx nint jablokinozj lumejeiol.
+
+[Q] Ta italjerinozj unx emas jablokinozj lumejeiolkip?
+[A] Ta italjerinozj unx qarat jablokinozj lumejeiolkip.
+
+[Q] Bul unx emas leminozj lumejeiol?
+[A] Bul unx giapso leminozj lumejeiol.
+
+[Q] Bul unx emas klosvojinozj lumejeiolloal?
+[A] Bul unx lurnulunslas klosvojinozj lumejeiolloal.
+
+[Q] An unx emas curetinozj lumejeiol?
+[A] An unx messe curetinozj lumejeiol.
+
+[Q] Ta amos unx emas naratinozj lumejeiol?
+[A] Ta amos unx nint naratinozj lumejeiol.
+
+[Q] Ta ćećèinozj unx emas jablokinozj lumejeiolkip?
+[A] Ta ćećèinozj unx ljexy jablokinozj lumejeiolkip.
+
+[Q] Ta atagalar unx emas whnohinozj lumejeiolkip?
+[A] Ta atagalar unx opesia whnohinozj lumejeiolkip.
+
+[Q] Ta barata unx emas klosvojinozj lumejeiol?
+[A] Ta barata unx qarat klosvojinozj lumejeiol.
+
+[Q] Ta ofuinozj unx emas whnohinozj lumejeiol?
+[A] Ta ofuinozj unx dys whnohinozj lumejeiol.
+
+[Q] Ta atagalarinozj unx emas harsinozj lumejeiolloal?
+[A] Ta atagalarinozj unx dys harsinozj lumejeiolloal.
+
+[Q] Ta bafata unx emas whnohinozj lumejeiol?
+[A] Ta bafata unx giapso whnohinozj lumejeiol.
+
+[Q] Ta amos unx emas naratinozj lumejeiolloal?
+[A] Ta amos unx gesas naratinozj lumejeiolloal.
+
+[Q] Ta vargarinozj unx emas sowinozj lumejeiol?
+[A] Ta vargarinozj unx giapso sowinozj lumejeiol.
+
+[Q] Ger unx emas gerlutaminozj lumejeiol?
+[A] Ger unx lurnulunslas gerlutaminozj lumejeiol.
+
+[Q] Ta vargarinozj unx emas atagalarinozj lumejeiol?
+[A] Ta vargarinozj unx dys atagalarinozj lumejeiol.
+
+[Q] Geraldo unx emas harsinozj lumejeiol?
+[A] Geraldo unx ljexy harsinozj lumejeiol.
+
+[Q] Ta vargarinozj unx emas leminozj lumejeiolkip?
+[A] Ta vargarinozj unx gesas leminozj lumejeiolkip.
+
+[Q] An unx emas gerlutaminozj lumejeiolkip?
+[A] An unx messe gerlutaminozj lumejeiolkip.
+
+[Q] Ta ofu unx emas leminozj lumejeiolkip?
+[A] Ta ofu unx messe leminozj lumejeiolkip.
+
+[Q] An unx emas leminozj lumejeiolkip?
+[A] An unx lurnu leminozj lumejeiolkip.
+
+[Q] Ta naratinozj unx emas whnohinozj lumejeiol?
+[A] Ta naratinozj unx ljexy whnohinozj lumejeiol.
+
+[Q] Ando unx emas harsinozj lumejeiol?
+[A] Ando unx bunt harsinozj lumejeiol.
+
+[Q] Naenuinozj unx emas harsinozj lumejeiolkip?
+[A] Bul unx opesia harsinozj lumejeiolkip.
+
+[Q] Naenuinozj unx emas curetinozj lumejeiolloal?
+[A] Bul unx messe curetinozj lumejeiolloal.
+
+[Q] Ta vargar unx emas sowinozj lumejeiol?
+[A] Ta vargar unx messe sowinozj lumejeiol.
+
+[Q] Ta atagalarinozj unx emas naratinozj lumejeiol?
+[A] Ta atagalarinozj unx dys naratinozj lumejeiol.
+
+[Q] Ta skahqer unx emas tarmarinozj lumejeiol?
+[A] Ta skahqer unx bunt tarmarinozj lumejeiol.
+
+[Q] Ta curet unx emas sowinozj lumejeiolloal?
+[A] Ta curet unx giapso sowinozj lumejeiolloal.
+
+[Q] Ta barata unx emas naratinozj lumejeiol?
+[A] Ta barata unx lurnulunslas naratinozj lumejeiol.
+
+[Q] Ta ging unx emas whnohinozj lumejeiolkip?
+[A] Ta ging unx lurnu whnohinozj lumejeiolkip.
+
+[Q] Ta naratinozj unx emas leminozj lumejeiol?
+[A] Ta naratinozj unx bunt leminozj lumejeiol.
+
+[Q] Naenu unx emas gerlutaminozj lumejeiolloal?
+[A] Aen unx vorx gerlutaminozj lumejeiolloal.
+
+[Q] Ando unx emas whnohinozj lumejeiol?
+[A] Ando unx ljexy whnohinozj lumejeiol.
+
+[Q] Ta gerlutaminozj unx emas atagalarinozj lumejeiol?
+[A] Ta gerlutaminozj unx ljexy atagalarinozj lumejeiol.
+
+[Q] Ando unx emas tarmarinozj lumejeiol?
+[A] Ando unx unus tarmarinozj lumejeiol.
+
+[Q] Ta amos unx emas curetinozj lumejeiol?
+[A] Ta amos unx gesas curetinozj lumejeiol.
+
+[Q] Ta curet unx emas jablokinozj lumejeiolloal?
+[A] Ta curet unx giapso jablokinozj lumejeiolloal.
+
+[Q] Ta gerlutam unx emas whnohinozj lumejeiol?
+[A] Ta gerlutam unx dys whnohinozj lumejeiol.
+
+[Q] Naenu unx emas naratinozj lumejeiol?
+[A] Aen unx unus naratinozj lumejeiol.
+
+[Q] Ta ĝeral unx emas curetinozj lumejeiol?
+[A] Ta ĝeral unx bunt curetinozj lumejeiol.
+
+[Q] Ta atagalar unx emas naratinozj lumejeiolkip?
+[A] Ta atagalar unx lurnulunslas naratinozj lumejeiolkip.
+
+[Q] Ta curet unx emas harsinozj lumejeiolloal?
+[A] Ta curet unx nintlunslas harsinozj lumejeiolloal.
+
+[Q] Ta estininozj unx emas tarmarinozj lumejeiol?
+[A] Ta estininozj unx giapso tarmarinozj lumejeiol.
+
+[Q] Ta curet unx emas jablokinozj lumejeiol?
+[A] Ta curet unx ineds jablokinozj lumejeiol.

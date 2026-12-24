@@ -1,0 +1,120 @@
+{
+  "version": "datasetum_synthetic_v1",
+  "generated_on": "2026-12-24",
+  "seed": 20261224,
+  "base_reference": "Datasetum v3 (datasetum_v3_decoded.txt, 64 713 chars)",
+  "records_total": 3485,
+  "synthetic_records": 3477,
+  "curated_original_texts": 8,
+  "characters": 144965,
+  "characters_without_trailing_newline": 144964,
+  "word_tokens": 20677,
+  "unique_word_types_lower": 504,
+  "sections": {
+    "literary": 8,
+    "transitive": 1640,
+    "ditransitive": 210,
+    "imperative": 228,
+    "imperative_negative": 8,
+    "locative": 380,
+    "nature_observation": 28,
+    "adverbial": 8,
+    "possession": 200,
+    "nominal": 186,
+    "question": 73,
+    "conditional": 84,
+    "sul_infinitive": 240,
+    "numbers": 90,
+    "pronoun_object": 102
+  },
+  "tenses": {
+    "present": 1280,
+    "future": 693,
+    "past": 814,
+    "ancient": 153,
+    "eternal": 158
+  },
+  "moods": {
+    "indicative": 3165,
+    "imperative": 236,
+    "conditional": 84
+  },
+  "verbs_named": 36,
+  "case_marker_counts": {
+    "ta": 1988,
+    "unx": 2782,
+    "veks": 496,
+    "lĺa": 586,
+    "or": 30,
+    "no": 31,
+    "ću": 238,
+    "sùl": 243,
+    "niel": 546,
+    "luns": 196
+  },
+  "pronoun_counts": {
+    "aen": 136,
+    "naenu": 292,
+    "ger": 122,
+    "an": 112,
+    "bede": 1,
+    "bul": 116,
+    "naenuinozj": 167,
+    "geraldo": 98,
+    "ando": 81,
+    "bededo": 91,
+    "utts": 14,
+    "zels": 10,
+    "rjers": 6,
+    "guj": 37
+  },
+  "characters_not_in_datasetum_v3": "",
+  "unknown_word_types": {},
+  "duplicate_records": 0,
+  "source_word_ngram_overlap": {
+    "4": {
+      "unique": 42,
+      "share_of_new_ngrams": 0.00235
+    },
+    "5": {
+      "unique": 5,
+      "share_of_new_ngrams": 0.00025
+    },
+    "6": {
+      "unique": 1,
+      "share_of_new_ngrams": 5e-05
+    },
+    "8": {
+      "unique": 0,
+      "share_of_new_ngrams": 0.0
+    }
+  },
+  "bpe_old_tokenizer": {
+    "vocab_size": 266,
+    "tokens": 77830,
+    "roundtrip_ok": true,
+    "chars_per_token": 1.8626
+  },
+  "bpe_split_80_10_10_tokens": {
+    "train": 62264,
+    "val": 7783,
+    "test": 7783
+  },
+  "old_datasetum_v3_tokens": 37454,
+  "files": {
+    "corpus": "datasetum_synthetic_v1.txt",
+    "records": "datasetum_synthetic_v1.jsonl",
+    "combined": "datasetum_v4_mixed.txt",
+    "preview": "preview.md"
+  },
+  "sha256": {
+    "datasetum_synthetic_v1.txt": "ec8aef8e1cb561c0c83bb8c2fe9e6d440e65ae95c46fb8e5fa0e9237f0df15fc",
+    "datasetum_synthetic_v1.jsonl": "07ba81967e52d39b518b16cd1a0f36d4fdf49dcbf6da4ce660619c0f4a7ff8f9",
+    "datasetum_v4_mixed.txt": "da558cd4085481c02e9ebe94814601508d990c4f9e9b38f4a2480c042259434f"
+  },
+  "combined": {
+    "characters": 208750,
+    "old_works": 115,
+    "synthetic_records": 3485
+  }
+}

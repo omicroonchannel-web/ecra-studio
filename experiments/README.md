@@ -357,3 +357,40 @@ RetirBas 1.5 (`test=2.835524`, PPL17.039) на `0.0482` test loss / **−4.7% PP
 сингл KD53 (`val=3.062559`, `test=2.885332`, PPL17.910) лучше RetirBas 1.6
 (`3.124251 / 2.938795`) и сохранён как **RetirBas 1.7** (`saved_models/RetirBas-1.7/`).
 Сам 8-модельный ансамбль в `saved_models` пока не оформлен.
+
+## Ungvar QA v1: первые SFT-эксперименты
+
+Датасет: `ungvar_qa/ungvar_qa_v1.jsonl` — 692 синтетических пары, разбиение
+556 train / 70 validation / 66 test, 10 типов вопросов. Скрипт: `experiments/ungvar_qa_sft.py`.
+Он форматирует пример как `K: <context>\nQ: <question>\nA: <answer>\n`,
+считает cross-entropy **только по токенам ответа** (prompt замаскирован `-100`),
+выбирает checkpoint по validation answer NLL и после обучения генерирует
+greedy-ответы для EM и token-level F1.
+
+```powershell
+python experiments/ungvar_qa_sft.py --out runs/ungvar_qa/sft_v1 ^
+  --base saved_models/RetirBas-2.0/best.pt ^
+  --tokenizer saved_models/RetirBas-2.0/tokenizer.json ^
+  --epochs 80 --batch-size 16 --lr 1e-4
+```
+
+| Модель | Val answer NLL | Val EM | Val F1 | Test EM | Test F1 | Test answer NLL |
+|---|---:|---:|---:|---:|---:|---:|
+| RetirBas 2.0, zero-shot | 2.90496 | 0 | 0.1338 | 0 | 0.1305 | 2.75035 |
+| **SFT RetirBas 2.0 v1** | **0.92611** | 0 | **0.4740** | 0 | **0.4618** | 1.07352 |
+| RetirBas 1.7, zero-shot | 3.17000 | 0 | 0.2024 | 0 | 0.2132 | 3.15031 |
+| SFT RetirBas 1.7 v1 | 0.68064 | 0.0143 | 0.4343 | 0 | 0.3610 | 0.83177 |
+
+Обе zero-shot модели не дали ни одного точного ответа; F1 ≈0.13–0.21.
+После SFT от RetirBas 2.0 F1 вырос до **0.474 val / 0.462 test**, но exact match пока
+0: модель усваивает форму ответа, однако часто ошибается в именах/глаголах.
+У RetirBas 1.7 NLL в своей токенизации ниже (числа NLL между разными
+токенизаторами не сравнивать), но итоговый F1 хуже, чем у SFT 2.0.
+Лучший checkpoint 2.0-SFT — шаг 1100 (эпоха 32), остановлен на 39-й из 80 эпох,
+обучение заняло 198.5 с CPU. У 1.7-SFT — шаг 1540 (эпоха 44), 52 эпохи, 452.6 с.
+
+Артефакты: `runs/ungvar_qa/{baseline_retirbas20,baseline_retirbas17,sft_v1,sft_retirbas17_v1}/`;
+в каждом SFT-каталоге есть `best.pt`, `tokenizer.json`, `results.json`,
+`predictions.jsonl`. Снимки результатов — `experiments/ungvar_qa_*_result.json`.
+Это только старт: EM=0 на test означает, что для надёжной QA нужен следующий шаг
+(подбор checkpoint по generation F1, больше данных/ёмкости или retrieval/copy-механизм).

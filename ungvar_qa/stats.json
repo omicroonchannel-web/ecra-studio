@@ -1,0 +1,39 @@
+{
+  "version": "ungvar_qa_v1",
+  "generated_on": "2026-12-24",
+  "seed": 20262001,
+  "records": 692,
+  "contexts": 23,
+  "characters": 54181,
+  "word_tokens": 8196,
+  "unique_word_types_lower": 254,
+  "kinds": {
+    "smalltalk": 18,
+    "reading_comprehension": 64,
+    "yes_no_transitive": 150,
+    "wh_object": 110,
+    "wh_subject": 60,
+    "where_located": 80,
+    "where_direction": 50,
+    "where_origin": 30,
+    "possession_what": 70,
+    "quantity": 60
+  },
+  "splits": {
+    "train": 556,
+    "test": 66,
+    "validation": 70
+  },
+  "contexts_by_split": {
+    "train": 17,
+    "validation": 3,
+    "test": 3
+  },
+  "unknown_word_types": [],
+  "duplicate_questions": 0,
+  "files": {
+    "jsonl": "ungvar_qa_v1.jsonl",
+    "txt": "ungvar_qa_v1.txt"
+  },
+  "notes": "QA pairs were constructed together; truth is defined by construction."
+}
