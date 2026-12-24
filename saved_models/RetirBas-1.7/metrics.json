@@ -1,0 +1,105 @@
+{
+  "name": "RetirBas 1.7",
+  "version": "1.7",
+  "arch_variant": "mtp_rmsnorm",
+  "mtp_n_heads": 3,
+  "mtp_loss_weights": [
+    1.0,
+    0.5,
+    0.25
+  ],
+  "parameter_count": 867587,
+  "model_config": {
+    "vocab_size": 266,
+    "d": 256,
+    "n_layers": 1,
+    "dropout": 0.1,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "vocab_size": 266,
+  "val": {
+    "loss": 3.062559044133155,
+    "perplexity": 21.382205215624555,
+    "bits_per_token": 4.418338745400547,
+    "tokens": 3556
+  },
+  "test": {
+    "loss": 2.88533244867829,
+    "perplexity": 17.909520602383687,
+    "bits_per_token": 4.162654815024179,
+    "tokens": 3556
+  },
+  "best_val_loss": 3.062559044133155,
+  "best_epoch": 21,
+  "best_step": 189,
+  "epochs_run": 36,
+  "training_seconds": 334.4585928916931,
+  "teacher": "RetirBas 0.8",
+  "hard_seed": 45,
+  "kd_seed": 53,
+  "pipeline": {
+    "architecture": "ECRA d=256, 1 layer, dropout=0.10; RMSNorm; 3 MTP heads (+1/+2/+3)",
+    "variant": "mtp_rmsnorm",
+    "parameter_count": 867587,
+    "vocab_size": 266,
+    "hard_seed": 45,
+    "kd_seed": 53,
+    "teacher": "RetirBas 0.8 (5-model d=64 ensemble)",
+    "loss": "0.8*soft_CE(teacher, main head) + 0.2*hard_CE(main) + 0.5*hard_CE(head+2) + 0.25*hard_CE(head+3), divided by 1.75",
+    "validation_metric": "main head +1 only",
+    "stages": [
+      {
+        "stage": "independent RMSNorm+MTP3 hard training (vocab265)",
+        "seed": 45,
+        "val_loss": 3.156095661382171,
+        "test_loss": 2.9702939354260405,
+        "test_perplexity": 19.497649803836204,
+        "best_step": 522,
+        "epochs_run": 72,
+        "checkpoint": "runs/arch_mtp_rmsnorm_independent/seed-45/best.pt"
+      },
+      {
+        "stage": "weights converted vocab265 -> vocab266",
+        "val_loss": 3.1456302947483126,
+        "test_loss": 2.975825958766873,
+        "test_perplexity": 19.605810154596544,
+        "checkpoint": "runs/arch_mtp_rmsnorm_independent/seed-45/vocab266_init.pt",
+        "new_tokens_from_old_subtoken_mean": [
+          "res",
+          "sin"
+        ],
+        "dropped_old_only": [
+          "ert"
+        ]
+      },
+      {
+        "stage": "distillation from RetirBas 0.8 ensemble",
+        "kd_seed": 53,
+        "val_loss": 3.062559044133155,
+        "test_loss": 2.88533244867829,
+        "test_perplexity": 17.909520602383687,
+        "best_epoch": 21,
+        "best_step": 189,
+        "epochs_run": 36,
+        "training_seconds": 334.4585928916931,
+        "checkpoint": "runs/seed_ensemble_16_independent/seed-53/best.pt"
+      }
+    ]
+  },
+  "tokenization": {
+    "vocab_size": 266,
+    "merges": 154,
+    "tokens": 36496
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "RetirBas 1.7",
+  "slug": "RetirBas-1.7",
+  "saved_at": "2026-12-24T09:43:52+05:00",
+  "arch_variant": "mtp_rmsnorm",
+  "model_config": {
+    "vocab_size": 266,
+    "d": 256,
+    "n_layers": 1,
+    "dropout": 0.1,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "parameter_count": 867587,
+  "teacher": "RetirBas 0.8",
+  "source_experiment": "experiments/seed_ensemble_16_independent_result.json",
+  "training": {
+    "method": "independent RMSNorm+MTP3 hard seed45, vocab conversion, KD from 0.8 seed53",
+    "best_val_loss": 3.062559044133155,
+    "val": {
+      "loss": 3.062559044133155,
+      "perplexity": 21.382205215624555,
+      "bits_per_token": 4.418338745400547,
+      "tokens": 3556
+    },
+    "test": {
+      "loss": 2.88533244867829,
+      "perplexity": 17.909520602383687,
+      "bits_per_token": 4.162654815024179,
+      "tokens": 3556
+    },
+    "best_epoch": 21,
+    "best_step": 189,
+    "epochs_run": 36,
+    "epochs_requested": 60,
+    "training_seconds": 334.4585928916931,
+    "hard_seed": 45,
+    "kd_seed": 53,
+    "pipeline": {
+      "architecture": "ECRA d=256, 1 layer, dropout=0.10; RMSNorm; 3 MTP heads (+1/+2/+3)",
+      "variant": "mtp_rmsnorm",
+      "parameter_count": 867587,
+      "vocab_size": 266,
+      "hard_seed": 45,
+      "kd_seed": 53,
+      "teacher": "RetirBas 0.8 (5-model d=64 ensemble)",
+      "loss": "0.8*soft_CE(teacher, main head) + 0.2*hard_CE(main) + 0.5*hard_CE(head+2) + 0.25*hard_CE(head+3), divided by 1.75",
+      "validation_metric": "main head +1 only",
+      "stages": [
+        {
+          "stage": "independent RMSNorm+MTP3 hard training (vocab265)",
+          "seed": 45,
+          "val_loss": 3.156095661382171,
+          "test_loss": 2.9702939354260405,
+          "test_perplexity": 19.497649803836204,
+          "best_step": 522,
+          "epochs_run": 72,
+          "checkpoint": "runs/arch_mtp_rmsnorm_independent/seed-45/best.pt"
+        },
+        {
+          "stage": "weights converted vocab265 -> vocab266",
+          "val_loss": 3.1456302947483126,
+          "test_loss": 2.975825958766873,
+          "test_perplexity": 19.605810154596544,
+          "checkpoint": "runs/arch_mtp_rmsnorm_independent/seed-45/vocab266_init.pt",
+          "new_tokens_from_old_subtoken_mean": [
+            "res",
+            "sin"
+          ],
+          "dropped_old_only": [
+            "ert"
+          ]
+        },
+        {
+          "stage": "distillation from RetirBas 0.8 ensemble",
+          "kd_seed": 53,
+          "val_loss": 3.062559044133155,
+          "test_loss": 2.88533244867829,
+          "test_perplexity": 17.909520602383687,
+          "best_epoch": 21,
+          "best_step": 189,
+          "epochs_run": 36,
+          "training_seconds": 334.4585928916931,
+          "checkpoint": "runs/seed_ensemble_16_independent/seed-53/best.pt"
+        }
+      ]
+    }
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 3755370,
+      "sha256": "282072b9885f0d9f73cbf778fc1403ffebf357836d5d0f1595535cc7b53ab06c"
+    },
+    "distillation_pipeline.json": {
+      "bytes": 1640,
+      "sha256": "dabaf50e533d546858798eaf3db7609a352f278ecda6b1efca256dc1aeb672b8"
+    },
+    "distillation_result.json": {
+      "bytes": 16989,
+      "sha256": "a8cb4d811dd8ffaa878b456d49cffce500f8f843607efd90f5e86117c0098883"
+    },
+    "metrics.json": {
+      "bytes": 2848,
+      "sha256": "7159ff5e9257c194f3f8a5abeaeda6abde313b58ce59bb450201988c37554ad6"
+    },
+    "README.md": {
+      "bytes": 2332,
+      "sha256": "59c80987c3a6bbc76d105e8f4bc78ec897060d5b501404422d2e29b7592c517f"
+    },
+    "tokenized_ids.json": {
+      "bytes": 114638,
+      "sha256": "b43ef7905428675774f8b1be85b4c3c9d560f9c7171885198a1d8c5647ba70b2"
+    },
+    "tokenizer.json": {
+      "bytes": 11246,
+      "sha256": "0552894eb2306c0834068200c7f5f57554526c67ff475175ec963fb98d570097"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-1.7/best.pt')"
+}
