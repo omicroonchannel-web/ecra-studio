@@ -1,0 +1,135 @@
+{
+  "name": "RetirBas 1.6",
+  "slug": "RetirBas-1.6",
+  "saved_at": "2026-12-24T07:54:37+05:00",
+  "arch_variant": "mtp_rmsnorm",
+  "model_config": {
+    "vocab_size": 266,
+    "d": 256,
+    "n_layers": 1,
+    "dropout": 0.1,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "parameter_count": 867587,
+  "teacher": "RetirBas 0.8",
+  "training": {
+    "method": "RMSNorm + 3 MTP heads (hard) then ensemble-0.8 KD",
+    "val": {
+      "loss": 3.1242508260686166,
+      "perplexity": 22.74285035897425,
+      "bits_per_token": 4.507341173262441,
+      "tokens": 3556
+    },
+    "test": {
+      "loss": 2.938795126195163,
+      "perplexity": 18.89306882928891,
+      "bits_per_token": 4.239785154750417,
+      "tokens": 3556
+    },
+    "best_epoch": 24,
+    "best_step": 216,
+    "epochs_run": 39,
+    "epochs_requested": 60,
+    "elapsed_seconds": 163.91845273971558,
+    "config": {
+      "teacher": "0.8",
+      "init": "runs\\arch_mtp_rmsnorm\\seed42_vocab266_init.pt",
+      "out": "runs\\distill_variant_mtp\\teacher08",
+      "epochs": 60,
+      "lr": 0.0003,
+      "alpha": 0.8,
+      "weights": "1,0.5,0.25",
+      "patience": 15,
+      "min_lr_ratio": 0.1,
+      "seed": 50
+    },
+    "pipeline": {
+      "architecture": "ECRA d=256, 1 layer, dropout=0.10; RMSNorm; 3 MTP heads (+1/+2/+3)",
+      "variant": "mtp_rmsnorm",
+      "parameter_count": 867587,
+      "vocab_size": 266,
+      "stages": [
+        {
+          "stage": "base RMSNorm+MTP3 with hard labels",
+          "val_loss": 3.2148948300407763,
+          "test_loss": 3.0348387848003373,
+          "test_perplexity": 20.797624735968174,
+          "checkpoint": "runs/arch_mtp_rmsnorm/seed42/best.pt"
+        },
+        {
+          "stage": "weights converted vocab265 -> vocab266 (0.8 tokenizer)",
+          "val_loss": 3.2128936458626267,
+          "test_loss": 3.025890440452756,
+          "test_perplexity": 20.612350612829424,
+          "checkpoint": "runs/arch_mtp_rmsnorm/seed42_vocab266_init.pt"
+        },
+        {
+          "stage": "distillation from RetirBas 0.8 ensemble",
+          "val_loss": 3.1242508260686166,
+          "test_loss": 2.938795126195163,
+          "test_perplexity": 18.89306882928891,
+          "best_epoch": 24,
+          "best_step": 216,
+          "training_seconds": 163.91845273971558,
+          "checkpoint": "runs/distill_variant_mtp/teacher08/best.pt"
+        }
+      ],
+      "teacher": "RetirBas 0.8 (5-model d=64 ensemble)",
+      "loss": "0.8*soft_CE(teacher, main head) + 0.2*hard_CE(main) + 0.5*hard_CE(head+2) + 0.25*hard_CE(head+3), divided by 1.75",
+      "validation_metric": "main head +1 only",
+      "conversion": {
+        "common_tokens_mapped": 264,
+        "new_tokens_from_old_subtoken_mean": [
+          "sin",
+          "res"
+        ],
+        "dropped_old_only": [
+          "ert"
+        ]
+      }
+    },
+    "best_val_loss": 3.1242508260686166
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 3755434,
+      "sha256": "8ff9271fb8e067f8796b5002e4be0ae990f63e9aa2fe6aa750bc6596cfe981cb"
+    },
+    "distillation_pipeline.json": {
+      "bytes": 1501,
+      "sha256": "ca45121988decd77e56bf99d922af5d062117f84a1939b13493110809c2f472f"
+    },
+    "distillation_result.json": {
+      "bytes": 17915,
+      "sha256": "bfe99c1b6192164fb779168a3dd753455383f11643f50b9b760429abcbb79144"
+    },
+    "metrics.json": {
+      "bytes": 1601,
+      "sha256": "a3460b1e3ff497f6d1f2bb5d4f14a683d9b462ec9bc4cfe7b18b16616754afa4"
+    },
+    "README.md": {
+      "bytes": 2934,
+      "sha256": "c29f26e8edffbbc1f3e6d43ae0872a5c79b148e14df6023e7af2963bb578a1dd"
+    },
+    "tokenized_ids.json": {
+      "bytes": 114638,
+      "sha256": "b43ef7905428675774f8b1be85b4c3c9d560f9c7171885198a1d8c5647ba70b2"
+    },
+    "tokenizer.json": {
+      "bytes": 11246,
+      "sha256": "0552894eb2306c0834068200c7f5f57554526c67ff475175ec963fb98d570097"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-1.6/best.pt')"
+}

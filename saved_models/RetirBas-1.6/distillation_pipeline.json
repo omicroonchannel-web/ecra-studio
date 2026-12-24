@@ -1,0 +1,45 @@
+{
+  "architecture": "ECRA d=256, 1 layer, dropout=0.10; RMSNorm; 3 MTP heads (+1/+2/+3)",
+  "variant": "mtp_rmsnorm",
+  "parameter_count": 867587,
+  "vocab_size": 266,
+  "stages": [
+    {
+      "stage": "base RMSNorm+MTP3 with hard labels",
+      "val_loss": 3.2148948300407763,
+      "test_loss": 3.0348387848003373,
+      "test_perplexity": 20.797624735968174,
+      "checkpoint": "runs/arch_mtp_rmsnorm/seed42/best.pt"
+    },
+    {
+      "stage": "weights converted vocab265 -> vocab266 (0.8 tokenizer)",
+      "val_loss": 3.2128936458626267,
+      "test_loss": 3.025890440452756,
+      "test_perplexity": 20.612350612829424,
+      "checkpoint": "runs/arch_mtp_rmsnorm/seed42_vocab266_init.pt"
+    },
+    {
+      "stage": "distillation from RetirBas 0.8 ensemble",
+      "val_loss": 3.1242508260686166,
+      "test_loss": 2.938795126195163,
+      "test_perplexity": 18.89306882928891,
+      "best_epoch": 24,
+      "best_step": 216,
+      "training_seconds": 163.91845273971558,
+      "checkpoint": "runs/distill_variant_mtp/teacher08/best.pt"
+    }
+  ],
+  "teacher": "RetirBas 0.8 (5-model d=64 ensemble)",
+  "loss": "0.8*soft_CE(teacher, main head) + 0.2*hard_CE(main) + 0.5*hard_CE(head+2) + 0.25*hard_CE(head+3), divided by 1.75",
+  "validation_metric": "main head +1 only",
+  "conversion": {
+    "common_tokens_mapped": 264,
+    "new_tokens_from_old_subtoken_mean": [
+      "sin",
+      "res"
+    ],
+    "dropped_old_only": [
+      "ert"
+    ]
+  }
+}

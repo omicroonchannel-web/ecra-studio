@@ -12,6 +12,7 @@
 | Файл | Назначение |
 |---|---|
 | `ecra/model.py` | `ECRA`, `ECRABlock`, `CausalDWConv1d`, `ECRAConfig`, `ECRAState`, `expected_parameter_count` |
+| `ecra/variants.py` | экспериментальные варианты: `RMSNorm`, `ECRA_MTP_RMSNorm` (RMSNorm + три multi-token головы) |
 | `ecra/data.py` | `split_contiguous`, `make_windows`, `pad_batch` |
 | `ecra/losses.py` | `sequence_loss` — next-token cross-entropy с маскированием padding |
 | `ecra/training.py` | `TrainConfig`, `train_ecra`, `evaluate`, `learning_rate_at_step`, загрузка checkpoint |
@@ -24,7 +25,7 @@
 | `ecra/yttrium.py`, `yttrium.py` | **Yttrium** — отдельный inference-движок: выбор single-модели или seed-ансамбля, CLI и API |
 | `ecra/yttrium_web.py`, `yttrium.html` | локальный веб-интерфейс Yttrium с выпадающим выбором модели и параметров генерации |
 | `ecra/cli.py`, `ecra/__main__.py` | `python -m ecra train` / `python -m ecra generate` |
-| `tests/` | 56 unittest-тестов, включая end-to-end прогоны CLI, BPE-программы, HTTP API Studio и Yttrium |
+| `tests/` | 59 unittest-тестов, включая end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium и загрузку варианта |
 
 ## Установка
 
@@ -176,7 +177,7 @@ python yttrium.py generate
 python yttrium.py generate -m "RetirBas 0.8" -p "Lotatuna" --json
 ```
 
-Алиасы: `"0.5"` → RetirBas 0.5, `"0.6"` → RetirBas 0.6, `"0.8"` → ансамбль RetirBas 0.8, `"0.8 a"`…`"0.8 d"` → участники, `"0.9"` → дистиллированная RetirBas 0.9, `"0.9.5"` → широкая однослойная RetirBas 0.9.5, `"1.0"` → RetirBas 1.0 (d=72), `"1.1"` → дистиллированная d=72 RetirBas 1.1, `"1.1.5"` → однослойная d=256 RetirBas 1.1.5, `"1.5"` → ансамбль RetirBas 1.5. Доступны полные имена, id папок, номера из `list`, а также `--models-dir`.
+Алиасы: `"0.5"` → RetirBas 0.5, `"0.6"` → RetirBas 0.6, `"0.8"` → ансамбль RetirBas 0.8, `"0.8 a"`…`"0.8 d"` → участники, `"0.9"` → дистиллированная RetirBas 0.9, `"0.9.5"` → широкая однослойная RetirBas 0.9.5, `"1.0"` → RetirBas 1.0 (d=72), `"1.1"` → дистиллированная d=72 RetirBas 1.1, `"1.1.5"` → однослойная d=256 RetirBas 1.1.5, `"1.5"` → ансамбль RetirBas 1.5, `"1.6"` → лучшая одиночная RetirBas 1.6 (RMSNorm + 3 MTP-головы). Доступны полные имена, id папок, номера из `list`, а также `--models-dir`.
 
 ### Веб-интерфейс Yttrium
 
@@ -186,7 +187,7 @@ python yttrium.py serve --port 8767
 python yttrium.py serve --no-open --port 8767
 ```
 
-Страница `yttrium.html` (самодостаточные HTML/CSS/JS, без CDN): выпадающий список сохранённых моделей (17 после добавления RetirBas 1.5) по умолчанию на **RetirBas 0.8**, карточка метрик выбранной модели, промпт, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`, кнопка генерации, копирование результата. API: `GET /api/models`, `GET /api/health`, `POST /api/generate` с JSON `{model, prompt, max_new_tokens, temperature, top_k, top_p, repetition_penalty, seed}`. После `pip install -e .` доступна команда `ecra-yttrium`.
+Страница `yttrium.html` (самодостаточные HTML/CSS/JS, без CDN): выпадающий список сохранённых моделей (18 после добавления RetirBas 1.6) по умолчанию на **RetirBas 0.8**, карточка метрик выбранной модели, промпт, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`, кнопка генерации, копирование результата. API: `GET /api/models`, `GET /api/health`, `POST /api/generate` с JSON `{model, prompt, max_new_tokens, temperature, top_k, top_p, repetition_penalty, seed}`. После `pip install -e .` доступна команда `ecra-yttrium`.
 
 Одиночная модель в Yttrium вызывает обычный sliding-window `generate`; для ансамбля на каждом шаге считаются вероятности каждого участника (с temperature и repetition penalty), затем усредняются, после чего применяются top-k/top-p.
 
@@ -307,8 +308,9 @@ idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V
 | Версия | Job | Архитектура | Параметров | Best val loss | Test loss | Test PPL | Папка / архив |
 |---|---|---|---:|---:|---:|---:|---|
 | **RetirBas 1.5** (seed-ансамбль: RetirBas 1.1.5 + A–D) | seeds 42–46 | 5 × (`d=256`, 1 слой) | 3 658 255 суммарно | **2.9752** | **2.8355** | **17.039** | `saved_models/RetirBas-1.5/`, `saved_models/RetirBas-1.5.zip` |
+| **RetirBas 1.6** (одна модель: RMSNorm + 3 MTP-головы, дистиллят 0.8) | distillation variant | `d=256`, 1 слой | 867 587 | **3.1243** | **2.9388** | **18.893** | `saved_models/RetirBas-1.6/`, `saved_models/RetirBas-1.6.zip` |
 | RetirBas 0.8 (seed-ансамбль: RetirBas 0.6 + A–D) | seeds 42–46 | 5 × (`d=64`, 1 слой) | 300 495 суммарно | 3.0289 | 2.8505 | 17.30 | `saved_models/RetirBas-0.8/`, `saved_models/RetirBas-0.8.zip` |
-| **RetirBas 0.9** (дистиллят 0.8, одна модель) | distillation | `d=64`, 1 слой | 60 099 | **3.1434** | **2.9506** | **19.12** | `saved_models/RetirBas-0.9/`, `saved_models/RetirBas-0.9.zip` |
+| RetirBas 0.9 (дистиллят 0.8, одна модель) | distillation | `d=64`, 1 слой | 60 099 | 3.1434 | 2.9506 | 19.12 | `saved_models/RetirBas-0.9/`, `saved_models/RetirBas-0.9.zip` |
 | RetirBas 1.1 (дистиллят 0.8 из весов 1.0, vocab266) | distillation | `d=72`, 1 слой | 73 371 | 3.1693 | 2.9915 | 19.92 | `saved_models/RetirBas-1.1/`, `saved_models/RetirBas-1.1.zip` |
 | RetirBas 1.1.5 (d=256, один слой) | `ae4951895199` | `d=256`, 1 слой | 731 651 | 3.1830 | 3.0319 | 20.74 | `saved_models/RetirBas-1.1.5/`, `saved_models/RetirBas-1.1.5.zip` |
 | RetirBas 1.0 (d=72, один слой) | `921657ccfc5b` | `d=72`, 1 слой | 73 299 | 3.2888 | 3.1327 | 22.94 | `saved_models/RetirBas-1.0/`, `saved_models/RetirBas-1.0.zip` |
@@ -316,7 +318,9 @@ idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V
 | RetirBas 0.6 | `26200e213618` | `d=64`, 1 слой | 60 099 | 3.3478 | 3.1513 | 23.37 | `saved_models/RetirBas-0.6/`, `saved_models/RetirBas-0.6.zip` |
 | RetirBas 0.5 | `1359755aa3ab` | `d=64`, 3 слоя | 145 993 | 3.4325 | 3.1767 | 23.97 | `saved_models/RetirBas-0.5/`, `saved_models/RetirBas-0.5.zip` |
 
-RetirBas 0.8 — **ансамбль из пяти моделей**: неизменённая RetirBas 0.6 (seed 42, «+1», старое имя) и четыре новых RetirBas 0.8 A–D (seeds 43–46). На инференсе усредняются их вероятности. В папках `A/`…`D/` лежат отдельные чекпоинты (`best.pt`), токенизатор, метрики, `version.json` и README; `ensemble.json` — манифест ансамбля. RetirBas 0.6 остаётся в `saved_models/RetirBas-0.6/` со старым названием. **RetirBas 0.9** — одна модель той же архитектуры, полученная дистилляцией ансамбля 0.8 (ученик инициализирован RetirBas 0.8 C / seed 45); это лучшая одиночная модель (`test PPL 19.12`), но ансамбли сильнее. **RetirBas 0.9.5** — широкая однослойная ECRA `d=104` (139 155 параметров), обученная с нуля. **RetirBas 1.0** — однослойная ECRA `d=72` (73 299 параметров), обученная на своём BPE-словаре из 265 токенов. **RetirBas 1.1** — дистиллят ансамбля 0.8 из весов 1.0, сконвертированных в словарь 0.8 (266 токенов): `val=3.1693`, `test=2.9915`, `PPL=19.92`, 73 371 параметр; вторая по качеству одиночная модель. **RetirBas 1.1.5** — однослойная ECRA `d=256` (731 651 параметр, dropout 0.10): `val=3.1830`, `test=3.0319`, `PPL=20.74`; третья по качеству одиночная модель, с ранним переобучением (early stop на 58-й эпохе). **RetirBas 1.5** — seed-ансамбль из пяти моделей d=256: неизменённая RetirBas 1.1.5 (seed 42, «+1») + четыре новых RetirBas 1.5 A–D (seeds 43–46), усреднение вероятностей; новый лучший ансамбль (`val=2.9752`, `test=2.8355`, `PPL=17.039`); в `A/`…`D/` лежат новые чекпоинты, `ensemble.json` — манифест, RetirBas 1.1.5 остаётся с прежним именем в `saved_models/RetirBas-1.1.5/`. У одиночных версий в папках есть токенизатор, метрики, `version.json` и README; у 0.9 и 1.1 также `distillation_pipeline.json` и `distillation_result.json`, у 0.9.5, 1.0 и 1.1.5 — снимок задачи Studio. Удаление задачи в Studio или очистка `runs/web` эти копии не затрагивают.
+**RetirBas 1.6** — экспериментальная однослойная ECRA `d=256` с **RMSNorm** и **тремя головами multi-token prediction** (+1/+2/+3), дистиллированная от ансамбля RetirBas 0.8; `val=3.1243`, `test=2.9388`, `PPL=18.893`, **867 587 параметров**, vocab266. Это новая лучшая одиночная модель (лучше RetirBas 0.9), но ансамбли 1.5/0.8 всё ещё сильнее. `best.pt` загружается общим `load_model_from_checkpoint` по `arch_variant="mtp_rmsnorm"`; для генерации используются основная голова и `RMSNorm`, дополнительные MTP-головы остаются в весах. В папке также `distillation_pipeline.json`, `distillation_result.json`.
+
+RetirBas 0.8 — **ансамбль из пяти моделей**: неизменённая RetirBas 0.6 (seed 42, «+1», старое имя) и четыре новых RetirBas 0.8 A–D (seeds 43–46). На инференсе усредняются их вероятности. В папках `A/`…`D/` лежат отдельные чекпоинты (`best.pt`), токенизатор, метрики, `version.json` и README; `ensemble.json` — манифест ансамбля. RetirBas 0.6 остаётся в `saved_models/RetirBas-0.6/` со старым названием. **RetirBas 0.9** — одна модель той же архитектуры, полученная дистилляцией ансамбля 0.8 (ученик инициализирован RetirBas 0.8 C / seed 45); лучшая одиночная модель до 1.6 (`test PPL 19.12`), но ансамбли сильнее. **RetirBas 0.9.5** — широкая однослойная ECRA `d=104` (139 155 параметров), обученная с нуля. **RetirBas 1.0** — однослойная ECRA `d=72` (73 299 параметров), обученная на своём BPE-словаре из 265 токенов. **RetirBas 1.1** — дистиллят ансамбля 0.8 из весов 1.0, сконвертированных в словарь 0.8 (266 токенов): `val=3.1693`, `test=2.9915`, `PPL=19.92`, 73 371 параметр. **RetirBas 1.1.5** — однослойная ECRA `d=256` (731 651 параметр, dropout 0.10): `val=3.1830`, `test=3.0319`, `PPL=20.74`; с ранним переобучением (early stop на 58-й эпохе). **RetirBas 1.5** — seed-ансамбль из пяти моделей d=256: неизменённая RetirBas 1.1.5 (seed 42, «+1») + четыре новых RetirBas 1.5 A–D (seeds 43–46), усреднение вероятностей; новый лучший ансамбль (`val=2.9752`, `test=2.8355`, `PPL=17.039`); в `A/`…`D/` лежат новые чекпоинты, `ensemble.json` — манифест, RetirBas 1.1.5 остаётся с прежним именем в `saved_models/RetirBas-1.1.5/`. У одиночных версий в папках есть токенизатор, метрики, `version.json` и README; у 0.9 и 1.1 также `distillation_pipeline.json` и `distillation_result.json`, у 0.9.5, 1.0 и 1.1.5 — снимок задачи Studio. Удаление задачи в Studio или очистка `runs/web` эти копии не затрагивают.
 
 ## Эксперименты
 
@@ -325,7 +329,7 @@ RetirBas 0.8 — **ансамбль из пяти моделей**: неизме
 * **Дистилляция 0.8 → RetirBas 0.9**: одна ECRA 60 099 параметров (учителя — пять моделей ансамбля, ученик стартует из RetirBas 0.8 C). `val_loss=3.1434`, `test_loss=2.9506`, `test PPL=19.12`; ансамбль 0.8 всё ещё лучше (`17.30`). Скрипт: `experiments/distill_ensemble.py`, результаты: `experiments/distill_ensemble_retirbas08_result.json`, этапы: `experiments/distill_ensemble_pipeline.json`.
 * **Многосидовый ансамбль архитектуры 1.1.5** (`d=256`, 1 слой, dropout 0.10; 4+1 = seeds 42–46), сохранён как **RetirBas 1.5**: новый лучший ансамбль — `val_loss=2.9752`, `test_loss=2.8355`, `test PPL=17.04`; немного лучше прежнего RetirBas 0.8 по всем метрикам (PPL −1.5%). Seed 45 — второй среди одиночных (`test=2.9819`). Скрипт: `experiments/seed_ensemble_115.py`, результаты: `experiments/seed_ensemble_115_retirbas115_result.json`, сохранённая модель: `saved_models/RetirBas-1.5/`, рабочие чекпоинты: `runs/seed_ensemble_115/`.
 * **Архитектурный вариант 1.1.5: RMSNorm + три MTP-головы** (`+1/+2/+3`, веса лосса `1.0/0.5/0.25`, 866 819 параметров): комбинированное изменение не улучшило результат — `val=3.2149`, `test=3.0348`, `PPL=20.80` против `3.1830 / 3.0319 / 20.74` у обычной 1.1.5. Скрипт: `experiments/arch_mtp_rmsnorm.py`, результат: `experiments/arch_mtp_rmsnorm_retirbas115_result.json`, чекпоинт: `runs/arch_mtp_rmsnorm/seed42/best.pt`. Нужны отдельные ablation RMSNorm-only и MTP-only.
-* **Дистилляция RMSNorm+MTP3 от ансамблей 0.8 и 1.5**: у них разные токенизаторы (266 и 265), поэтому два независимых KD-прогона. От 1.5: `val=3.1606`, `test=2.9964`, `PPL=20.01`. От 0.8 (после конвертации весов варианта в vocab266): **новая лучшая одиночная модель** — `val=3.12425`, `test=2.93880`, `PPL=18.893`, 867 587 параметров; лучше RetirBas 0.9, но хуже ансамблей. Скрипты: `experiments/distill_variant_mtp.py`, `experiments/convert_variant_vocab.py`; результаты: `experiments/distill_variant_mtp_teacher08_result.json`, `experiments/distill_variant_mtp_teacher15_result.json`; чекпоинты: `runs/distill_variant_mtp/teacher08/best.pt`, `teacher15/best.pt`. В `saved_models` пока не оформлено.
+* **Дистилляция RMSNorm+MTP3 от ансамблей 0.8 и 1.5**: у них разные токенизаторы (266 и 265), поэтому два независимых KD-прогона. От 1.5: `val=3.1606`, `test=2.9964`, `PPL=20.01`. От 0.8 (после конвертации весов варианта в vocab266): **новая лучшая одиночная модель** — `val=3.12425`, `test=2.93880`, `PPL=18.893`, 867 587 параметров; лучше RetirBas 0.9, но хуже ансамблей. Сохранено как **RetirBas 1.6**: `saved_models/RetirBas-1.6/`. Скрипты: `experiments/distill_variant_mtp.py`, `experiments/convert_variant_vocab.py`; результаты: `experiments/distill_variant_mtp_teacher08_result.json`, `experiments/distill_variant_mtp_teacher15_result.json`.
 
 ## Тесты
 
@@ -341,7 +345,7 @@ $env:PYTHONPATH = "$PWD\.deps;$PWD"
 python -m unittest discover -s tests -t . -v
 ```
 
-Покрыто (57 тестов, все проходят):
+Покрыто (59 тестов, все проходят):
 
 * форма/тип `logits`, форма `h` и conv-кэшей, веса-связывание `head.weight is emb.weight` и после шага AdamW, round-trip `state_dict`;
 * точное число параметров для нескольких конфигураций; начальный CE ≈ `ln(V)`; dropout не влияет в `eval()`;
@@ -357,6 +361,7 @@ python -m unittest discover -s tests -t . -v
 * отдельная программа `train_bpe.py`: `.txt` → `tokenizer.json` + `tokenized_ids.json` → обучение → `best.pt` + `metrics.json`, а затем `ecra generate` из этого checkpoint.
 * ECRA Studio: реальный HTTP-сервер на порту 0 → `GET /` содержит `studio.html`; `POST /api/jobs` с текстом → живой снимок → статус `done`; проверяются BPE-статистика, 6 шагов обучения, история и test-метрики, скачивание всех четырёх артефактов (включая `PK`-сигнатуру `best.pt`), генерация из checkpoint, `409` при второй активной задаче, отмена и запуск новой задачи после неё, auto `seq_len`, валидация параметров и ошибки API.
 * ECRA Studio, принудительное продолжение: `POST /api/jobs/<id>/continue` создаёт дочернюю задачу из `best.pt` с `warmup=0`, новым LR и отключённым early stopping (`force=true`); проверены 2 дополнительные эпохи, `parent_job_id`, сохранение и неизменность исходной задачи, артефакты/снимок, `400` на неверные параметры.
+* Вариант `RMSNorm + 3 MTP-головы`: форма логитов всех голов, эквивалентность main-головы и `forward`, существование 3 RMSNorm, tied-веса и round-trip через общий `load_model_from_checkpoint` с `arch_variant="mtp_rmsnorm"`.
 * Yttrium: автообнаружение single-моделей и ансамбля RetirBas 0.8, выбор по имени/номеру/алиасу (`0.8 a`), генерация single и ensemble с усреднением вероятностей, воспроизводимость по seed, CLI `list`, HTTP `GET /`, `/api/models`, `POST /api/generate` и ошибки валидации.
 
 ## Ограничения

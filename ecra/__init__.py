@@ -25,6 +25,7 @@ from .training import (
     load_model_from_checkpoint,
     train_ecra,
 )
+from .variants import ECRA_MTP_RMSNorm, RMSNorm
 
 __version__ = "0.1.0"
 
@@ -39,8 +40,10 @@ __all__ = [
     "ECRA",
     "ECRAConfig",
     "ECRAState",
+    "ECRA_MTP_RMSNorm",
     "ECRABlock",
     "EvalMetrics",
+    "RMSNorm",
     "TrainConfig",
     "TrainHistory",
     "evaluate",
