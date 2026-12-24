@@ -450,3 +450,37 @@ QA v1 и v2 — разные тесты, поэтому сравнивать и�
 `experiments/ungvar_qa_joint_retirbas20_result.json` и
 `experiments/ungvar_qa_joint_v2_result.json`; baseline 3.0 на v2 —
 `experiments/ungvar_qa_baseline_v2_retirbas30_result.json`.
+
+## Большая модель: 4 MTP-головы, d=384, 4 слоя, все датасеты
+
+Скрипт: `experiments/ungvar_qa_mtp4_all.py`. Модель обучается **с нуля**:
+`ECRA_MTP_RMSNorm`, **d=384, 4 слоя, 4 MTP-головы** (`+1,+2,+3,+4`, веса
+`1.0/0.5/0.25/0.125`), `dropout=0.15`, vocab798, **7 170 444 параметра**.
+
+Использованы все три тренировочных набора одновременно:
+
+- QA v1 train — 556 пар;
+- QA v2 train — 4664 пары;
+- raw non-QA — 934 окна RetirBas 2.0 (149 522 токена, исходный train-сплит).
+
+Каждый шаг: QA-батч (`qa_batch=32`) с answer-only multi-token loss по четырём
+головам + raw-батч (`raw_batch=8`) с обычным MTP loss по четырём головам;
+`loss = qa_mtp + raw_mtp`. Validation также считает QA v1/v2 (только main-голова)
+и raw loss; checkpoint выбирается по их сумме. Обучение — 12 эпох, 1968 шагов,
+около 7030 с CPU; best checkpoint — последняя эпоха, early stopping не сработал.
+
+| Модель | QA v1 test F1 / EM | QA v2 test F1 / EM | QA test NLL v1 / v2 | raw val / test loss |
+|---|---:|---:|---:|---:|
+| RetirBas 3.1 | 0.4655 / 0 | — | 1.02568 / — | 1.4987 / 1.5253 |
+| RetirBas 3.4 | — | **0.6756** / 0.0378 | — / 0.48858 | **1.3844 / 1.4108** |
+| **MTP4 d=384×4** | **0.6609 / 0.0455** | **0.7909 / 0.1649** | **0.66950 / 0.34269** | 1.8057 / 1.8864 |
+
+На QA v2 новая большая модель лучше: exact match **16.49%** (96 из 582) против
+3.78% у 3.4; на QA v1 она лучше 3.1 (F1 0.661 против 0.466). Но raw-качество ещё
+не дотягивает до 3.4: 12 эпох — недостаточно, val продолжал снижаться до конца
+(`raw val 1.8057`, `raw test 1.8864`). Это промежуточный чекпоинт для продолжения
+обучения, пока не сохранён в `saved_models` и не добавлен в Yttrium.
+
+Чекпоинт: `runs/ungvar_mtp4/all_v2/best.pt`; `results.json`,
+`predictions.jsonl`, `tokenizer.json` там же. Снимок результата:
+`experiments/ungvar_qa_mtp4_d384_all_result.json`.

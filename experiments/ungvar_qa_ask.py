@@ -12,6 +12,7 @@ from ecra.bpe import BPETokenizer
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CHECKPOINT = ROOT / "saved_models" / "RetirBas-3.0" / "best.pt"
 DEFAULT_DATASET = ROOT / "ungvar_qa" / "ungvar_qa_v1.jsonl"
+QA2_DATASET = ROOT / "ungvar_qa_v2" / "ungvar_qa_v2.jsonl"
 
 
 def main() -> int:
@@ -27,7 +28,8 @@ def main() -> int:
     context = args.context
     expected = None
     if args.id:
-        rows = [json.loads(line) for line in DEFAULT_DATASET.read_text(encoding="utf-8").splitlines() if line.strip()]
+        dataset = DEFAULT_DATASET if args.id.startswith("qa-") else QA2_DATASET if args.id.startswith("qa2-") else DEFAULT_DATASET
+        rows = [json.loads(line) for line in dataset.read_text(encoding="utf-8").splitlines() if line.strip()]
         record = next((row for row in rows if row["id"] == args.id), None)
         if record is None:
             parser.error(f"dataset id not found: {args.id}")

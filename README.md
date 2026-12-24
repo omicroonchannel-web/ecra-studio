@@ -25,7 +25,7 @@
 | `ecra/yttrium.py`, `yttrium.py` | **Yttrium** — отдельный inference-движок: выбор single-модели или seed-ансамбля, CLI и API |
 | `ecra/yttrium_web.py`, `yttrium.html` | локальный веб-интерфейс Yttrium с выпадающим выбором модели и параметров генерации |
 | `ecra/cli.py`, `ecra/__main__.py` | `python -m ecra train` / `python -m ecra generate` |
-| `tests/` | 62 unittest-теста, включая end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium, загрузку варианта, QA-маску/метрики и QA API |
+| `tests/` | 63 unittest-теста, включая end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium, загрузку варианта, QA-маску/метрики, QA API и выравнивание горизонтов MTP |
 
 ## Установка
 
@@ -367,6 +367,7 @@ EM 0.0378**, answer NLL `0.48087 / 0.48858`, raw val/test loss `1.38436 / 1.4107
 * **Ансамбль RetirBas 1.6 на 8 моделей** (seed 50 + 51–57, одна и та же инициализация и KD от 0.8): `val=3.123103`, `test=2.934955`, `PPL=18.821` — лишь на `0.0038` test loss лучше одиночной 1.6; прирост исчезает после 4–5 моделей из-за малого разнообразия. Скрипт: `experiments/seed_ensemble_16.py`, результаты: `experiments/seed_ensemble_16_result.json`, чекпоинты: `runs/seed_ensemble_16/`.
 * **8-модельный ансамбль RetirBas 1.6 с независимыми инициализациями** (hard seeds 42–49 → KD seeds 50–57): **новый лучший ансамбль** — `val=2.941524`, `test=2.787369`, `PPL=16.238`, лучше RetirBas 1.5 на `0.0482` test loss / −4.7% PPL; лучший сингл KD53 — `val=3.062559`, `test=2.885332`, PPL17.910. Скрипт: `experiments/seed_ensemble_16_independent.py`, результаты: `experiments/seed_ensemble_16_independent_result.json`, чекпоинты: `runs/seed_ensemble_16_independent/`. KD53 сохранён как **RetirBas 1.7** (`saved_models/RetirBas-1.7/`), сам 8-модельный ансамбль пока не оформлен.
 * **QA + не-QA (joint)**: `experiments/ungvar_qa_joint.py` на каждом шаге складывает answer-only QA loss и обычный LM loss на replay-окнах RetirBas 2.0. QA-only RetirBas 3.0 забыла raw-текст (`raw val/test 3.111/3.096`), а `joint_v1` (QA v1 + raw) восстановил его (`1.499/1.525`) при test F1 0.4655. Новый **`joint_v2_v1`** обучен на `ungvar_qa_v2` (5833 пары, 4664/587/582) + raw: **QA val F1 0.6774 / EM 0.0443, QA test F1 0.6756 / EM 0.0378**, test answer NLL 0.4886; raw val/test loss **1.3844/1.4108**. На том же QA v2 test RetirBas 3.0 (zero-shot) даёт F1 0.4306 / EM 0. 24 эпохи, 7008 шагов, 2324.7 с CPU. Сохранены как **RetirBas 3.1** (`joint_v1`) и **RetirBas 3.4** (`joint_v2_v1`), оба доступны в Yttrium. Подробности и таблица — в [experiments/README.md](experiments/README.md).
+* **MTP4 d=384×4, все датасеты**: `experiments/ungvar_qa_mtp4_all.py` обучает с нуля `ECRA_MTP_RMSNorm` на **4 MTP-головы**, `d=384`, 4 слоя, **7 170 444 параметра**, одновременно на QA v1 + QA v2 + raw replay. 12 эпох, 1968 шагов, ~7030 с CPU. На QA v2 test: **EM 0.1649 (96/582), F1 0.7909**, answer NLL 0.3427 (у 3.4 — 0.0378 / 0.6756 / 0.4886). На QA v1 test: F1 0.6609, EM 0.0455. Raw пока хуже (`val/test 1.8057/1.8864` против 1.3844/1.4108 у 3.4): 12 эпох недостаточно, val ещё снижался. Чекпоинт: `runs/ungvar_mtp4/all_v2/best.pt`; в `saved_models` пока не оформлен.
 * **Ungvar QA v1 — старт QA-модели**: `experiments/ungvar_qa_sft.py` делает генеративную QA-разметку `K:/Q:/A:` и считает loss только по токенам ответа. Zero-shot RetirBas 2.0: EM 0 / test F1 0.1305; SFT от 2.0: **val F1 0.4740, test F1 0.4618**, test answer NLL 2.75035 → 1.07352, но EM на test всё ещё 0 (модель путает имена/глаголы). SFT от 1.7 дал test F1 0.3610 (NLL в своей токенизации ниже — не сравнивать напрямую). Датасет: `ungvar_qa/ungvar_qa_v1.jsonl` (692 пары, 556/70/66), подробности и чекпоинты — в [experiments/README.md](experiments/README.md) и `runs/ungvar_qa/`. Лучший SFT-чекпоинт сохранён как **RetirBas 3.0** и доступен через Yttrium и `experiments/ungvar_qa_ask.py`.
 
 ## Тесты
@@ -383,7 +384,7 @@ $env:PYTHONPATH = "$PWD\.deps;$PWD"
 python -m unittest discover -s tests -t . -v
 ```
 
-Покрыто (62 теста, все проходят):
+Покрыто (63 теста, все проходят):
 
 * форма/тип `logits`, форма `h` и conv-кэшей, веса-связывание `head.weight is emb.weight` и после шага AdamW, round-trip `state_dict`;
 * точное число параметров для нескольких конфигураций; начальный CE ≈ `ln(V)`; dropout не влияет в `eval()`;
