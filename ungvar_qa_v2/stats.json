@@ -1,0 +1,41 @@
+{
+  "version": "ungvar_qa_v2",
+  "generated_on": "2026-12-24",
+  "seed": 20265466,
+  "records": 5833,
+  "contexts": 24,
+  "bytes_txt": 512000,
+  "characters_txt": 505908,
+  "target_bytes": 512000,
+  "kinds": {
+    "wh_object": 1295,
+    "time_when": 598,
+    "yes_no_transitive": 2484,
+    "where_located": 96,
+    "wh_subject": 597,
+    "quantity": 543,
+    "where_direction": 57,
+    "where_origin": 74,
+    "reading_comprehension": 72,
+    "smalltalk_v2": 10,
+    "possession_what": 7
+  },
+  "splits": {
+    "test": 582,
+    "train": 4664,
+    "validation": 587
+  },
+  "contexts_by_split": {
+    "validation": 2,
+    "test": 2,
+    "train": 20
+  },
+  "v1_question_overlap": 0,
+  "v1_context_overlap": 0,
+  "duplicate_questions": 0,
+  "unknown_word_types": [],
+  "new_question_types": [
+    "time_when"
+  ],
+  "notes": "New v2 generator; v1 question texts excluded; txt is exactly 512000 UTF-8 bytes (500 KiB)."
+}
