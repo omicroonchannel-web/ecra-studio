@@ -394,3 +394,16 @@ python experiments/ungvar_qa_sft.py --out runs/ungvar_qa/sft_v1 ^
 `predictions.jsonl`. Снимки результатов — `experiments/ungvar_qa_*_result.json`.
 Это только старт: EM=0 на test означает, что для надёжной QA нужен следующий шаг
 (подбор checkpoint по generation F1, больше данных/ёмкости или retrieval/copy-механизм).
+
+Быстрый запуск лучшего QA-checkpoint (`sft_v1`, на базе RetirBas 2.0):
+
+```powershell
+python experiments/ungvar_qa_ask.py --id qa-0004
+python experiments/ungvar_qa_ask.py "Naenu - utts?"
+python experiments/ungvar_qa_ask.py --context "Ta curet lĺa tapkret lumiol." "Lĺa rjers ta curet lumiol?"
+```
+
+Без `--context` задаётся вопрос `Q: ...\nA: `; с `--context` добавляется строка
+`K: ...`. Ответ берётся до первого переноса строки (greedy decoding). Это именно
+экспериментальный QA-checkpoint в `runs/`; в `saved_models/` и списке Yttrium его
+пока нет.
