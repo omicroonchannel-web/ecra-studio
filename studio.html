@@ -85,6 +85,11 @@ h3{font-size:13px;margin:0;color:var(--text);font-weight:650}
 .file-ico{font-family:var(--mono);font-size:9px;font-weight:800;color:#052016;background:var(--accent);border-radius:6px;padding:6px 7px;flex:none}
 .file-meta{display:flex;flex-direction:column;min-width:0;flex:1;font-size:11px;color:var(--muted)}
 .file-meta strong{font-size:12.5px;color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-list{display:flex;flex-direction:column;gap:5px;margin-top:8px;max-height:190px;overflow:auto}
+.file-item{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px;border:1px solid var(--line-soft);border-radius:8px;background:rgba(7,14,27,.42)}
+.file-item-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:10.5px;color:var(--text)}
+.file-item-size{flex:none;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.file-item .icon-btn{flex:none;width:25px;height:25px;padding:0;font-size:14px;line-height:1}
 .icon-btn{border:1px solid var(--line);background:rgba(10,18,34,.7);color:var(--muted);border-radius:8px;width:28px;height:28px;min-width:28px;cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center;padding:0}
 .icon-btn:hover{color:var(--text);border-color:var(--blue)}
 
@@ -314,21 +319,22 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
     <section class="card upload-card">
       <div class="card-kicker">шаг 1</div>
       <h2>Корпус</h2>
-      <p class="hint">Любой текстовый файл. BPE-словарь, id и модель обучаются на нём с нуля.</p>
-      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Загрузить текстовый файл">
-        <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+      <p class="hint">Один или несколько текстовых файлов. BPE-словарь, id и модель обучаются на объединённом тексте с нуля.</p>
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Загрузить один или несколько текстовых файлов">
+        <input type="file" id="fileInput" accept=".txt,text/plain" multiple hidden>
         <div class="drop-icon">⇪</div>
-        <div class="drop-title">Перетащите .txt сюда</div>
-        <div class="drop-sub">или нажмите, чтобы выбрать файл</div>
+        <div class="drop-title">Перетащите один или несколько .txt сюда</div>
+        <div class="drop-sub">или нажмите, чтобы выбрать файлы</div>
         <div class="drop-limit" id="uploadLimit">до 25 МБ</div>
       </div>
       <div id="fileBadge" class="file-badge hidden">
         <span class="file-ico">TXT</span>
         <span class="file-meta"><strong id="fileName">—</strong><span id="fileInfo">—</span></span>
-        <button type="button" class="icon-btn" id="clearFile" title="Убрать файл" aria-label="Убрать файл">×</button>
+        <button type="button" class="icon-btn" id="clearFile" title="Убрать все файлы" aria-label="Убрать все файлы">×</button>
       </div>
+      <div id="fileList" class="file-list hidden"></div>
       <label class="field full">
-        <span>Кодировка файла</span>
+        <span>Кодировка всех выбранных файлов</span>
         <select id="encoding">
           <option value="utf-8">UTF-8</option>
           <option value="cp1251">Windows-1251</option>
@@ -580,7 +586,7 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
   };
 
   const state = {
-    file: null,
+    files: [],
     jobId: null,
     job: null,
     pollTimer: null,
@@ -680,34 +686,111 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
     const active = (state.job && ACTIVE.has(state.job.status)) ||
       state.continuing ||
       (state.jobId && (!state.job || state.job.id !== state.jobId));
-    $('startBtn').disabled = !state.file || state.busy || !!active || !state.serverOnline;
-    $('startBtn').textContent = state.busy ? 'Загрузка файла…' : '▶ Токенизировать и обучить';
+    $('startBtn').disabled = !state.files.length || state.busy || !!active || !state.serverOnline;
+    $('startBtn').textContent = state.busy ? 'Объединение и загрузка…' : '▶ Токенизировать и обучить';
   }
-  function setFile(file) {
-    hideFormError();
-    if (!file) return;
-    if (file.size === 0) {
-      showFormError('Файл пуст. Выберите текстовый файл с данными.');
+  function totalFileSize(files) {
+    return (files || []).reduce((sum, file) => sum + Number(file.size || 0), 0);
+  }
+  function fileCountLabel(count) {
+    const tail = count % 10;
+    const teens = count % 100;
+    if (tail === 1 && teens !== 11) return count + ' файл';
+    if (tail >= 2 && tail <= 4 && (teens < 12 || teens > 14)) return count + ' файла';
+    return count + ' файлов';
+  }
+  function combinedFilename(files) {
+    if (!files.length) return 'corpus.txt';
+    if (files.length === 1) return files[0].name;
+    const all = files.map((file) => file.name).join(' + ');
+    if (all.length <= 120) return all;
+    return files[0].name.slice(0, 80) + ' + ещё ' + (files.length - 1);
+  }
+  function renderFiles() {
+    const files = state.files;
+    const badge = $('fileBadge');
+    const list = $('fileList');
+    const zone = $('dropzone');
+    list.replaceChildren();
+    if (!files.length) {
+      badge.classList.add('hidden');
+      list.classList.add('hidden');
+      zone.classList.remove('has-file');
+      updateStartButton();
       return;
     }
-    if (file.size > state.maxUploadBytes) {
-      showFormError('Файл больше лимита ' + fmtBytes(state.maxUploadBytes) + '. Выберите файл поменьше.');
-      return;
+    badge.classList.remove('hidden');
+    zone.classList.add('has-file');
+    if (files.length === 1) {
+      $('fileName').textContent = files[0].name;
+      $('fileInfo').textContent = fmtBytes(files[0].size) + ' · ' + (files[0].type || 'text/plain');
+    } else {
+      $('fileName').textContent = fileCountLabel(files.length);
+      $('fileInfo').textContent = fmtBytes(totalFileSize(files)) + ' суммарно · порядок сохранён';
     }
-    state.file = file;
-    $('fileName').textContent = file.name;
-    $('fileInfo').textContent = fmtBytes(file.size) + ' · ' + (file.type || 'text/plain');
-    $('fileBadge').classList.remove('hidden');
-    $('dropzone').classList.add('has-file');
+    const showList = files.length > 1;
+    list.classList.toggle('hidden', !showList);
+    if (showList) {
+      files.forEach((file, index) => {
+        const row = document.createElement('div');
+        row.className = 'file-item';
+        const name = document.createElement('span');
+        name.className = 'file-item-name';
+        name.textContent = file.name;
+        name.title = file.name;
+        const size = document.createElement('span');
+        size.className = 'file-item-size';
+        size.textContent = fmtBytes(file.size);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'icon-btn';
+        remove.textContent = '×';
+        remove.title = 'Убрать ' + file.name;
+        remove.setAttribute('aria-label', 'Убрать ' + file.name);
+        remove.addEventListener('click', () => removeFile(index));
+        row.append(name, size, remove);
+        list.append(row);
+      });
+    }
     updateStartButton();
+  }
+  function addFiles(incoming) {
+    hideFormError();
+    const candidates = Array.from(incoming || []);
+    if (!candidates.length) return;
+    let accepted = state.files.slice();
+    let total = totalFileSize(accepted);
+    let message = '';
+    for (const file of candidates) {
+      if (!file) continue;
+      if (file.size === 0) {
+        message = 'Файл «' + file.name + '» пуст и пропущен.';
+        continue;
+      }
+      const duplicate = accepted.some((f) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified);
+      if (duplicate) continue;
+      if (total + file.size > state.maxUploadBytes) {
+        message = 'Суммарный размер превышает лимит ' + fmtBytes(state.maxUploadBytes) + '. Файл «' + file.name + '» не добавлен.';
+        continue;
+      }
+      accepted.push(file);
+      total += file.size;
+    }
+    if (!accepted.length) message = 'Не выбрано ни одного подходящего файла.';
+    state.files = accepted;
+    renderFiles();
+    if (message) showFormError(message);
+  }
+  function removeFile(index) {
+    state.files.splice(index, 1);
+    renderFiles();
+    hideFormError();
   }
   function clearFile() {
-    state.file = null;
+    state.files = [];
     $('fileInput').value = '';
-    $('fileBadge').classList.add('hidden');
-    $('dropzone').classList.remove('has-file');
+    renderFiles();
     hideFormError();
-    updateStartButton();
   }
   function applyPreset(name) {
     const preset = PRESETS[name];
@@ -725,26 +808,51 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
     $('ruleStage1').textContent = 'min_freq ' + ($('stage1MinFreq').value || '—') + ' · min_len ' + ($('stage1MinLen').value || '—');
     $('ruleStage2').textContent = 'min_freq ' + ($('stage2MinFreq').value || '—') + ' · min_len ' + ($('stage2MinLen').value || '—');
   }
-  function buildQuery() {
+  function buildQuery(filename, encoding) {
     const params = new URLSearchParams();
-    params.set('filename', state.file ? state.file.name : 'corpus.txt');
-    params.set('encoding', $('encoding').value);
+    params.set('filename', filename || 'corpus.txt');
+    params.set('encoding', encoding || 'utf-8');
     Object.keys(FIELD_MAP).forEach((id) => {
       const el = $(id);
       if (el) params.set(FIELD_MAP[id], String(el.value).trim());
     });
     return params;
   }
+  async function readCombinedCorpus(files, encoding) {
+    const decoderLabel = encoding === 'cp1251' ? 'windows-1251' : encoding;
+    let decoder;
+    try {
+      decoder = new TextDecoder(decoderLabel, {fatal: true});
+    } catch (err) {
+      throw new Error('Кодировка ' + encoding + ' не поддерживается браузером.');
+    }
+    const parts = [];
+    for (const file of files) {
+      let text;
+      try {
+        text = decoder.decode(await file.arrayBuffer());
+      } catch (err) {
+        throw new Error('Не удалось декодировать «' + file.name + '» как ' + encoding + '.');
+      }
+      parts.push(text);
+    }
+    return parts.join('\n\n');
+  }
   async function submitJob() {
-    if (!state.file || state.busy) return;
+    if (!state.files.length || state.busy) return;
     hideFormError();
     state.busy = true;
     updateStartButton();
     try {
-      const response = await fetch('/api/jobs?' + buildQuery().toString(), {
+      const corpus = await readCombinedCorpus(state.files, $('encoding').value);
+      const body = new Blob([corpus], {type: 'text/plain'});
+      if (body.size > state.maxUploadBytes) {
+        throw new Error('Объединённый текст больше лимита ' + fmtBytes(state.maxUploadBytes) + '. Уберите часть файлов.');
+      }
+      const response = await fetch('/api/jobs?' + buildQuery(combinedFilename(state.files), 'utf-8').toString(), {
         method: 'POST',
         headers: {'Content-Type': 'application/octet-stream'},
-        body: state.file
+        body: body
       });
       let data = {};
       try { data = await response.json(); } catch (err) { data = {}; }
@@ -1334,7 +1442,7 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
       }
     });
     fileInput.addEventListener('change', () => {
-      if (fileInput.files && fileInput.files.length) setFile(fileInput.files[0]);
+      if (fileInput.files && fileInput.files.length) addFiles(fileInput.files);
       fileInput.value = '';
     });
     ['dragenter', 'dragover'].forEach((name) => dropzone.addEventListener(name, (event) => {
@@ -1348,7 +1456,7 @@ footer{max-width:1340px;margin:0 auto;padding:0 24px 26px;color:#5f7698;font-siz
     dropzone.addEventListener('drop', (event) => {
       event.preventDefault();
       dropzone.classList.remove('dragover');
-      if (event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length) setFile(event.dataTransfer.files[0]);
+      if (event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length) addFiles(event.dataTransfer.files);
     });
     document.addEventListener('dragover', (event) => { if (event.dataTransfer && Array.from(event.dataTransfer.types || []).includes('Files')) event.preventDefault(); });
     document.addEventListener('drop', (event) => { if (event.dataTransfer && Array.from(event.dataTransfer.types || []).includes('Files')) event.preventDefault(); });

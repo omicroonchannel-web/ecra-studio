@@ -113,6 +113,9 @@ class StudioServerTests(unittest.TestCase):
         self.assertIn("ECRA Studio", html)
         self.assertIn('id="dropzone"', html)
         self.assertIn('id="lossChart"', html)
+        self.assertIn('id="fileInput"', html)
+        self.assertIn('id="fileList"', html)
+        self.assertRegex(html, r'<input[^>]*id="fileInput"[^>]*multiple')
         self.assertIn("text/html", headers.get("Content-Type", ""))
 
         status, health, _ = http_json("GET", self.base + "/api/health")
