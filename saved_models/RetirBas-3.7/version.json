@@ -1,0 +1,171 @@
+{
+  "name": "RetirBas 3.7",
+  "slug": "RetirBas-3.7",
+  "saved_at": "2026-12-24T23:52:21+05:00",
+  "task": "qa",
+  "description": "4 MTP heads, d=384, 4 layers; QA v1+v2 + raw; QA v2 test F1 0.854 / EM 0.373",
+  "training_origin": "from scratch; RetirBas 2.0 tokenizer (vocab 798)",
+  "parameter_count": 7170444,
+  "model_config": {
+    "vocab_size": 798,
+    "d": 384,
+    "n_layers": 4,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "arch_variant": "mtp_rmsnorm",
+  "mtp_n_heads": 4,
+  "mtp_loss_weights": [
+    1.0,
+    0.5,
+    0.25,
+    0.125
+  ],
+  "parameter_counts": {
+    "total": 7170444
+  },
+  "qa_datasets": [
+    "ungvar_qa/ungvar_qa_v1.jsonl",
+    "ungvar_qa_v2/ungvar_qa_v2.jsonl"
+  ],
+  "raw_corpus": {
+    "tokenized_ids": "saved_models/RetirBas-2.0/tokenized_ids.json",
+    "windows": {
+      "train": 934,
+      "validation": 116,
+      "test": 116
+    }
+  },
+  "qa": {
+    "format": "K: <context>\\nQ: <question>\\nA: <answer>\\n",
+    "answer_only_loss": true,
+    "validation": {
+      "loss": 0.22932142533721328,
+      "exact_match": 0.3679727427597956,
+      "token_f1": 0.8585845679968338
+    },
+    "test": {
+      "loss": 0.23463232002708637,
+      "exact_match": 0.37285223367697595,
+      "token_f1": 0.8544146098269809
+    },
+    "qa_v1": {
+      "validation": {
+        "loss": 0.34787311698451184,
+        "exact_match": 0.2571428571428571,
+        "token_f1": 0.8078648732220162
+      },
+      "test": {
+        "loss": 0.5751057741233365,
+        "exact_match": 0.12121212121212122,
+        "token_f1": 0.7153253312344222
+      }
+    },
+    "raw": {
+      "val_loss": 1.6502912253618822,
+      "test_loss": 1.7056044434322923
+    }
+  },
+  "training": {
+    "method": "from scratch: answer-only multi-token QA loss (v1+v2) + 4-head MTP raw replay",
+    "best_val_loss": 0.22932142533721328,
+    "val": {
+      "loss": 0.22932142533721328,
+      "perplexity": 1.257746245556353,
+      "bits_per_token": 0.3308408831035863,
+      "tokens": 7670
+    },
+    "test": {
+      "loss": 0.23463232002708637,
+      "perplexity": 1.2644437726011868,
+      "bits_per_token": 0.3385028845353497,
+      "tokens": 7539
+    },
+    "qa_v1_val": {
+      "loss": 0.34787311698451184,
+      "perplexity": 1.4160525653212364,
+      "bits_per_token": 0.5018748207321415,
+      "tokens": 792
+    },
+    "qa_v1_test": {
+      "loss": 0.5751057741233365,
+      "perplexity": 1.7773185112793428,
+      "bits_per_token": 0.8297022483143459,
+      "tokens": 811
+    },
+    "raw_val": {
+      "loss": 1.6502912253618822,
+      "perplexity": 5.208496452593506,
+      "bits_per_token": 2.3808669668521585,
+      "tokens": 14732
+    },
+    "raw_test": {
+      "loss": 1.7056044434322923,
+      "perplexity": 5.504711948819813,
+      "bits_per_token": 2.460667072257949,
+      "tokens": 14732
+    },
+    "total_epochs": 20,
+    "total_steps": 3280,
+    "training_seconds": 12458.347476243973,
+    "stopped_early": false,
+    "stages": {
+      "stage1": {
+        "epochs": 12,
+        "steps": 1968,
+        "seconds": 7030.409751415253,
+        "best_epoch": 12,
+        "best_step": 1968
+      },
+      "stage2": {
+        "epochs": 8,
+        "steps": 1312,
+        "seconds": 5427.93772482872,
+        "best_epoch": 8,
+        "best_step": 1312
+      }
+    }
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 29950057,
+      "sha256": "2542b42dc065a875aa7b3e231cf4480a3f1e40ab20055221ce8963c96dad9d00"
+    },
+    "metrics.json": {
+      "bytes": 26451,
+      "sha256": "ff0ac6f0cf31063408316a07136c4a7e77b05bb5a73ce85a938b2be7d5796059"
+    },
+    "predictions.jsonl": {
+      "bytes": 430843,
+      "sha256": "fc4781b0a569927cae33f8c99a6e4629398f65f89165d0afed7c91e52710e481"
+    },
+    "README.md": {
+      "bytes": 2797,
+      "sha256": "e121740d17177735605c12f794776624e8af8c36e3744b70b1ec3c295c58e87f"
+    },
+    "stage1_result.json": {
+      "bytes": 22302,
+      "sha256": "264ea139c97d7c93a6b3faa67a03e1d0b94eb96bda1a5d317625619014e9be87"
+    },
+    "tokenizer.json": {
+      "bytes": 45259,
+      "sha256": "993fa89edb63cdca03a34c6e64cfdb555763aa69212fefb1ca81f2f5998bf160"
+    },
+    "training_result.json": {
+      "bytes": 18900,
+      "sha256": "5551a19d94d71c22d48defccd31ada95ac6adc7edcc50803878122f6e841b9fa"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-3.7/best.pt')"
+}

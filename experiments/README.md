@@ -493,3 +493,6 @@ Raw val/test `1.6503 / 1.7056` — лучше, но всё ещё хуже Retir
 `predictions.jsonl`, `tokenizer.json` в обоих каталогах. Снимки результатов:
 `experiments/ungvar_qa_mtp4_d384_all_result.json` и
 `experiments/ungvar_qa_mtp4_d384_cont1_result.json`.
+Лучший чекпоинт сохранён как **RetirBas 3.7**: `saved_models/RetirBas-3.7/`
+(`best.pt`, `tokenizer.json`, `version.json`, `metrics.json`, README) и
+`saved_models/RetirBas-3.7.zip`; он доступен в Yttrium в QA-режиме.
