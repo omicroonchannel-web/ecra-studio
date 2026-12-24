@@ -54,11 +54,12 @@ class YttriumDiscoveryTests(unittest.TestCase):
         self.assertEqual(singleton.parameter_count, 60099)
         self.assertAlmostEqual(singleton.val_loss, 3.3477957589285716, places=7)
 
-        qa = resolve_model("3.0", MODELS_DIR)
-        self.assertEqual(qa.name, "RetirBas 3.0")
-        self.assertEqual(qa.kind, "single")
-        self.assertEqual(qa.task, "qa")
-        self.assertEqual(qa.parameter_count, 267078)
+        for version in ("3.0", "3.1", "3.4"):
+            qa = resolve_model(version, MODELS_DIR)
+            self.assertEqual(qa.name, "RetirBas " + version)
+            self.assertEqual(qa.kind, "single")
+            self.assertEqual(qa.task, "qa")
+            self.assertEqual(qa.parameter_count, 267078)
 
     def test_resolve_accepts_names_aliases_and_numbers(self):
         self.assertEqual(resolve_model("0.8", MODELS_DIR).name, "RetirBas 0.8")
@@ -164,6 +165,8 @@ class YttriumWebTests(unittest.TestCase):
         self.assertIn("RetirBas 0.8", names)
         self.assertIn("RetirBas 0.6", names)
         self.assertIn("RetirBas 3.0", names)
+        self.assertIn("RetirBas 3.1", names)
+        self.assertIn("RetirBas 3.4", names)
         ensemble = next(m for m in payload["models"] if m["name"] == "RetirBas 0.8")
         self.assertEqual(ensemble["kind"], "ensemble")
         self.assertEqual(ensemble["n_members"], 5)
@@ -206,7 +209,7 @@ class YttriumWebTests(unittest.TestCase):
         status, result = http_json(
             "POST",
             self.base + "/api/qa",
-            {"model": "RetirBas 3.0", "question": "Naenu - utts?"},
+            {"model": "RetirBas 3.4", "question": "Naenu - utts?"},
         )
         self.assertEqual(status, 200, msg=result)
         self.assertEqual(result["task"], "qa")
@@ -215,7 +218,7 @@ class YttriumWebTests(unittest.TestCase):
         self.assertNotIn("\n", result["answer"].strip())
 
         status, error = http_json(
-            "POST", self.base + "/api/qa", {"model": "RetirBas 3.0", "question": ""}
+            "POST", self.base + "/api/qa", {"model": "RetirBas 3.4", "question": ""}
         )
         self.assertEqual(status, 400)
         self.assertIn("error", error)

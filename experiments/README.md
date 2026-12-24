@@ -431,7 +431,8 @@ raw val/test = `3.1109 / 3.0957` против `1.4494 / 1.4691` у RetirBas 2.0.
 | **`joint_v2_v1` (QA v2 + raw)** | **QA v2** | **0.6774** | **0.0443** | **0.6756** | **0.0378** | **0.48087 / 0.48858** | **1.38436 / 1.41076** |
 
 `joint_v1`: 73 эпохи (early stop), best step 2275 (эпоха 65), 1002.7 с CPU.
-Он восстановил raw-качество почти до 2.0 при том же QA F1.
+Он восстановил raw-качество почти до 2.0 при том же QA F1. Сохранён как
+**RetirBas 3.1**: `saved_models/RetirBas-3.1/`.
 
 `joint_v2_v1`: старт из `joint_v1`; QA-датасет —
 `ungvar_qa_v2/ungvar_qa_v2.jsonl` (5833 пар, 4664/587/582), 24 эпохи, 7008 шагов,
@@ -440,8 +441,9 @@ best step 7000, 2324.7 с CPU. Отчёт по v2: `ungvar_qa_v2/README.md`.
 test F1 0.6756 против 0.4306 у RetirBas 3.0 (+0.245), exact match
 3.78% (22 из 582) против 0; raw test loss 1.4108 даже лучше 2.0 (1.4691).
 QA v1 и v2 — разные тесты, поэтому сравнивать их F1 между собой нельзя.
-Это кандидат на новую сохранённую QA-версию; пока лежит в
-`runs/ungvar_qa/joint_v2_v1/best.pt` и в `saved_models/` не оформлен.
+Сохранён как **RetirBas 3.4**: `saved_models/RetirBas-3.4/` и
+`saved_models/RetirBas-3.4.zip`. Исходный рабочий checkpoint остаётся в
+`runs/ungvar_qa/joint_v2_v1/best.pt`.
 
 Артефакты: `runs/ungvar_qa/joint_v1/`, `runs/ungvar_qa/joint_v2_v1/`
 (`best.pt`, `tokenizer.json`, `results.json`, `predictions.jsonl`); снимки —
