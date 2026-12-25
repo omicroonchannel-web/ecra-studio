@@ -496,3 +496,35 @@ Raw val/test `1.6503 / 1.7056` — лучше, но всё ещё хуже Retir
 Лучший чекпоинт сохранён как **RetirBas 3.7**: `saved_models/RetirBas-3.7/`
 (`best.pt`, `tokenizer.json`, `version.json`, `metrics.json`, README) и
 `saved_models/RetirBas-3.7.zip`; он доступен в Yttrium в QA-режиме.
+
+## MTP5 d=144×3 на всех датасетах (QA v1 + v2 + v3 detailed + raw)
+
+Скрипт: `experiments/ungvar_qa_mtp5_all.py`. Модель с нуля:
+`ECRA_MTP_RMSNorm`, **5 MTP-голов** (`+1..+5`, веса
+`1 / 0.5 / 0.25 / 0.125 / 0.0625`), **d=144, 3 слоя**, `dropout=0.15`,
+`seq_len=192`, vocab798, **1 209 753 параметра**.
+
+Тренировка использовала сразу все доступные QA-датасеты:
+
+- QA v1 train — 556;
+- QA v2 train — 4664;
+- **QA v3 detailed train — 1002** (новый датасет; 125 validation / 127 test,
+  средние ответы 166 символов, max input 174 токена);
+- raw replay — 934 окна RetirBas 2.0.
+
+Каждый шаг: 32 QA-примера (answer-only multi-token loss по 5 головам) +
+8 raw-окон (5-head MTP loss). 16 эпох, 3120 шагов, **6623.5 с CPU**
+(~110 минут), best — последняя эпоха, early stopping не сработал. Val ещё
+снижался, так что это пока не сошедшийся чекпоинт.
+
+| Сплит | QA v1 F1 / EM | QA v2 F1 / EM | QA v3 detailed F1 / EM | answer NLL v1 / v2 / v3 |
+|---|---:|---:|---:|---:|
+| Validation | 0.4596 / 0 | 0.4946 / 0 | 0.4875 / 0 | 0.83962 / 0.73533 / 0.74049 |
+| Test | 0.4426 / 0 | 0.4996 / 0.0017 | 0.4718 / 0 | 1.02812 / 0.74840 / 0.76639 |
+
+Raw val/test loss — `2.2734 / 2.3653`. Итог: при этом размере и 16 эпохах
+5-головная модель заметно слабее RetirBas 3.4 и 3.7 по всем QA-датасетам
+(даже на v3 detailed F1 0.472 без точных ответов). Она недообучена: val
+продолжал падать до последней эпохи. Чекпоинт —
+`runs/ungvar_mtp5/all_v1/best.pt`; в `saved_models` пока не сохранён.
+Снимок результата — `experiments/ungvar_qa_mtp5_all_result.json`.

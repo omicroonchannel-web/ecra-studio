@@ -1,0 +1,39 @@
+{
+  "version": "ungvar_qa_v3_detailed",
+  "generated_on": "2026-12-24",
+  "seed": 20270225,
+  "records": 1254,
+  "contexts": 308,
+  "bytes_txt": 512000,
+  "characters_txt": 499389,
+  "target_bytes": 512000,
+  "kinds": {
+    "detailed_yesno": 245,
+    "detailed_quantity": 256,
+    "detailed_action": 262,
+    "detailed_where": 237,
+    "detailed_possession": 254
+  },
+  "splits": {
+    "train": 1002,
+    "test": 127,
+    "validation": 125
+  },
+  "contexts_by_split": {
+    "validation": 30,
+    "test": 31,
+    "train": 247
+  },
+  "avg_answer_chars": 166.2,
+  "min_answer_chars": 102,
+  "max_answer_chars": 218,
+  "answer_sentence_counts": {
+    "3": 245,
+    "4": 1009
+  },
+  "duplicate_questions": 0,
+  "overlap_v1_v2_questions": 0,
+  "overlap_v1_v2_contexts": 0,
+  "unknown_word_types": [],
+  "notes": "Every answer is multi-sentence; each context is a 4-fact profile with a unique decorated subject. txt = 512000 bytes = 500 KiB."
+}
