@@ -1,0 +1,37 @@
+{
+  "version": "ungvar_qa_v4_simple_128kb",
+  "generated_on": "2026-12-25",
+  "seed": 20266376,
+  "records": 1686,
+  "bytes_txt": 131072,
+  "characters_txt": 130125,
+  "target_bytes": 131072,
+  "kinds": {
+    "simple_yesno_you": 232,
+    "intro": 13,
+    "simple_yesno_youpl_past": 215,
+    "simple_yesno_youpl": 226,
+    "simple_yesno_you_past": 231,
+    "simple_yesno_youpl_future": 222,
+    "simple_poss_yesno": 75,
+    "simple_yesno_you_future": 225,
+    "simple_wh_object": 84,
+    "simple_quantity": 14,
+    "how_are_you": 16,
+    "preference": 26,
+    "simple_where_yesno": 51,
+    "simple_when": 26,
+    "greeting": 16,
+    "courtesy": 10,
+    "simple_wh_where": 4
+  },
+  "splits": {
+    "train": 1346,
+    "test": 156,
+    "validation": 184
+  },
+  "curated_records": 81,
+  "questions_ending_with_question_mark": 1663,
+  "unknown_word_types": [],
+  "notes": "Simple conversational QA: curated greetings/courtesy/smalltalk + second-person yes/no and wh questions. txt = 131072 bytes = 128 KiB."
+}

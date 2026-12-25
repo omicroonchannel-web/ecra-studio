@@ -547,3 +547,38 @@ Raw val/test loss — `2.19017 / 2.26428`. По сравнению с `all_v1` �
 
 Лучший чекпоинт: `runs/ungvar_mtp5/all_v1_cont3/best.pt`; снимок результата —
 `experiments/ungvar_qa_mtp5_cont3_result.json`. В `saved_models` не сохранён.
+
+## MTP3 d=128×2 на QA v1–v4 и raw (новый датасет v4 simple)
+
+Скрипт: `experiments/ungvar_qa_mtp3_all.py`. Модель с нуля:
+`ECRA_MTP_RMSNorm`, **3 MTP-головы** (`+1..+3`, веса `1 / 0.5 / 0.25`),
+**d=128, 2 слоя**, `dropout=0.15`, `seq_len=192`, vocab798,
+**641 926 параметров**.
+
+Использованы все четыре доступных QA-датасета и raw:
+
+- QA v1 train — 556;
+- QA v2 train — 4664;
+- QA v3 detailed train — 1002;
+- **QA v4 simple train — 1346** (новый; 184 validation / 156 test, короткие
+  разговорные ответы, без контекста);
+- raw replay — 934 окна RetirBas 2.0.
+
+Итого **7568 QA-пар в train**. Каждый шаг: QA-батч 32 с answer-only loss по
+трём головам + raw-батч 8 с 3-head MTP loss. Обучение — 16 эпох, 3792 шага,
+**6547 с CPU** (~109 минут). Best — последняя эпоха, early stopping не
+сработал; val всё ещё снижался.
+
+| Сплит | QA v1 F1 / EM | QA v2 F1 / EM | QA v3 detailed F1 / EM | QA v4 simple F1 / EM |
+|---|---:|---:|---:|---:|
+| Validation | 0.4698 / 0 | 0.4616 / 0.0017 | 0.4699 / 0 | 0.4764 / 0.0109 |
+| Test | 0.4023 / 0 | 0.4740 / 0.0034 | 0.4490 / 0 | 0.5149 / 0.0128 |
+
+QA test answer NLL v1/v2/v3/v4: `1.00643 / 0.74257 / 0.78419 / 0.60001`.
+Raw val/test loss — `2.22259 / 2.31178`.
+
+Модель недообучена и уступает RetirBas 3.4/3.7 по всем сопоставимым QA-метрикам.
+На новом v4 simple test F1 0.5149, EM 1.28% (2 из 156).
+Чекпоинт — `runs/ungvar_mtp3/all_v1/best.pt`; снимок результата —
+`experiments/ungvar_qa_mtp3_all_result.json`. В `saved_models` не сохранён.
+Датасет v4: `ungvar_qa_v4_simple/`.
