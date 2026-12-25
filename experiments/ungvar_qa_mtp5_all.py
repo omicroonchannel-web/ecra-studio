@@ -30,7 +30,7 @@ from typing import Any, Sequence
 import torch
 import torch.nn.functional as F
 
-from ecra import evaluate, learning_rate_at_step, make_windows, split_contiguous
+from ecra import evaluate, learning_rate_at_step, load_model_from_checkpoint, make_windows, split_contiguous
 from ecra.data import pad_batch
 from ecra.variants import ECRA_MTP_RMSNorm
 from experiments.arch_mtp_rmsnorm import mtp_loss
@@ -50,6 +50,7 @@ SEQ_LEN = 192
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--init", type=Path, default=None, help="optional checkpoint for a continuation run")
     parser.add_argument("--epochs", type=int, default=16)
     parser.add_argument("--qa-batch-size", type=int, default=32)
     parser.add_argument("--raw-batch-size", type=int, default=8)
@@ -102,14 +103,22 @@ def main() -> int:
     raw_val = make_windows(raw_val_ids, 128)
     raw_test = make_windows(raw_test_ids, 128)
 
-    model = ECRA_MTP_RMSNorm(
-        vocab_size=len(tokenizer.vocab),
-        d=args.d,
-        n_layers=args.layers,
-        dropout=args.dropout,
-        seq_len=SEQ_LEN,
-        mtp_heads=args.heads,
-    )
+    if args.init is not None:
+        model, init_checkpoint = load_model_from_checkpoint(args.init, map_location="cpu")
+        if (model.config.d != args.d or model.config.n_layers != args.layers
+                or model.config.vocab_size != len(tokenizer.vocab)
+                or model.config.seq_len != SEQ_LEN or getattr(model, "n_heads", None) != args.heads):
+            raise ValueError("--init checkpoint architecture does not match requested d/layers/seq/vocab/heads")
+        print(f"initialized for continuation from {args.init}", flush=True)
+    else:
+        model = ECRA_MTP_RMSNorm(
+            vocab_size=len(tokenizer.vocab),
+            d=args.d,
+            n_layers=args.layers,
+            dropout=args.dropout,
+            seq_len=SEQ_LEN,
+            mtp_heads=args.heads,
+        )
     print(
         f"model d={args.d} layers={args.layers} heads={args.heads} dropout={args.dropout} params={model.num_parameters()}; "
         f"QA train={len(qa_train)} (v1={len(splits['qa_v1']['train'])}, v2={len(splits['qa_v2']['train'])}, "
@@ -131,6 +140,7 @@ def main() -> int:
             "parameters": model.num_parameters(),
             "max_qa_tokens": max_len, "max_prompt_tokens": max_prompt, "max_answer_tokens": max_answer,
             "training_config": config_dict,
+            "init_checkpoint": (str(args.init) if args.init is not None else None),
         },
     )
 
@@ -226,6 +236,14 @@ def main() -> int:
         f"sel={initial_eval['selection_loss']:.4f}",
         flush=True,
     )
+    if args.init is not None:
+        best_selection = initial_eval["selection_loss"]
+        best_step = 0
+        best_epoch = 0
+        best_eval = initial_eval
+        best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
+        import shutil
+        shutil.copyfile(args.init, out / "best.pt")
 
     for epoch in range(args.epochs):
         epochs_run = epoch + 1
