@@ -14,7 +14,9 @@ Data (all available task datasets):
     * QA v2 train (4664 pairs, short answers, optional contexts)
     * QA v3 detailed train (1002 pairs, a context on every item, 3-4 sentence answers)
     * QA v4 simple train (1346 pairs, short conversational, no contexts)
-    * raw non-QA: the original RetirBas 2.0 train token windows (149,522 tokens, 934 windows)
+    * raw non-QA: the original RetirBas 2.0 train token windows plus all available
+      simple non-QA corpora (synthetic v1/v4, Datasetum v3, ULL, dictionary lines,
+      word-form lexicons); see SIMPLE_NONQA below.
 
 Every optimizer step: one mixed-QA batch (answer-only multi-horizon loss, all 4
 heads) + one raw batch (4-head MTP LM loss).  Validation uses answer-only NLL
@@ -52,6 +54,46 @@ TOKENIZER = ROOT / "saved_models" / "RetirBas-2.0" / "tokenizer.json"
 RAW_IDS = ROOT / "saved_models" / "RetirBas-2.0" / "tokenized_ids.json"
 MTP_WEIGHTS = (1.0, 0.5, 0.25, 0.125)
 SEQ_LEN = 192
+
+SIMPLE_NONQA = {
+    "datasetum_synthetic_v1": ROOT / "ungvar_synthetic" / "datasetum_synthetic_v1.txt",
+    "datasetum_v4_mixed": ROOT / "ungvar_synthetic" / "datasetum_v4_mixed.txt",
+    "datasetum_v3_decoded": ROOT / "ungvar_reference" / "datasetum_v3_decoded.txt",
+    "ull": ROOT / "ungvar_reference" / "ull.txt",
+    "slovar_ungvar": ROOT / "ungvar_reference" / "slovar_ungvar.txt",
+    "lexicon_words": ROOT / "ungvar_tools" / "lexicon_words.txt",
+    "lexicon_case_forms": ROOT / "ungvar_tools" / "lexicon_case_forms.txt",
+}
+
+
+def encode_simple_nonqa(path: Path, tokenizer: Any, heldout_lines: set[str]) -> tuple[list[int], dict[str, int]]:
+    """Encode usable Ungvar lines of a simple non-QA text with the existing BPE.
+
+    Lines containing reference-table Cyrillic/IPA or already present verbatim in
+    the original raw validation/test stream are skipped.  The dictionary is a
+    multilingual reference file, so only its directly encodable entries survive.
+    """
+    supported = set(tokenizer.vocab)
+    kept: list[str] = []
+    skipped_unsupported = 0
+    skipped_heldout = 0
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        text = line.strip()
+        if not text:
+            continue
+        if text in heldout_lines:
+            skipped_heldout += 1
+            continue
+        if any(char not in supported for char in text):
+            skipped_unsupported += 1
+            continue
+        kept.append(text)
+    encoded = tokenizer.encode("\n".join(kept)) if kept else []
+    return encoded, {
+        "lines_kept": len(kept),
+        "lines_skipped_unsupported": skipped_unsupported,
+        "lines_skipped_heldout": skipped_heldout,
+    }
 
 
 def main() -> int:
@@ -111,6 +153,22 @@ def main() -> int:
     raw_train = [list(x) for x in make_windows(raw_train_ids, 128)]
     raw_val = make_windows(raw_val_ids, 128)
     raw_test = make_windows(raw_test_ids, 128)
+    original_raw_train_windows = len(raw_train)
+    heldout_lines: set[str] = set()
+    for part in (raw_val_ids, raw_test_ids):
+        for line in tokenizer.decode(part).splitlines():
+            text = line.strip()
+            if text:
+                heldout_lines.add(text)
+    simple_nonqa_stats: dict[str, Any] = {}
+    extra_nonqa_windows: list[list[int]] = []
+    for name, path in SIMPLE_NONQA.items():
+        tokens, stats = encode_simple_nonqa(path, tokenizer, heldout_lines)
+        windows = [list(x) for x in make_windows(tokens, 128)] if tokens else []
+        extra_nonqa_windows.extend(windows)
+        stats.update(tokens=len(tokens), windows=len(windows), path=str(path.relative_to(ROOT)))
+        simple_nonqa_stats[name] = stats
+    raw_train = raw_train + extra_nonqa_windows
 
     if args.init is not None:
         base_model, init_checkpoint = load_model_from_checkpoint(args.init, map_location="cpu")
@@ -138,17 +196,23 @@ def main() -> int:
         f"model d={args.d} layers={args.layers} heads={args.heads} dropout={args.dropout} params={model.num_parameters()}; "
         f"QA train={len(qa_train)} (v1={len(splits['qa_v1']['train'])}, v2={len(splits['qa_v2']['train'])}, "
         f"v3={len(splits['qa_v3_detailed']['train'])}, v4={len(splits['qa_v4_simple']['train'])}); "
-        f"raw windows={len(raw_train)}/{len(raw_val)}/{len(raw_test)}; "
+        f"raw windows={len(raw_train)}/{len(raw_val)}/{len(raw_test)} "
+        f"(original train {original_raw_train_windows} + simple-nonQA {len(extra_nonqa_windows)}); "
         f"maxQA={max_len} maxPrompt={max_prompt} maxAnswer={max_answer} seqLen={SEQ_LEN}",
         flush=True,
     )
+    print("simple non-QA datasets:", json.dumps(simple_nonqa_stats, ensure_ascii=False), flush=True)
     save_json(
         out / "data_summary.json",
         {
             "datasets": ["ungvar_qa v1", "ungvar_qa v2", "ungvar_qa v3 detailed",
-                         "ungvar_qa v4 simple", "raw non-QA RetirBas 2.0 replay"],
+                         "ungvar_qa v4 simple", "raw non-QA RetirBas 2.0 replay",
+                         *[f"simple non-QA: {name}" for name in SIMPLE_NONQA]],
             "qa_splits": {name: {s: len(splits[name][s]) for s in ("train", "validation", "test")} for name in splits},
             "raw_windows_train/val/test": [len(raw_train), len(raw_val), len(raw_test)],
+            "original_raw_train_windows": original_raw_train_windows,
+            "extra_nonqa_train_windows": len(extra_nonqa_windows),
+            "simple_nonqa_sources": simple_nonqa_stats,
             "tokenizer": str(TOKENIZER.relative_to(ROOT)),
             "raw_tokenized_ids": str(RAW_IDS.relative_to(ROOT)),
             "mtp_weights": list(MTP_WEIGHTS),
@@ -335,7 +399,7 @@ def main() -> int:
                 gen = evaluate_generation(model, items, tokenizer, budget)
                 generation[f"{name}_{split_name}"] = gen
     results = {
-        "experiment": "ungvar_qa_next_from_retirbas37",
+        "experiment": "ungvar_qa_next_from_retirbas37_all_nonqa",
         "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "model_config": model.config.__dict__,
         "mtp_n_heads": model.n_heads,

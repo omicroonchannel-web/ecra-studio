@@ -1,6 +1,7 @@
 # QA Next — проект следующей QA-модели
 
-Статус: **этап W1 запущен** (warm-start от RetirBas 3.7 на всех QA v1–v4 + raw).
+Статус: **этап W1 (v2) запущен** — warm-start от RetirBas 3.7 на всех QA v1–v4
++ original raw replay + все доступные простые non-QA корпуса.
 
 ## Цель
 
@@ -32,7 +33,14 @@ backbone 3.7 и дообучить его на полном наборе дан�
 - warm-start: все веса из `saved_models/RetirBas-3.7/best.pt`; optimizer и
   расписание начинаются заново;
 - QA train: v1 556 + v2 4664 + v3 detailed 1002 + v4 simple 1346 = **7568 пар**;
-- raw replay: 934 окна RetirBas 2.0;
+- raw replay: original 934 окна RetirBas 2.0 **+ 1079 окон из простых non-QA
+  корпусов = 2013 окон**. Добавлены: `datasetum_synthetic_v1` (30 513 токенов /
+  238 окон), `datasetum_v4_mixed` (44 573 / 348), `datasetum_v3_decoded`
+  (14 631 / 114), `ull` (14 855 / 116), `slovar_ungvar` (785 / 6),
+  `lexicon_words` (15 701 / 122), `lexicon_case_forms` (17 400 / 135).
+  Итого +138 458 токенов. Строки, содержащие неподдерживаемые BPE символы
+  (кириллица/IPA в словаре), и строки, дословно входящие в исходные raw
+  validation/test, исключены; raw val/test остаётся прежним для сопоставимости.
 - loss: answer-only 4-head multi-token QA loss + 4-head MTP raw loss; выбор
   чекпоинта по `qa_val_mean + raw_val_loss`;
 - W1: 8 эпох, 1896 шагов, `lr=1e-4`, warmup 200, cosine до 5%, QA-batch 32,
@@ -58,7 +66,9 @@ Answer-only validation NLL до первого шага W1: QA v1 `0.3479`, QA v
 ## Артефакты
 
 - скрипт: `experiments/ungvar_qa_next.py`;
-- запуск: `runs/qa_next/v1/` (см. `results.json`, `best.pt`, `predictions.jsonl`);
+- запуск: `runs/qa_next/v2/` (см. `results.json`, `best.pt`, `predictions.jsonl`);
+  первый запуск `v1` остановлен до первого улучшения и перезапущен с
+  расширенным non-QA набором как `v2`;
 - следующий шаг после W1: посмотреть все метрики и решить, куда двигать проект —
   продолжение W1, отдельный from-scratch большой прогон или другой баланс
   QA/raw.
