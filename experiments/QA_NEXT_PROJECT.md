@@ -69,9 +69,10 @@ Answer-only validation NLL до первого шага W1: QA v1 `0.3479`, QA v
 
 QA Next улучшил **все измеренные test-метрики** относительно RetirBas 3.7:
 на старых v1/v2 вырос F1 и EM, на новых v3/v4 появилось сильное качество,
-raw даже немного улучшился. Это делает QA Next новым лучшим QA-кандидатом;
-имя для `saved_models` пока не присваивалось.
-Чекпоинт: `runs/qa_next/v2/best.pt`; результат:
+raw даже немного улучшился. Это делает QA Next новым лучшим QA-кандидатом.
+Сохранён как **RetirBas 3.7.5**: `saved_models/RetirBas-3.7.5/` и
+`saved_models/RetirBas-3.7.5.zip`, доступен в Yttrium в QA-режиме.
+Рабочий чекпоинт: `runs/qa_next/v2/best.pt`; результат:
 `experiments/ungvar_qa_next_v2_result.json`.
 
 ## Критерий успеха W1

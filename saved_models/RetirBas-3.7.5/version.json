@@ -1,0 +1,206 @@
+{
+  "name": "RetirBas 3.7.5",
+  "slug": "RetirBas-3.7.5",
+  "saved_at": "2026-12-26T11:39:12+05:00",
+  "task": "qa",
+  "description": "QA Next warm-start: QA v1-v4 + raw + simple non-QA; QA v2 test F1 0.874 / EM 0.450",
+  "base_model": "RetirBas 3.7",
+  "training_origin": "warm-start from RetirBas 3.7; seq_len 128->192; all QA v1-v4 + raw + simple non-QA",
+  "parameter_count": 7170444,
+  "model_config": {
+    "vocab_size": 798,
+    "d": 384,
+    "n_layers": 4,
+    "dropout": 0.15,
+    "seq_len": 192,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2
+  },
+  "arch_variant": "mtp_rmsnorm",
+  "mtp_n_heads": 4,
+  "mtp_loss_weights": [
+    1.0,
+    0.5,
+    0.25,
+    0.125
+  ],
+  "parameter_counts": {
+    "total": 7170444
+  },
+  "qa_datasets": [
+    "ungvar_qa/ungvar_qa_v1.jsonl",
+    "ungvar_qa_v2/ungvar_qa_v2.jsonl",
+    "ungvar_qa_v3_detailed/ungvar_qa_v3_detailed.jsonl",
+    "ungvar_qa_v4_simple/ungvar_qa_v4_simple.jsonl"
+  ],
+  "raw_sources": [
+    "saved_models/RetirBas-2.0/tokenized_ids.json",
+    "ungvar_synthetic/datasetum_synthetic_v1.txt",
+    "ungvar_synthetic/datasetum_v4_mixed.txt",
+    "ungvar_reference/datasetum_v3_decoded.txt",
+    "ungvar_reference/ull.txt",
+    "ungvar_reference/slovar_ungvar.txt",
+    "ungvar_tools/lexicon_words.txt",
+    "ungvar_tools/lexicon_case_forms.txt"
+  ],
+  "qa": {
+    "format": "K: <context>\\nQ: <question>\\nA: <answer>\\n",
+    "answer_only_loss": true,
+    "validation": {
+      "loss": 0.19695297251157998,
+      "exact_match": 0.43781942078364566,
+      "token_f1": 0.8715720820916733
+    },
+    "test": {
+      "loss": 0.19810485232649597,
+      "exact_match": 0.45017182130584193,
+      "token_f1": 0.8736437912984305
+    },
+    "qa_v1": {
+      "validation": {
+        "loss": 0.30975574676436607,
+        "exact_match": 0.32857142857142857,
+        "token_f1": 0.8222917348757685
+      },
+      "test": {
+        "loss": 0.5392769802954283,
+        "exact_match": 0.15151515151515152,
+        "token_f1": 0.742478354978355
+      }
+    },
+    "qa_v3_detailed": {
+      "validation": {
+        "loss": 0.5428650685397355,
+        "exact_match": 0.0,
+        "token_f1": 0.5812034568918855
+      },
+      "test": {
+        "loss": 0.5777620260281404,
+        "exact_match": 0.0,
+        "token_f1": 0.571879773233895
+      }
+    },
+    "qa_v4_simple": {
+      "validation": {
+        "loss": 0.16906406909853108,
+        "exact_match": 0.3967391304347826,
+        "token_f1": 0.8138591179352048
+      },
+      "test": {
+        "loss": 0.1582176469648963,
+        "exact_match": 0.4358974358974359,
+        "token_f1": 0.8299294366602058
+      }
+    },
+    "raw": {
+      "val_loss": 1.6414351161653309,
+      "test_loss": 1.6789200777856028
+    }
+  },
+  "training": {
+    "method": "warm-start from RetirBas 3.7; QA v1-v4 answer-only + raw/simple-nonQA MTP replay",
+    "base_model": "RetirBas 3.7",
+    "best_val_loss": 0.19695297251157998,
+    "val": {
+      "loss": 0.19695297251157998,
+      "perplexity": 1.2176867746086866,
+      "bits_per_token": 0.28414307673079675,
+      "tokens": 7670
+    },
+    "test": {
+      "loss": 0.19810485232649597,
+      "perplexity": 1.2190902115654227,
+      "bits_per_token": 0.28580488802747617,
+      "tokens": 7539
+    },
+    "qa_v1_val": {
+      "loss": 0.30975574676436607,
+      "perplexity": 1.3630921338039232,
+      "bits_per_token": 0.44688307974380853,
+      "tokens": 792
+    },
+    "qa_v1_test": {
+      "loss": 0.5392769802954283,
+      "perplexity": 1.7147666038299627,
+      "bits_per_token": 0.7780122251377896,
+      "tokens": 811
+    },
+    "qa_v3_detailed_val": {
+      "loss": 0.5428650685397355,
+      "perplexity": 1.7209303892129253,
+      "bits_per_token": 0.7831887422541236,
+      "tokens": 7093
+    },
+    "qa_v3_detailed_test": {
+      "loss": 0.5777620260281404,
+      "perplexity": 1.782045792605873,
+      "bits_per_token": 0.8335344097647585,
+      "tokens": 7316
+    },
+    "qa_v4_simple_val": {
+      "loss": 0.16906406909853108,
+      "perplexity": 1.1841960068641921,
+      "bits_per_token": 0.24390789408095984,
+      "tokens": 2429
+    },
+    "qa_v4_simple_test": {
+      "loss": 0.1582176469648963,
+      "perplexity": 1.1714211232165386,
+      "bits_per_token": 0.22825981465737663,
+      "tokens": 2045
+    },
+    "raw_val": {
+      "loss": 1.6414351161653309,
+      "perplexity": 5.162573090563505,
+      "bits_per_token": 2.3680903020327224,
+      "tokens": 14732
+    },
+    "raw_test": {
+      "loss": 1.6789200777856028,
+      "perplexity": 5.359764715651713,
+      "bits_per_token": 2.422169670270202,
+      "tokens": 14732
+    },
+    "total_epochs": 8,
+    "total_steps": 1896,
+    "stopped_early": false,
+    "elapsed_wall_seconds_including_machine_sleep": 47963.66314077377,
+    "selection_loss": 1.9760188798215736
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 29950121,
+      "sha256": "10b29f31b1ea18e427f355d3826094c165ae3521a7dd8c5f87cefec46e8c0d14"
+    },
+    "metrics.json": {
+      "bytes": 29315,
+      "sha256": "b602a0b09bd233d0597852dc89645e4506580782304968840ea25ff83b52f8ba"
+    },
+    "predictions.jsonl": {
+      "bytes": 743999,
+      "sha256": "fa5842faa8a3c75431d8891e72fdfe38af7a066073d10638931e75a2caabc1d7"
+    },
+    "README.md": {
+      "bytes": 2979,
+      "sha256": "7ddc7f614bbdfa8e5288c0d98adf6aba6512a2219113c7b579bd8d6ba75f8541"
+    },
+    "tokenizer.json": {
+      "bytes": 45259,
+      "sha256": "993fa89edb63cdca03a34c6e64cfdb555763aa69212fefb1ca81f2f5998bf160"
+    },
+    "training_result.json": {
+      "bytes": 30634,
+      "sha256": "fa66b01f4f3586f8240bcee0f392107f6db017d912e0c1ca4933a00396445d6d"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-3.7.5/best.pt')"
+}
