@@ -1,0 +1,35 @@
+{
+  "version": "ungvar_text_ull_128kb",
+  "generated_on": "2026-12-27",
+  "seed": 20264530,
+  "bytes_txt": 131072,
+  "characters_txt": 128142,
+  "target_bytes": 131072,
+  "blocks": 423,
+  "genres": {
+    "town_note": 65,
+    "gift_story": 76,
+    "journey_story": 68,
+    "portrait": 149,
+    "lost_story": 65
+  },
+  "splits": {
+    "train": 356,
+    "validation": 30,
+    "test": 37
+  },
+  "avg_block_chars": 300.9,
+  "unknown_word_types": [],
+  "question_marks": 0,
+  "ull_style_markers": {
+    "ta_ger": 1266,
+    "luns": 736,
+    "et": 47,
+    "lja_guj": 209,
+    "lja_place": 637,
+    "veks": 541,
+    "sul": 286,
+    "past_iolloal": 1463
+  },
+  "notes": "Non-QA Ungvar narrative prose modeled on ULL syntax; txt = 131072 bytes = 128 KiB; no question marks."
+}

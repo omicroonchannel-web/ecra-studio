@@ -53,6 +53,7 @@ class ECRAConfig:
     kernel_sizes: tuple[int, ...] = (3, 5, 9)
     dilations: tuple[int, ...] = (1, 2, 4)
     pw_hidden_mult: int = 2
+    swiglu: bool = False
 
     def __post_init__(self) -> None:
         if not isinstance(self.vocab_size, int) or self.vocab_size < 1:
@@ -67,6 +68,8 @@ class ECRAConfig:
             raise ValueError("seq_len must be an integer >= 2")
         if not isinstance(self.pw_hidden_mult, int) or self.pw_hidden_mult < 1:
             raise ValueError("pw_hidden_mult must be a positive integer")
+        if not isinstance(self.swiglu, bool):
+            raise ValueError("swiglu must be a boolean")
 
         kernels = tuple(int(k) for k in self.kernel_sizes)
         dilations = tuple(int(x) for x in self.dilations)
@@ -94,11 +97,12 @@ def expected_parameter_count(config: ECRAConfig) -> int:
     n_kernels = len(config.kernel_sizes)
     kernel_sum = sum(config.kernel_sizes)
 
+    pw1_output = 2 * hidden if config.swiglu else hidden
     per_block = (
         6 * d * d                       # GRU: weight_ih + weight_hh
-        + 2 * hidden * d                # two 1x1 projections
+        + (pw1_output + hidden) * d     # two 1x1 projections
         + (kernel_sum + n_kernels + 9) * d
-        + hidden                        # pw1 bias
+        + pw1_output                    # pw1 bias
         + n_kernels                     # gate bias
     )
     # bias terms above: LN (2d), gate (M*d + M), pw1 (h*d + h),
@@ -170,6 +174,7 @@ class ECRABlock(nn.Module):
         kernel_sizes: Sequence[int] = (3, 5, 9),
         dilations: Sequence[int] = (1, 2, 4),
         pw_hidden_mult: int = 2,
+        swiglu: bool = False,
     ) -> None:
         super().__init__()
         kernels = tuple(kernel_sizes)
@@ -180,15 +185,18 @@ class ECRABlock(nn.Module):
             raise ValueError("d and pw_hidden_mult must be positive")
         if not 0.0 <= dropout < 1.0:
             raise ValueError("dropout must be in [0, 1)")
+        if not isinstance(swiglu, bool):
+            raise ValueError("swiglu must be a boolean")
 
         self.d = d
+        self.swiglu = swiglu
         self.ln = nn.LayerNorm(d)
         self.dw = nn.ModuleList(
             [CausalDWConv1d(d, k, dilation=dl) for k, dl in zip(kernels, dil)]
         )
         self.gate = nn.Linear(d, len(kernels))
         hidden = pw_hidden_mult * d
-        self.pw1 = nn.Conv1d(d, hidden, kernel_size=1)
+        self.pw1 = nn.Conv1d(d, 2 * hidden if swiglu else hidden, kernel_size=1)
         self.pw2 = nn.Conv1d(hidden, d, kernel_size=1)
         self.gru = nn.GRU(d, d, batch_first=True)
         self.drop = nn.Dropout(dropout)
@@ -227,12 +235,20 @@ class ECRABlock(nn.Module):
             conv = conv + g[..., i : i + 1] * conv_out
 
         conv = conv.transpose(1, 2)
-        conv = self.pw2(F.silu(self.pw1(conv)))
+        if self.swiglu:
+            left, gate = self.pw1(conv).chunk(2, dim=1)
+            conv = self.pw2(F.silu(left) * gate)
+        else:
+            conv = self.pw2(F.silu(self.pw1(conv)))
         conv = conv.transpose(1, 2)
 
+        if hasattr(self, "conv_scale"):
+            conv = conv * self.conv_scale
         x = x + self.drop(conv)  # residual #1
 
         rnn_out, new_h = self.gru(x, h)
+        if hasattr(self, "gru_scale"):
+            rnn_out = rnn_out * self.gru_scale
         x = x + self.drop(rnn_out)  # residual #2
 
         return x, ECRAState(h=new_h, conv_caches=tuple(new_caches))
@@ -257,6 +273,7 @@ class ECRA(nn.Module):
         kernel_sizes: Sequence[int] = (3, 5, 9),
         dilations: Sequence[int] = (1, 2, 4),
         pw_hidden_mult: int = 2,
+        swiglu: bool = False,
     ) -> None:
         super().__init__()
         config = ECRAConfig(
@@ -268,6 +285,7 @@ class ECRA(nn.Module):
             kernel_sizes=tuple(kernel_sizes),
             dilations=tuple(dilations),
             pw_hidden_mult=pw_hidden_mult,
+            swiglu=swiglu,
         )
         self.config = config
         self.vocab_size = config.vocab_size
@@ -281,6 +299,7 @@ class ECRA(nn.Module):
                     kernel_sizes=config.kernel_sizes,
                     dilations=config.dilations,
                     pw_hidden_mult=config.pw_hidden_mult,
+                    swiglu=config.swiglu,
                 )
                 for _ in range(config.n_layers)
             ]

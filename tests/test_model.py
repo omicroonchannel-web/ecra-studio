@@ -88,6 +88,7 @@ class ModelShapeAndContractTests(unittest.TestCase):
             dict(vocab_size=50, d=32, n_layers=1, kernel_sizes=(3, 5), dilations=(1, 2), pw_hidden_mult=3),
             dict(vocab_size=500, d=96, n_layers=3, kernel_sizes=(3, 5, 9, 11), dilations=(1, 2, 4, 8)),
             dict(vocab_size=17, d=8, n_layers=4, kernel_sizes=(5,), dilations=(2,), pw_hidden_mult=1),
+            dict(vocab_size=64, d=32, n_layers=2, swiglu=True, kernel_sizes=(3, 5, 9, 15), dilations=(1, 2, 4, 8)),
         ]
         for kwargs in cases:
             model = ECRA(**kwargs)

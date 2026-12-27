@@ -45,6 +45,7 @@ class ECRA_MTP_RMSNorm(ECRA):
         kernel_sizes: Sequence[int] = (3, 5, 9),
         dilations: Sequence[int] = (1, 2, 4),
         pw_hidden_mult: int = 2,
+        swiglu: bool = False,
         mtp_heads: int = 3,
         rmsnorm_eps: float = 1e-6,
     ) -> None:
@@ -59,6 +60,7 @@ class ECRA_MTP_RMSNorm(ECRA):
             kernel_sizes=kernel_sizes,
             dilations=dilations,
             pw_hidden_mult=pw_hidden_mult,
+            swiglu=swiglu,
         )
         self.n_heads = int(mtp_heads)
         for block in self.blocks:
@@ -98,3 +100,45 @@ class ECRA_MTP_RMSNorm(ECRA):
         logits = [self.head(z)]
         logits.extend(head(z) for head in self.extra_heads)
         return logits, new_states
+
+
+class ECRA_MTP_RMSNormLayerScale(ECRA_MTP_RMSNorm):
+    """ECRA-MTP-RMSNorm with learnable per-channel residual scales.
+
+    Each block gets two diagonal scale vectors (conv branch and GRU branch),
+    initialized to one.  This is the LayerScale/ReZero-style residual
+    stabilization: existing checkpoint weights can be loaded unchanged into
+    this variant, then the scales can adapt during training.  It adds only
+    ``2 * d * n_layers`` trainable parameters.
+    """
+
+    def __init__(
+        self,
+        vocab_size: int,
+        d: int = 64,
+        n_layers: int = 2,
+        dropout: float = 0.15,
+        seq_len: int = 128,
+        kernel_sizes: Sequence[int] = (3, 5, 9),
+        dilations: Sequence[int] = (1, 2, 4),
+        pw_hidden_mult: int = 2,
+        swiglu: bool = False,
+        mtp_heads: int = 3,
+        rmsnorm_eps: float = 1e-6,
+    ) -> None:
+        super().__init__(
+            vocab_size=vocab_size,
+            d=d,
+            n_layers=n_layers,
+            dropout=dropout,
+            seq_len=seq_len,
+            kernel_sizes=kernel_sizes,
+            dilations=dilations,
+            pw_hidden_mult=pw_hidden_mult,
+            swiglu=swiglu,
+            mtp_heads=mtp_heads,
+            rmsnorm_eps=rmsnorm_eps,
+        )
+        for block in self.blocks:
+            block.conv_scale = nn.Parameter(torch.ones(d))
+            block.gru_scale = nn.Parameter(torch.ones(d))

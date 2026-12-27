@@ -410,10 +410,12 @@ def load_model_from_checkpoint(
         raise ValueError("not an ECRA checkpoint (missing model_state)")
 
     config = dict(checkpoint["model_config"])
-    if checkpoint.get("arch_variant") == "mtp_rmsnorm":
-        from .variants import ECRA_MTP_RMSNorm
+    variant = checkpoint.get("arch_variant")
+    if variant in {"mtp_rmsnorm", "mtp_rmsnorm_layerscale"}:
+        from .variants import ECRA_MTP_RMSNorm, ECRA_MTP_RMSNormLayerScale
 
-        model = ECRA_MTP_RMSNorm(
+        model_class = ECRA_MTP_RMSNormLayerScale if variant == "mtp_rmsnorm_layerscale" else ECRA_MTP_RMSNorm
+        model = model_class(
             vocab_size=int(config["vocab_size"]),
             d=int(config["d"]),
             n_layers=int(config["n_layers"]),
@@ -422,6 +424,7 @@ def load_model_from_checkpoint(
             kernel_sizes=tuple(config.get("kernel_sizes", (3, 5, 9))),
             dilations=tuple(config.get("dilations", (1, 2, 4))),
             pw_hidden_mult=int(config.get("pw_hidden_mult", 2)),
+            swiglu=bool(config.get("swiglu", False)),
             mtp_heads=int(checkpoint.get("mtp_n_heads", 3)),
         )
     else:

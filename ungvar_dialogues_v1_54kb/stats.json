@@ -1,0 +1,29 @@
+{
+  "version": "ungvar_dialogues_v1_54kb",
+  "generated_on": "2026-12-26",
+  "seed": 20269003,
+  "bytes_txt": 55296,
+  "characters_txt": 54427,
+  "target_bytes": 55296,
+  "dialogues": 124,
+  "topics": {
+    "food_chat": 25,
+    "first_meeting": 45,
+    "school_chat": 14,
+    "travel_chat": 19,
+    "wellbeing": 21
+  },
+  "splits": {
+    "train": 100,
+    "test": 13,
+    "validation": 11
+  },
+  "turns_total": 1574,
+  "turns_per_dialogue": {
+    "min": 6,
+    "avg": 12.69,
+    "max": 16
+  },
+  "unknown_word_types": [],
+  "notes": "Simple multi-turn conversations; whole dialogues are assigned to one split. txt = 55296 bytes = 54 KiB."
+}
