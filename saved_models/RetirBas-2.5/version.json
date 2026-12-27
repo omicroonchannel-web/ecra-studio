@@ -1,0 +1,207 @@
+{
+  "name": "RetirBas 2.5",
+  "slug": "RetirBas-2.5",
+  "saved_at": "2026-12-27T15:19:22+05:00",
+  "arch_variant": "standard_ecra",
+  "model_config": {
+    "vocab_size": 969,
+    "d": 96,
+    "n_layers": 1,
+    "dropout": 0.15,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2,
+    "swiglu": false
+  },
+  "parameter_count": 188355,
+  "source_job_id": "aa8676d23bb2",
+  "corpus": "вфефыуеь (1).txt + Datasetum (1).txt + ungvar_text_ull_128kb.txt + datasetum_synthetic_v1.txt + datasetum_v4_mixed.txt",
+  "corpus_note": "Five-file Studio corpus with new BPE vocab969 and smaller 1-layer d96 ECRA; metrics are not directly comparable with RetirBas 2.0's 3-file corpus and vocab798.",
+  "training": {
+    "method": "ECRA trained in Studio on five combined .txt files; custom BPE fitted on combined corpus",
+    "best_val_loss": 1.27870400316493,
+    "val": {
+      "loss": 1.27870400316493,
+      "perplexity": 3.5919815110357005,
+      "bits_per_token": 1.8447799241309097,
+      "tokens": 21209
+    },
+    "test": {
+      "loss": 1.2699170702333031,
+      "perplexity": 3.560557273927552,
+      "bits_per_token": 1.8321030595658279,
+      "tokens": 21209
+    },
+    "best_epoch": 200,
+    "best_step": 16800,
+    "epochs_run": 200,
+    "stopped_early": false,
+    "training_seconds": 6697.879,
+    "config": {
+      "seq_len": 128,
+      "d": 96,
+      "layers": 1,
+      "dropout": 0.15,
+      "epochs": 200,
+      "batch_size": 16,
+      "lr": 0.0003,
+      "warmup_steps": 100,
+      "eval_every": 100,
+      "patience": 15,
+      "seed": 42,
+      "stage1_min_freq": 60,
+      "stage1_min_len": 2,
+      "stage2_min_freq": 35,
+      "stage2_min_len": 3
+    }
+  },
+  "tokenization": {
+    "characters": 615910,
+    "char_alphabet": 111,
+    "vocab_size": 969,
+    "merges": 858,
+    "tokens": 213990,
+    "chars_per_token": 2.8782186083461845,
+    "current_stage": null,
+    "stages": [
+      {
+        "stage": 1,
+        "min_freq": 60,
+        "min_len": 2,
+        "status": "done",
+        "merges": 646,
+        "added_tokens": 646,
+        "vocab_before": 111,
+        "vocab_after": 757,
+        "last_merge": "vojvojinozj",
+        "last_count": 60
+      },
+      {
+        "stage": 2,
+        "min_freq": 35,
+        "min_len": 3,
+        "status": "done",
+        "merges": 212,
+        "added_tokens": 212,
+        "vocab_before": 757,
+        "vocab_after": 969,
+        "last_merge": "Utts",
+        "last_count": 35
+      }
+    ],
+    "splits": {
+      "train": {
+        "tokens": 171192,
+        "windows": 1337
+      },
+      "val": {
+        "tokens": 21399,
+        "windows": 167
+      },
+      "test": {
+        "tokens": 21399,
+        "windows": 167
+      }
+    },
+    "preview_tokens": [
+      "No",
+      "bo",
+      "voj",
+      " ",
+      "lĺa",
+      " ",
+      "1",
+      "7",
+      " ",
+      "vaĺpaò",
+      " ",
+      "no",
+      " ",
+      "5",
+      "9",
+      "8",
+      " ",
+      "rot",
+      "(",
+      "1",
+      "2",
+      "0",
+      "7",
+      " ",
+      "no",
+      " ",
+      "hqoalen",
+      " ",
+      "K",
+      "al",
+      "endar",
+      "i",
+      ")",
+      ".",
+      "\r\n",
+      "Ta",
+      " ",
+      "ĝeral",
+      " ",
+      "unx",
+      " ",
+      "sindùn",
+      " ",
+      "lĺa",
+      " ",
+      "p",
+      "olk",
+      " "
+    ]
+  },
+  "windows": {
+    "train": 1337,
+    "val": 167,
+    "test": 167
+  },
+  "split_tokens": {
+    "train": 171192,
+    "val": 21399,
+    "test": 21399
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 1160554,
+      "sha256": "8b39041b2bb4b0417177e431d7a10738693fdb062679a2cd9f5047a564b34d4f"
+    },
+    "job_snapshot.json": {
+      "bytes": 536165,
+      "sha256": "6bfc9336760ec4d05a3aaf78f5c7076fa28b28471ef41e7a2a262ce7e84200cb"
+    },
+    "metrics.json": {
+      "bytes": 117908,
+      "sha256": "846137c4cd7358d9e0d3f4178190e1732edef20c1dfcb764a1fe0fec057107a6"
+    },
+    "README.md": {
+      "bytes": 2487,
+      "sha256": "b2c7cabb30e2cfef4f2fe423ede3c55d6576b4ca0c756a6051ed7971000d9631"
+    },
+    "tokenized_ids.json": {
+      "bytes": 671363,
+      "sha256": "327d38e4d558cc7b522e9d63e4a0b3ee075bda2c0664feb8b8e6f7f34afb0dee"
+    },
+    "tokenizer.json": {
+      "bytes": 56231,
+      "sha256": "327217d0ac25feafbe51edf6972f57e8d507cc1e97e8aa712f4d6cef6543ca80"
+    },
+    "training_result.json": {
+      "bytes": 116477,
+      "sha256": "ab261d53f807aeff9a62a5a79bc2f7a58ac44a1a20bf5ce3107a4bb1fd10ab33"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-2.5/best.pt')"
+}
