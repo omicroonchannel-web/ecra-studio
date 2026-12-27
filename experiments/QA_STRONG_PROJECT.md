@@ -81,3 +81,12 @@ LayerScale инициализировался единицами и выучил
 GRU-масштабы 1.038 / 1.053 / 1.055 / 1.092.
 Чекпоинт: `runs/qa_strong/conv4_swiglu_v2/best.pt`; результат:
 `experiments/ungvar_qa_strong_result.json`. В `saved_models` пока не сохранён.
+
+## Продолжение (10 эпох)
+
+Запущено дообучение `runs/qa_strong/conv4_swiglu_v2_cont1` из
+`runs/qa_strong/conv4_swiglu_v2/best.pt`: те же все QA v1–v4 и все non-QA
+данные, **10 эпох** (2370 шагов), новый cosine-цикл `lr=1e-4`, warmup 200,
+QA-batch 32, raw-batch 8. Стартовые validation NLL совпадают с итогом
+предыдущего запуска: QA v1 0.3530, QA v2 0.2367, QA v3 0.5617, QA v4 0.1786,
+raw 1.9615.
