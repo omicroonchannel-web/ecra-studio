@@ -1,0 +1,4 @@
+{"id":"chat-1","messages":[{"role":"user","content":"Can you suggest a breakfast with oats?"},{"role":"assistant","content":"Mix oats with milk, add sliced apple and cinnamon, and leave it in the fridge overnight."}]}
+{"id":"chat-2","messages":[{"role":"system","content":"You are a concise assistant."},{"role":"user","content":"What should I pack for a rainy weekend?"},{"role":"assistant","content":"A waterproof jacket, spare socks, a warm sweater, a book and a small umbrella."}]}
+{"id":"chat-3","messages":[{"role":"user","content":"Explain why the sky looks red at sunset."},{"role":"assistant","content":"At sunset sunlight travels through more air. Short blue light scatters away, while red and orange reach your eyes more easily."}]}
+{"id":"chat-4","messages":[{"role":"user","content":"Give me a short idea for a garden."},{"role":"assistant","content":"Plant herbs beside a bench so that visitors can smell them while they rest."}]}

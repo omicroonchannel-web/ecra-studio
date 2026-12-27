@@ -20,12 +20,15 @@
 | `ecra/tokenizers.py` | `ByteTokenizer` (V=256), `CharTokenizer` |
 | `ecra/bpe.py` | собственный BPE: `BPETokenizer`, `BPEStage`, `DEFAULT_BPE_STAGES` (только stdlib) |
 | `ecra/bpe_pipeline.py`, `train_bpe.py` | отдельная программа: любой `.txt` → BPE → id → обучение ECRA |
+| `guides/TRAIN_ON_ANY_DATASET.md` | пошаговое руководство: любой не-унгварский датасет (TXT/JSONL/JSON/CSV/Parquet/чаты) → ECRA |
+| `tools/prepare_text_dataset.py` | конвертер произвольных датасетов в один UTF-8 `.txt` (только stdlib; Parquet — опционально) |
+| `examples/non_ungvar_demo/` | мини-примеры JSONL, чатов и CSV для быстрого smoke-прогона |
 | `ecra/studio.py`, `serve_studio.py` | локальный веб-сервер ECRA Studio: загрузка txt, live-прогресс, отмена, принудительное продолжение из best.pt, скачивание, генерация |
 | `studio.html` | страница ECRA Studio — самодостаточные HTML/CSS/JS без CDN и внешних ресурсов |
 | `ecra/yttrium.py`, `yttrium.py` | **Yttrium** — отдельный inference-движок: выбор single-модели или seed-ансамбля, CLI и API |
 | `ecra/yttrium_web.py`, `yttrium.html` | локальный веб-интерфейс Yttrium с выпадающим выбором модели и параметров генерации |
 | `ecra/cli.py`, `ecra/__main__.py` | `python -m ecra train` / `python -m ecra generate` |
-| `tests/` | 63 unittest-теста, включая end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium, загрузку варианта, QA-маску/метрики, QA API и выравнивание горизонтов MTP |
+| `tests/` | 67 unittest-тестов, включая конвертер произвольных датасетов, end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium, загрузку варианта, QA-маску/метрики, QA API и выравнивание горизонтов MTP |
 
 ## Установка
 
@@ -106,6 +109,28 @@ python -m ecra generate --checkpoint runs/bpe/best.pt `
 5. сохраняет в `--out`: `tokenizer.json` (словарь, правила слияний, статистика проходов), `tokenized_ids.json`, `best.pt` (с встроенным описанием BPE-токенизатора) и `metrics.json` (размер словаря, число merge-правил, статистика по проходам, сжатие `chars/token`, окна, история обучения, test loss / perplexity / bits per token).
 
 После этого `python -m ecra generate --checkpoint runs/bpe/best.pt ...` работает без дополнительных флагов: `generate` восстанавливает BPE из checkpoint через `tokenizer_from_dict` и декодирует сгенерированные id обратно в текст. Токенизатор обучается на всём входном тексте (включая val/test-часть), а split для обучения модели делается уже по id — это стоит учитывать при строгой оценке на внешнем корпусе.
+
+### Обучение на любом не-унгварском датасете
+
+ECRA не требует унгварского алфавита: BPE строится из самого корпуса, поэтому
+подходят русский, английский, код или смешанные данные. Полная инструкция —
+[`guides/TRAIN_ON_ANY_DATASET.md`](guides/TRAIN_ON_ANY_DATASET.md).
+
+Короткий путь для JSONL с полем `text`:
+
+```powershell
+python tools/prepare_text_dataset.py --input data\records.jsonl `
+    --text-column text --dedupe --shuffle --seed 42 --out data\corpus.txt
+
+python train_bpe.py --input data\corpus.txt --out runs\my_dataset `
+    --d 128 --layers 3 --seq-len 256 --epochs 20 --device cpu
+```
+
+`tools/prepare_text_dataset.py` понимает JSONL/JSON/CSV/TSV/TXT и
+опционально Parquet; поддерживает чаты `messages` (`role/content` или
+`from/value`), пары `question`/`answer`, выбор `--text-columns`, папки,
+`--dedupe`, `--shuffle`, `--max-records` и `--stats-json`. Готовые
+примеры лежат в `examples/non_ungvar_demo/`.
 
 ## ECRA Studio — HTML-интерфейс: загрузка txt → BPE → живое обучение
 
@@ -422,7 +447,7 @@ $env:PYTHONPATH = "$PWD\.deps;$PWD"
 python -m unittest discover -s tests -t . -v
 ```
 
-Покрыто (63 теста, все проходят):
+Покрыто (67 тестов, все проходят):
 
 * форма/тип `logits`, форма `h` и conv-кэшей, веса-связывание `head.weight is emb.weight` и после шага AdamW, round-trip `state_dict`;
 * точное число параметров для нескольких конфигураций; начальный CE ≈ `ln(V)`; dropout не влияет в `eval()`;
@@ -435,6 +460,7 @@ python -m unittest discover -s tests -t . -v
 * токенизаторы byte/char, round-trip Unicode/UTF-8, ошибки неизвестного символа;
 * end-to-end `main(["train", ...])` на маленьком char-корпусе → `best.pt`, `metrics.json`, затем `main(["generate", ...])`.
 * собственный BPE: старт char-level, два прохода по умолчанию, включительные `min_freq`/`min_len`, взвешенный подсчёт по чанкам, детерминированность, JSON round-trip, обратимость на Unicode, ошибки для неизвестного символа;
+* конвертер произвольных не-унгварских датасетов: JSONL с выбором/дубликатами, CSV с несколькими полями, колоночный JSON и вложенные колонки, чаты `messages` и пары вопрос-ответ;
 * отдельная программа `train_bpe.py`: `.txt` → `tokenizer.json` + `tokenized_ids.json` → обучение → `best.pt` + `metrics.json`, а затем `ecra generate` из этого checkpoint.
 * ECRA Studio: реальный HTTP-сервер на порту 0 → `GET /` содержит `studio.html` (включая `multiple` для `fileInput` и список `fileList`); `POST /api/jobs` с текстом → живой снимок → статус `done`; проверяются BPE-статистика, 6 шагов обучения, история и test-метрики, скачивание всех четырёх артефактов (включая `PK`-сигнатуру `best.pt`), генерация из checkpoint, `409` при второй активной задаче, отмена и запуск новой задачи после неё, auto `seq_len`, валидация параметров и ошибки API.
 * ECRA Studio, принудительное продолжение: `POST /api/jobs/<id>/continue` создаёт дочернюю задачу из `best.pt` с `warmup=0`, новым LR и отключённым early stopping (`force=true`); проверены 2 дополнительные эпохи, `parent_job_id`, сохранение и неизменность исходной задачи, артефакты/снимок, `400` на неверные параметры.
