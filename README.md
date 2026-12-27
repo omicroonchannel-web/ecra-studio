@@ -334,8 +334,8 @@ idx [B,T] → Embedding(V×d) → ECRA Block × N → LayerNorm → Linear(d→V
 
 | Версия | Job | Архитектура | Параметров | Best val loss | Test loss | Test PPL | Папка / архив |
 |---|---|---|---:|---:|---:|---:|---|
-| **RetirBas 2.0** (новый корпус, вне рейтинга) | `fe3e68ea8d60` | `d=96`, 2 слоя | 267 078 | 1.4494 | 1.4691 | 4.345 | `saved_models/RetirBas-2.0/`, `saved_models/RetirBas-2.0.zip` |
 | **RetirBas 2.5** (расширенный корпус, вне рейтинга) | `aa8676d23bb2` | `d=96`, 1 слой | 188 355 | **1.2787** | **1.2699** | **3.561** | `saved_models/RetirBas-2.5/`, `saved_models/RetirBas-2.5.zip` |
+| **RetirBas 2.0** (новый корпус, вне рейтинга) | `fe3e68ea8d60` | `d=96`, 2 слоя | 267 078 | 1.4494 | 1.4691 | 4.345 | `saved_models/RetirBas-2.0/`, `saved_models/RetirBas-2.0.zip` |
 | **RetirBas 1.5** (seed-ансамбль: RetirBas 1.1.5 + A–D) | seeds 42–46 | 5 × (`d=256`, 1 слой) | 3 658 255 суммарно | **2.9752** | **2.8355** | **17.039** | `saved_models/RetirBas-1.5/`, `saved_models/RetirBas-1.5.zip` |
 | RetirBas 0.8 (seed-ансамбль: RetirBas 0.6 + A–D) | seeds 42–46 | 5 × (`d=64`, 1 слой) | 300 495 суммарно | 3.0289 | 2.8505 | 17.30 | `saved_models/RetirBas-0.8/`, `saved_models/RetirBas-0.8.zip` |
 | **RetirBas 1.7** (одна модель: RMSNorm + 3 MTP-головы, KD seed 53) | distillation variant | `d=256`, 1 слой | 867 587 | **3.0626** | **2.8853** | **17.910** | `saved_models/RetirBas-1.7/`, `saved_models/RetirBas-1.7.zip` |
