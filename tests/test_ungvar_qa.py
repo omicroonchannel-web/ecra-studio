@@ -1,10 +1,12 @@
 import unittest
+import random
 from pathlib import Path
 
 import torch
 
 from experiments.ungvar_qa_sft import build_items, format_prompt, load_tokenizer, normalize, token_f1
 from experiments.ungvar_qa_mtp4_all import masked_mtp_loss
+from experiments.ungvar_qa_strong import length_bucketed_batches
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -53,6 +55,21 @@ class UngvarQAUtilityTests(unittest.TestCase):
         loss, per_head = masked_mtp_loss([main_logits, second_logits], targets, [0.0, 1.0])
         self.assertEqual(len(per_head), 2)
         self.assertLess(loss.item(), 1e-4)
+
+    def test_length_bucketed_batches_cover_every_item_once_with_less_padding(self):
+        lengths = [11] * 10 + [80] * 10 + [170] * 10
+        batches = length_bucketed_batches(lengths, 4, random.Random(7), bucket_width=16)
+        flat = [index for batch in batches for index in batch]
+        self.assertEqual(sorted(flat), list(range(30)))
+        self.assertEqual(len(flat), 30)
+        padded = sum(max(lengths[i] for i in batch) * len(batch) for batch in batches)
+        random_order = list(range(30))
+        random.Random(7).shuffle(random_order)
+        padded_random = sum(
+            max(lengths[i] for i in random_order[start : start + 4]) * len(random_order[start : start + 4])
+            for start in range(0, 30, 4)
+        )
+        self.assertLess(padded, padded_random)
 
 
 if __name__ == "__main__":

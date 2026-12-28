@@ -143,6 +143,31 @@ def encode_extra_nonqa_jsonl(path: Path, tokenizer: Any, heldout_lines: set[str]
     return encoded, stats
 
 
+def length_bucketed_batches(
+    lengths: Sequence[int], batch_size: int, rng: random.Random, bucket_width: int = 16
+) -> list[list[int]]:
+    """Shuffle within short length buckets, then form low-padding batches.
+
+    The same dataset indices are visited exactly once per epoch, but instead of
+    padding every random batch to a possibly very long v3 example, batches mix
+    only nearby lengths.  Batch order is shuffled each epoch so the optimizer
+    does not see a fixed short-to-long curriculum.
+    """
+    if batch_size < 1 or bucket_width < 1:
+        raise ValueError("batch_size and bucket_width must be positive")
+    buckets: dict[int, list[int]] = {}
+    for index, length in enumerate(lengths):
+        buckets.setdefault(int(length) // bucket_width, []).append(index)
+    ordered: list[int] = []
+    for key in sorted(buckets):
+        bucket = buckets[key]
+        rng.shuffle(bucket)
+        ordered.extend(bucket)
+    batches = [ordered[start : start + batch_size] for start in range(0, len(ordered), batch_size)]
+    rng.shuffle(batches)
+    return batches
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, required=True)
@@ -150,6 +175,8 @@ def main() -> int:
     parser.add_argument("--epochs", type=int, default=12)
     parser.add_argument("--qa-batch-size", type=int, default=32)
     parser.add_argument("--raw-batch-size", type=int, default=8)
+    parser.add_argument("--length-bucketed", action="store_true", help="group QA examples of similar length to reduce padding")
+    parser.add_argument("--bucket-width", type=int, default=16)
     parser.add_argument("--d", type=int, default=384)
     parser.add_argument("--layers", type=int, default=4)
     parser.add_argument("--heads", type=int, default=4)
@@ -417,10 +444,19 @@ def main() -> int:
     for epoch in range(args.epochs):
         epochs_run = epoch + 1
         model.train()
-        order = list(range(len(qa_train)))
-        rng.shuffle(order)
-        for start in range(0, len(qa_train), args.qa_batch_size):
-            qa_batch = [qa_train[i] for i in order[start : start + args.qa_batch_size]]
+        if args.length_bucketed:
+            qa_batches = length_bucketed_batches(
+                [len(item["input_ids"]) for item in qa_train], args.qa_batch_size, rng, args.bucket_width
+            )
+        else:
+            order = list(range(len(qa_train)))
+            rng.shuffle(order)
+            qa_batches = [
+                order[start : start + args.qa_batch_size]
+                for start in range(0, len(order), args.qa_batch_size)
+            ]
+        for qa_indices in qa_batches:
+            qa_batch = [qa_train[i] for i in qa_indices]
             qa_inputs, qa_targets = collate(qa_batch, device)
             qa_logits, _ = model.forward_all_heads(qa_inputs)
             qa_loss, _qa_heads = masked_mtp_loss(qa_logits, qa_targets, MTP_WEIGHTS)
