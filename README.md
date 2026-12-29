@@ -202,7 +202,7 @@ python yttrium.py generate
 python yttrium.py generate -m "RetirBas 0.8" -p "Lotatuna" --json
 ```
 
-Алиасы: `"0.5"` → RetirBas 0.5, `"0.6"` → RetirBas 0.6, `"0.8"` → ансамбль RetirBas 0.8, `"0.8 a"`…`"0.8 d"` → участники, `"0.9"` → дистиллированная RetirBas 0.9, `"0.9.5"` → широкая однослойная RetirBas 0.9.5, `"1.0"` → RetirBas 1.0 (d=72), `"1.1"` → дистиллированная d=72 RetirBas 1.1, `"1.1.5"` → однослойная d=256 RetirBas 1.1.5, `"1.5"` → ансамбль RetirBas 1.5, `"1.6"` → RetirBas 1.6 (RMSNorm + 3 MTP-головы), `"1.7"` → лучшая одиночная RetirBas 1.7 на старом корпусе, `"2.0"` → RetirBas 2.0 на новом объединённом корпусе, `"2.5"` → RetirBas 2.5 на расширенном корпусе, `"3.0"`/`"3.1"`/`"3.4"`/`"3.7"`/`"3.7.5"` → QA-модели RetirBas 3.x. Доступны полные имена, id папок, номера из `list`, а также `--models-dir`.
+Алиасы: `"0.5"` → RetirBas 0.5, `"0.6"` → RetirBas 0.6, `"0.8"` → ансамбль RetirBas 0.8, `"0.8 a"`…`"0.8 d"` → участники, `"0.9"` → дистиллированная RetirBas 0.9, `"0.9.5"` → широкая однослойная RetirBas 0.9.5, `"1.0"` → RetirBas 1.0 (d=72), `"1.1"` → дистиллированная d=72 RetirBas 1.1, `"1.1.5"` → однослойная d=256 RetirBas 1.1.5, `"1.5"` → ансамбль RetirBas 1.5, `"1.6"` → RetirBas 1.6 (RMSNorm + 3 MTP-головы), `"1.7"` → лучшая одиночная RetirBas 1.7 на старом корпусе, `"2.0"` → RetirBas 2.0 на новом объединённом корпусе, `"2.5"` → RetirBas 2.5 на расширенном корпусе, `"3.0"`/`"3.1"`/`"3.4"`/`"3.7"`/`"3.7.5"`/`"3.9"` → QA-модели RetirBas 3.x. Доступны полные имена, id папок, номера из `list`, а также `--models-dir`.
 
 ### Веб-интерфейс Yttrium
 
@@ -212,7 +212,7 @@ python yttrium.py serve --port 8767
 python yttrium.py serve --no-open --port 8767
 ```
 
-Страница `yttrium.html` (самодостаточные HTML/CSS/JS, без CDN): выпадающий список сохранённых моделей (26, включая QA-модели RetirBas 3.0/3.1/3.4/3.7/3.7.5) по умолчанию на **RetirBas 0.8**, карточка метрик выбранной модели, промпт, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`, кнопка генерации, копирование результата. Для модели с `task="qa"` вместо обычного промпта показываются поля **Контекст** и **Вопрос**; они отправляются в `POST /api/qa` с JSON `{model, question, context}` и возвращают `answer`. Остальные API: `GET /api/models`, `GET /api/health`, `POST /api/generate`. После `pip install -e .` доступна команда `ecra-yttrium`.
+Страница `yttrium.html` (самодостаточные HTML/CSS/JS, без CDN): выпадающий список сохранённых моделей (27, включая QA-модели RetirBas 3.0/3.1/3.4/3.7/3.7.5/3.9) по умолчанию на **RetirBas 0.8**, карточка метрик выбранной модели, промпт, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`, кнопка генерации, копирование результата. Для модели с `task="qa"` вместо обычного промпта показываются поля **Контекст** и **Вопрос**; они отправляются в `POST /api/qa` с JSON `{model, question, context}` и возвращают `answer`. Остальные API: `GET /api/models`, `GET /api/health`, `POST /api/generate`. После `pip install -e .` доступна команда `ecra-yttrium`.
 
 Одиночная модель в Yttrium вызывает обычный sliding-window `generate`; для ансамбля на каждом шаге считаются вероятности каждого участника (с temperature и repetition penalty), затем усредняются, после чего применяются top-k/top-p.
 
@@ -362,7 +362,7 @@ RetirBas 0.8 — **ансамбль из пяти моделей**: неизме
 
 **RetirBas 2.5** — модель из Studio-задачи `aa8676d23bb2`, обученная на пяти объединённых `.txt` (`вфефыуеь (1).txt + Datasetum (1).txt + ungvar_text_ull_128kb.txt + datasetum_synthetic_v1.txt + datasetum_v4_mixed.txt`): **d=96, 1 слой**, `dropout=0.15`, **188 355 параметров**, собственный BPE-словарь **969** (858 merges), 615 910 символов / 213 990 токенов, окна 1337/167/167. Обучение: 200 эпох, 16 800 шагов, `batch_size=16`, `lr=3e-4`; early stopping не сработал; **val=1.27870**, **test=1.26992**, **test PPL=3.5606**; ~6698 с (~111.6 мин) CPU. Это лучше 2.0 по val/test, но корпус, словарь и архитектура отличаются — прямое сравнение не строгое. Папка: `saved_models/RetirBas-2.5/`, архив: `saved_models/RetirBas-2.5.zip`.
 
-### RetirBas 3.0–3.7.5 — QA-модели
+### RetirBas 3.0–3.9 — QA-модели
 
 Все QA-модели используют один формат входа — `K: <context>\nQ: <question>\nA: <answer>`.
 В таблице — метрики на test-сплитах (F1 / exact match); NLL считается только по
@@ -376,11 +376,12 @@ RetirBas 0.8 — **ансамбль из пяти моделей**: неизме
 | **RetirBas 3.4** | QA v2 + raw replay | d=96, 2 слоя | 267 078 | — | 0.6756 / 0.0378 | — | — | — / 0.48858 | **1.38436 / 1.41076** |
 | **RetirBas 3.7** | QA v1 + QA v2 + raw replay | d=384, 4 слоя, 4 MTP-головы | **7 170 444** | **0.7153 / 0.1212** | **0.8544 / 0.3729** | — | — | 0.57511 / 0.23463 | 1.65029 / 1.70560 |
 | **RetirBas 3.7.5** | QA v1–v4 + raw + simple non-QA | d=384, 4 слоя, 4 MTP-головы | **7 170 444** | **0.7425 / 0.1515** | **0.8736 / 0.4502** | **0.5719 / 0** | **0.8299 / 0.4359** | **0.53928 / 0.19810** | 1.64144 / 1.67892 |
+| **RetirBas 3.9** | QA v1–v4 + raw + все текстовые non-QA | d=384, 4 слоя, 4 MTP-головы, SwiGLU, conv15, LayerScale | **8 380 816** | **0.7775 / 0.3030** | **0.8867 / 0.4948** | **0.6765 / 0** | **0.8716 / 0.5449** | **0.48987 / 0.17112** | 1.78044 / 1.80519 |
 
 Папки моделей: `saved_models/RetirBas-3.0/`, `RetirBas-3.1/`, `RetirBas-3.4/`,
-`RetirBas-3.7/`, `RetirBas-3.7.5/`; рядом с каждой — `.zip`. Все пять доступны в Yttrium в QA-режиме.
-`RetirBas 3.7.5` — лучшая по QA (v2: **F1 0.8736, EM 45.02%**, 262 из 582; v3 detailed F1 0.5719;
-v4 simple F1 0.8299), но `RetirBas 3.4` лучше по raw-тексту.
+`RetirBas-3.7/`, `RetirBas-3.7.5/`, `RetirBas-3.9/`; рядом с каждой — `.zip`. Все шесть доступны в Yttrium в QA-режиме.
+`RetirBas 3.9` — лучшая по QA (v2: **F1 0.8867, EM 49.48%**, 288 из 582; v3 detailed F1 0.6765;
+v4 simple F1 0.8716), но `RetirBas 3.4` лучше по raw-тексту.
 
 **RetirBas 3.0** — первый сохранённый QA-вариант в линейке RetirBas: `saved_models/RetirBas-3.0/`
 (`best.pt`, `tokenizer.json`, `metrics.json`, `version.json`, `predictions.jsonl`, README).
@@ -400,8 +401,8 @@ CLI: `python experiments/ungvar_qa_ask.py --id qa-0004` или
 `1.49867 / 1.52530`. **RetirBas 3.4** (`saved_models/RetirBas-3.4/`) — QA v2 + raw
 replay, инициализация из 3.1; **QA val F1 0.6774 / EM 0.0443, QA test F1 0.6756 /
 EM 0.0378**, answer NLL `0.48087 / 0.48858`, raw val/test loss `1.38436 / 1.41076`.
-Все пять — полноценные QA-модели в Yttrium (режим «Контекст / Вопрос») и в архивах
-`RetirBas-3.1.zip`, `RetirBas-3.4.zip`, `RetirBas-3.7.zip`, `RetirBas-3.7.5.zip`. На том же QA v2 test RetirBas 3.0 даёт F1
+Все шесть — полноценные QA-модели в Yttrium (режим «Контекст / Вопрос») и в архивах
+`RetirBas-3.1.zip`, `RetirBas-3.4.zip`, `RetirBas-3.7.zip`, `RetirBas-3.7.5.zip`, `RetirBas-3.9.zip`. На том же QA v2 test RetirBas 3.0 даёт F1
 0.4306 / EM 0; сравнивать F1 моделей на QA v1 и QA v2 между собой нельзя.
 
 **RetirBas 3.7** (`saved_models/RetirBas-3.7/`) — большая QA-модель, обученная
@@ -420,6 +421,19 @@ Raw val/test loss `1.6503 / 1.7056` — лучше, чем после 12-эпо�
 F1 0.5719 / EM 0; QA v4 simple F1 0.8299 / EM 0.4359**. Raw val/test loss
 `1.64144 / 1.67892`. Лучшая QA-модель по всем измеренным test-метрикам.
 
+**RetirBas 3.9** (`saved_models/RetirBas-3.9/`) — QA Strong, новая архитектура
+**с нуля**: `ECRA_MTP_RMSNormLayerScale`, d=384, 4 слоя, 4 MTP-головы,
+**8 380 816 параметров**; kernels `3,5,9,15`, dilations `1,2,4,8`, **SwiGLU**
+и обучаемые conv/GRU LayerScale. Обучение 22 эпохи (12 + 10), 5214 шагов, на всех
+QA v1–v4 (7568 train-пар) + original raw + всех simple non-QA (1079 окон) +
+train-сплиты `ungvar_text_ull_128kb` (305 окон) и
+`ungvar_dialogues_v1_54kb` (151 окно) = **2469 raw-окон**. Последние 9 эпох —
+с length-bucketed батчингом. Test: **QA v1 F1 0.7775 / EM 0.3030; QA v2 F1
+0.8867 / EM 0.4948 (288/582); QA v3 detailed F1 0.6765 / EM 0; QA v4 simple F1
+0.8716 / EM 0.5449**. QA test NLL v1–v4 `0.48987 / 0.17112 / 0.49552 /
+0.10788`; raw val/test `1.78044 / 1.80519` (хуже 3.7.5). **Лучшая QA-модель по
+всем QA test-метрикам**, но raw-текст хуже. Архив: `saved_models/RetirBas-3.9.zip`.
+
 ## Эксперименты
 
 * [experiments/README.md](experiments/README.md) — попытка **EMA + SWA** на рецепте RetirBas 0.6. EMA (0.995/0.998/0.999) и SWA по последним 3–80 эпохам не улучшили результат: лучшим остался RetirBas 0.6. Скрипт: `experiments/ema_swa.py`, полные результаты: `experiments/ema_swa_retirbas06_result.json`.
@@ -434,7 +448,7 @@ F1 0.5719 / EM 0; QA v4 simple F1 0.8299 / EM 0.4359**. Raw val/test loss
 * **MTP4 d=384×4, все датасеты**: `experiments/ungvar_qa_mtp4_all.py` обучает с нуля `ECRA_MTP_RMSNorm` на **4 MTP-головы**, `d=384`, 4 слоя, **7 170 444 параметра**, одновременно на QA v1 + QA v2 + raw replay. Первый этап — 12 эпох, 1968 шагов, ~7030 с CPU: QA v2 test F1 0.7909 / EM 0.1649 (96/582); QA v1 F1 0.6609 / EM 0.0455. Затем **доп. обучение ещё 8 эпох** (1312 шагов, 5428 с) от `all_v2/best.pt`: **QA v2 test F1 0.8544 / EM 0.3729 (217/582)**, QA v1 F1 0.7153 / EM 0.1212; QA test NLL 0.57511 / 0.23463; raw val/test **1.6503/1.7056** (было 1.8057/1.8864, у 3.4 — 1.3844/1.4108). Val всё ещё улучшался на последней эпохе, early stopping не сработал. Сохранено как **RetirBas 3.7** (`saved_models/RetirBas-3.7/`); исходный рабочий чекпоинт — `runs/ungvar_mtp4/all_v2_cont1/best.pt`. Подробности — в [experiments/README.md](experiments/README.md).
 * **QA Next — новый лучший QA-кандидат и сохранён как RetirBas 3.7.5 (W1/v2 завершён)**: план в [experiments/QA_NEXT_PROJECT.md](experiments/QA_NEXT_PROJECT.md). Warm-start от **RetirBas 3.7** (d=384, 4 слоя, 4 MTP-головы, 7 170 444 параметра), `seq_len=192`, 8 эпох, `lr=1e-4`. Обучение на всех QA v1–v4 (7568 train-пар) + original raw (934 окна) + все простые non-QA корпуса (+1079 окон: синтетика v1/v4, Datasetum v3, ULL, словарь, word-form лексиконы), итого raw train 2013 окон. **Test F1/EM: QA v1 0.7425 / 0.1515, QA v2 0.8736 / 0.4502, QA v3 detailed 0.5719 / 0, QA v4 simple 0.8299 / 0.4359**; raw val/test loss `1.6414 / 1.6789`. Все измеренные метрики лучше 3.7 (v1 0.7153/0.1212, v2 0.8544/0.3729, raw 1.6503/1.7056); v3 NLL 2.6617 → 0.57776. Сохранён как **RetirBas 3.7.5**: `saved_models/RetirBas-3.7.5/` и `.zip`, доступен в Yttrium. Рабочий чекпоинт: `runs/qa_next/v2/best.pt`; результат: `experiments/ungvar_qa_next_v2_result.json`. Скрипт: `experiments/ungvar_qa_next.py`.
 * **QA Distill — компактный студент RetirBas 3.7.5**: `experiments/ungvar_qa_distill.py`, план и результаты в [experiments/QA_DISTILL_PROJECT.md](experiments/QA_DISTILL_PROJECT.md). Учитель — 3.7.5; студент с нуля — d=256, 3 слоя, 4 MTP-головы, **2 806 537 параметров** (в 2.56 раза меньше), все QA v1–v4 + raw/simple-nonQA (2013 окон). KD main-головы: `T=2`, `alpha=0.8` soft teacher CE + hard CE; aux-головы — hard MTP. 8 эпох, 1896 шагов. Test F1/EM: QA v1 `0.4495 / 0.0152`, QA v2 `0.5409 / 0.0052`, QA v3 detailed `0.4414 / 0`, QA v4 simple `0.5832 / 0.0192`; raw val/test `2.5099 / 2.5964`. Качество заметно ниже 3.7.5, студент недообучен. Чекпоинт: `runs/qa_distill/s256x3_v1/best.pt`; результат: `experiments/ungvar_qa_distill_v1_result.json`. В `saved_models` не сохранён.
-* **QA Strong — обучение завершено за 22 эпохи (SwiGLU + conv15 + LayerScale)**: проект [experiments/QA_STRONG_PROJECT.md](experiments/QA_STRONG_PROJECT.md). Модель с нуля (`conv4_swiglu_v2`, 12 эпох) + 10 эпох дообучения с length-bucketed батчингом (`cont1` + `cont2_bucket`): `ECRA_MTP_RMSNormLayerScale`, d=384, 4 слоя, 4 MTP-головы, **8 380 816 параметров**; kernels `3,5,9,15`, dilations `1,2,4,8`; SwiGLU; conv/GRU LayerScale; `seq_len=192`. Все QA v1–v4 (7568 train-пар) + original raw + simple non-QA (1079 окон) + train-сплиты **ungvar_text_ull_128kb** (305 окон) и **ungvar_dialogues_v1_54kb** (151 окно) = **2469 raw-окон**. Итоговый test F1/EM: QA v1 `0.7775 / 0.3030`, QA v2 `0.8867 / 0.4948`, QA v3 detailed `0.6765 / 0`, QA v4 simple `0.8716 / 0.5449`; QA NLL `0.4899 / 0.1711 / 0.4955 / 0.1079`; raw val/test `1.7804 / 1.8052`. **Все QA-метрики лучше 3.7.5**, но raw хуже; общий selection `2.0599` против `1.9760`. Финальный чекпоинт: `runs/qa_strong/conv4_swiglu_v2_cont2_bucket/best.pt`; результат: `experiments/ungvar_qa_strong_cont2_result.json`; в `saved_models` пока не сохранён. Скрипт: `experiments/ungvar_qa_strong.py`.
+* **QA Strong — обучение завершено за 22 эпохи (SwiGLU + conv15 + LayerScale)**: проект [experiments/QA_STRONG_PROJECT.md](experiments/QA_STRONG_PROJECT.md). Модель с нуля (`conv4_swiglu_v2`, 12 эпох) + 10 эпох дообучения с length-bucketed батчингом (`cont1` + `cont2_bucket`): `ECRA_MTP_RMSNormLayerScale`, d=384, 4 слоя, 4 MTP-головы, **8 380 816 параметров**; kernels `3,5,9,15`, dilations `1,2,4,8`; SwiGLU; conv/GRU LayerScale; `seq_len=192`. Все QA v1–v4 (7568 train-пар) + original raw + simple non-QA (1079 окон) + train-сплиты **ungvar_text_ull_128kb** (305 окон) и **ungvar_dialogues_v1_54kb** (151 окно) = **2469 raw-окон**. Итоговый test F1/EM: QA v1 `0.7775 / 0.3030`, QA v2 `0.8867 / 0.4948`, QA v3 detailed `0.6765 / 0`, QA v4 simple `0.8716 / 0.5449`; QA NLL `0.4899 / 0.1711 / 0.4955 / 0.1079`; raw val/test `1.7804 / 1.8052`. **Все QA-метрики лучше 3.7.5**, но raw хуже; общий selection `2.0599` против `1.9760`. Сохранён как **RetirBas 3.9** (`saved_models/RetirBas-3.9/` и `.zip`, доступен в Yttrium). Рабочий чекпоинт: `runs/qa_strong/conv4_swiglu_v2_cont2_bucket/best.pt`; результат: `experiments/ungvar_qa_strong_cont2_result.json`. Скрипт: `experiments/ungvar_qa_strong.py`.
 * **MTP3 d=128×2 на QA v1–v4 + raw**: `experiments/ungvar_qa_mtp3_all.py` — с нуля, **3 MTP-головы**, `d=128`, 2 слоя, `seq_len=192`, **641 926 параметров**; QA v1+v2+v3 detailed+**v4 simple** (7568 train-пар) + raw replay (934 окна). 16 эпох, 3792 шага, ~109 минут CPU. Test F1/EM: QA v1 `0.4023 / 0`, QA v2 `0.4740 / 0.0034`, QA v3 detailed `0.4490 / 0`, **QA v4 simple `0.5149 / 0.0128`**; raw val/test `2.2226 / 2.3118`. Val ещё снижался — модель недообучена и слабее 3.4/3.7. Чекпоинт: `runs/ungvar_mtp3/all_v1/best.pt`; в `saved_models` пока не оформлен. Датасет: `ungvar_qa_v4_simple/`.
 * **MTP5 d=144×3, все датасеты**: `experiments/ungvar_qa_mtp5_all.py` — с нуля, **5 MTP-голов**, `d=144`, 3 слоя, `seq_len=192`, **1 209 753 параметра**; обучение на QA v1+v2+**v3 detailed** (6222 train-пар) и raw replay (934 окна). 16 эпох, 3120 шагов, 6623.5 с CPU. Test F1/EM после первой части: QA v1 `0.4426 / 0`, QA v2 `0.4996 / 0.0017`, QA v3 `0.4718 / 0`; raw val/test `2.2734 / 2.3653`. Затем дополнительное обучение с перезапусками (`all_v1_cont1` → `cont2` → `cont3`): итог **QA v1 test F1 0.4739, QA v2 F1 0.5474 / EM 0.0052, QA v3 F1 0.5099**, QA NLL `0.9563 / 0.6661 / 0.7238`, raw val/test `2.1902 / 2.2643`. Модель всё ещё слабее 3.4/3.7 и недообучена. Чекпоинт: `runs/ungvar_mtp5/all_v1_cont3/best.pt`; в `saved_models` пока не оформлен. Датасет: `ungvar_qa_v3_detailed/`. 
 * **Ungvar QA v1 — старт QA-модели**: `experiments/ungvar_qa_sft.py` делает генеративную QA-разметку `K:/Q:/A:` и считает loss только по токенам ответа. Zero-shot RetirBas 2.0: EM 0 / test F1 0.1305; SFT от 2.0: **val F1 0.4740, test F1 0.4618**, test answer NLL 2.75035 → 1.07352, но EM на test всё ещё 0 (модель путает имена/глаголы). SFT от 1.7 дал test F1 0.3610 (NLL в своей токенизации ниже — не сравнивать напрямую). Датасет: `ungvar_qa/ungvar_qa_v1.jsonl` (692 пары, 556/70/66), подробности и чекпоинты — в [experiments/README.md](experiments/README.md) и `runs/ungvar_qa/`. Лучший SFT-чекпоинт сохранён как **RetirBas 3.0** и доступен через Yttrium и `experiments/ungvar_qa_ask.py`.

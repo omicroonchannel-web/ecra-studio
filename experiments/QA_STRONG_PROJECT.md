@@ -81,7 +81,8 @@ LayerScale инициализировался единицами и выучил
 средние conv-масштабы по блокам 0.984 / 0.951 / 0.962 / 0.974,
 GRU-масштабы 1.038 / 1.053 / 1.055 / 1.092.
 Чекпоинт: `runs/qa_strong/conv4_swiglu_v2/best.pt`; результат:
-`experiments/ungvar_qa_strong_result.json`. В `saved_models` пока не сохранён.
+`experiments/ungvar_qa_strong_result.json`. Промежуточный чекпоинт; финальная
+версия после продолжения сохранена как **RetirBas 3.9** (см. конец документа).
 
 ## Продолжение (10 эпох)
 
@@ -135,6 +136,7 @@ Raw val/test loss: `1.78044 / 1.80519` (у 3.7.5 — `1.64144 / 1.67892`), то
 Финальный чекпоинт:
 `runs/qa_strong/conv4_swiglu_v2_cont2_bucket/best.pt`;
 результат: `experiments/ungvar_qa_strong_cont2_result.json`.
-В `saved_models` пока не сохранён. LayerScale после дообучения:
+Сохранён как **RetirBas 3.9**: `saved_models/RetirBas-3.9/` и
+`saved_models/RetirBas-3.9.zip`, доступен в Yttrium. LayerScale после дообучения:
 conv-means по блокам 0.981 / 0.945 / 0.957 / 0.968; GRU-means
 1.041 / 1.061 / 1.069 / 1.120.
