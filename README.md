@@ -28,7 +28,7 @@
 | `ecra/yttrium.py`, `yttrium.py` | **Yttrium** — отдельный inference-движок: выбор single-модели или seed-ансамбля, CLI и API |
 | `ecra/yttrium_web.py`, `yttrium.html` | локальный веб-интерфейс Yttrium с выпадающим выбором модели и параметров генерации |
 | `ecra/cli.py`, `ecra/__main__.py` | `python -m ecra train` / `python -m ecra generate` |
-| `tests/` | 70 unittest-тестов, включая length-bucketed QA-батчинг, конвертер произвольных датасетов, end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium, загрузку вариантов, QA-маску/метрики, QA API и выравнивание горизонтов MTP |
+| `tests/` | 71 unittest-тест, включая RetirBas Fusion router, length-bucketed QA-батчинг, конвертер произвольных датасетов, end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium, загрузку вариантов, QA-маску/метрики, QA API и выравнивание горизонтов MTP |
 
 ## Установка
 
@@ -434,6 +434,20 @@ train-сплиты `ungvar_text_ull_128kb` (305 окон) и
 0.10788`; raw val/test `1.78044 / 1.80519` (хуже 3.7.5). **Лучшая QA-модель по
 всем QA test-метрикам**, но raw-текст хуже. Архив: `saved_models/RetirBas-3.9.zip`.
 
+### RetirBas Fusion 2.5 + 3.9
+
+Практический **router-level** вариант объединения двух лучших комплементарных
+моделей: обычное продолжение текста идёт в **RetirBas 2.5**, контекстный QA —
+в **RetirBas 3.9**. Веса не смешиваются: у моделей разные токенизаторы
+(vocab969 и 798), глубина и тип (LM и QA-MTP). Роутер:
+`experiments/retirbas_fusion.py`, описание —
+[experiments/RETIRBAS_FUSION_25_39.md](experiments/RETIRBAS_FUSION_25_39.md).
+
+```powershell
+python experiments\retirbas_fusion.py text "Lotatuna" --max-new-tokens 48
+python experiments\retirbas_fusion.py qa "Naenu - utts?" --json
+```
+
 ## Эксперименты
 
 * [experiments/README.md](experiments/README.md) — попытка **EMA + SWA** на рецепте RetirBas 0.6. EMA (0.995/0.998/0.999) и SWA по последним 3–80 эпохам не улучшили результат: лучшим остался RetirBas 0.6. Скрипт: `experiments/ema_swa.py`, полные результаты: `experiments/ema_swa_retirbas06_result.json`.
@@ -467,7 +481,7 @@ $env:PYTHONPATH = "$PWD\.deps;$PWD"
 python -m unittest discover -s tests -t . -v
 ```
 
-Покрыто (70 тестов, все проходят):
+Покрыто (71 тест, все проходят):
 
 * форма/тип `logits`, форма `h` и conv-кэшей, веса-связывание `head.weight is emb.weight` и после шага AdamW, round-trip `state_dict`;
 * точное число параметров для нескольких конфигураций; начальный CE ≈ `ln(V)`; dropout не влияет в `eval()`;
