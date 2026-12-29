@@ -1,0 +1,85 @@
+{
+  "mechanism": "train only scalar gates of Progressive Graft stage 4 on mixed QA v1-v4 answer loss + raw Replay",
+  "training_steps_total": 287,
+  "selection_loss": "token-weighted QA validation NLL + raw validation NLL",
+  "baseline_gate0": {
+    "step": 0,
+    "qa_val": {
+      "qa_v1": 3.498746010404343,
+      "qa_v2": 3.2109136950374872,
+      "qa_v3_detailed": 3.4568898089055162,
+      "qa_v4_simple": 3.5297840643867398
+    },
+    "qa_mean": 3.3608664733371607,
+    "raw_val": 1.2787039916537495,
+    "selection": 4.639570464990911,
+    "gates": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "after_50_steps": {
+    "step": 50,
+    "qa_val": {
+      "qa_v1": 3.462663775013259,
+      "qa_v2": 3.1723952256239856,
+      "qa_v3_detailed": 3.42032304504108,
+      "qa_v4_simple": 3.4822596241195214
+    },
+    "qa_mean": 3.3220008561946104,
+    "raw_val": 1.2870458390398092,
+    "selection": 4.60904669523442,
+    "gates": [
+      -0.0018950380617752671,
+      -0.010275234468281269,
+      -0.0019706562161445618,
+      -0.015961779281497
+    ]
+  },
+  "best": {
+    "local_step_in_second_run": 158,
+    "total_step": 208,
+    "qa_mean": 3.29392504873314,
+    "qa_val": {
+      "qa_v1": 3.442603068936898,
+      "qa_v2": 3.1446499243714756,
+      "qa_v3_detailed": 3.390610405051839,
+      "qa_v4_simple": 3.4550345050627516
+    },
+    "raw_val": 1.3020318649272566,
+    "selection": 4.595956913660396,
+    "gates": [
+      -0.008168339729309082,
+      -0.026904482394456863,
+      -0.002594919176772237,
+      -0.009629112668335438
+    ]
+  },
+  "final": {
+    "local_step": 237,
+    "total_step": 287,
+    "qa_mean": 3.3156188245149862,
+    "qa_val": {
+      "qa_v1": 3.4682813201187175,
+      "qa_v2": 3.1653344175869362,
+      "qa_v3_detailed": 3.418756342307316,
+      "qa_v4_simple": 3.4602262602722496
+    },
+    "raw_val": 1.2936983976805247,
+    "selection": 4.609317222195511,
+    "gates": [
+      0.004225613083690405,
+      -0.02467745542526245,
+      0.00023626815527677536,
+      -0.007259375415742397
+    ]
+  },
+  "lr_first_run": 0.02,
+  "lr_second_run": 0.01,
+  "raw_weight": 1.0,
+  "best_checkpoint": "runs/grow_graft/gates_v2/stage4/best.pt",
+  "all_other_parameters_frozen": true,
+  "note": "Gate-only fit gives a small QA-NLL improvement and slightly hurts raw; not yet RetirBas 4.0, only stage-4 gate calibration."
+}
