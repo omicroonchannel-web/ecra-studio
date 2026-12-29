@@ -427,6 +427,21 @@ def load_model_from_checkpoint(
             swiglu=bool(config.get("swiglu", False)),
             mtp_heads=int(checkpoint.get("mtp_n_heads", 3)),
         )
+    elif variant == "progressive_graft":
+        from .grow import ECRA_GrowGraft
+
+        model = ECRA_GrowGraft(
+            vocab_size=int(config["vocab_size"]),
+            d=int(config["d"]),
+            n_layers=int(config["n_layers"]),
+            dropout=float(config["dropout"]),
+            seq_len=int(config["seq_len"]),
+            kernel_sizes=tuple(config.get("kernel_sizes", (3, 5, 9))),
+            dilations=tuple(config.get("dilations", (1, 2, 4))),
+            pw_hidden_mult=int(config.get("pw_hidden_mult", 2)),
+            swiglu=bool(config.get("swiglu", False)),
+            graft_source_layers=checkpoint.get("graft_source_layers", []),
+        )
     else:
         model = ECRA(**config)
     model.load_state_dict(checkpoint["model_state"])
