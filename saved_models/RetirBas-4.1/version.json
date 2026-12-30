@@ -1,0 +1,117 @@
+{
+  "name": "RetirBas 4.1",
+  "slug": "RetirBas-4.1",
+  "task": "language_model",
+  "description": "HighE extreme pure-conv ECRA: 6 blocks x 2 conv stages, no GRU, kernels up to 193; 12.94M params. Test NLL beats 3.9 on all QA v1-v4 and raw; F1/EM pending at packaging time.",
+  "model_status": "qa_f1_em_pending",
+  "saved_at": "2026-12-30T17:46:34+05:00",
+  "arch_variant": "highe",
+  "training_origin": "HighE extreme pure-conv, trained from scratch on all QA v1-v4 + raw/non-QA; 12 epochs / 2844 steps",
+  "parameter_count": 12939696,
+  "model_config": {
+    "vocab_size": 798,
+    "d": 384,
+    "n_layers": 6,
+    "dropout": 0.15,
+    "seq_len": 192,
+    "kernel_sizes": [
+      3,
+      5,
+      9,
+      17,
+      33,
+      65,
+      129,
+      193
+    ],
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      1,
+      1,
+      1
+    ],
+    "pw_hidden_mult": 2,
+    "swiglu": true
+  },
+  "highe": {
+    "local_kernels": [
+      3,
+      5,
+      9,
+      17,
+      33
+    ],
+    "local_dilations": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "global_kernels": [
+      65,
+      129,
+      193
+    ],
+    "global_dilations": [
+      1,
+      1,
+      1
+    ],
+    "stages_per_block": 2,
+    "recurrent_branch": null,
+    "full_context_kernel": 193
+  },
+  "training": {
+    "best_val_loss": 1.5378832520591867,
+    "val": {
+      "loss": 1.5378832520591867
+    },
+    "test": {
+      "loss": 1.552710780429348,
+      "perplexity": 4.724259270127732
+    },
+    "qa_val": {
+      "qa_v1": 0.28534168426436607,
+      "qa_v2": 0.15133686165144422,
+      "qa_v3_detailed": 0.4315972472722887,
+      "qa_v4_simple": 0.08942830449713263
+    },
+    "qa_test": {
+      "qa_v1": 0.45552479735726054,
+      "qa_v2": 0.1575493909332603,
+      "qa_v3_detailed": 0.43960275123391795,
+      "qa_v4_simple": 0.07776036623929124
+    },
+    "selection_val": 1.797296339766584,
+    "epochs": 12,
+    "steps": 2844
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 53054867,
+      "sha256": "3c2c6d834b2d04272cc7a7c8e43ddf41a49a7b10cd77f881fc9f0aa834e42ade"
+    },
+    "metrics.json": {
+      "bytes": 2039,
+      "sha256": "5d3d3dfab5ef1d264efb92e8db61962674289c224bf3a65b462e0743582a7636"
+    },
+    "README.md": {
+      "bytes": 2799,
+      "sha256": "72185f69258874fa1ea87af45e4dd1009ef80dd7c9f4d19508ed9beb330194c1"
+    },
+    "tokenizer.json": {
+      "bytes": 45259,
+      "sha256": "993fa89edb63cdca03a34c6e64cfdb555763aa69212fefb1ca81f2f5998bf160"
+    },
+    "training_result.json": {
+      "bytes": 6445,
+      "sha256": "180bfdef51ccd1bb6415cc89ac6eff61a7e9f710b0d2547419b7ebc2192093e6"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-4.1/best.pt')"
+}
