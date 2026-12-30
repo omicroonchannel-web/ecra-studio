@@ -1,0 +1,83 @@
+{
+  "name": "RetirBas 4.0",
+  "version": "4.0",
+  "status": "experimental_gate_trained_stage4",
+  "parameter_count": 7637975,
+  "base_model": "RetirBas 2.5",
+  "teacher_model": "RetirBas 3.9",
+  "arch_variant": "progressive_graft",
+  "model_config": {
+    "vocab_size": 969,
+    "d": 96,
+    "n_layers": 1,
+    "dropout": 0.15,
+    "seq_len": 192,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2,
+    "swiglu": false
+  },
+  "graft_source_layers": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gates": [
+    -0.008168339729309082,
+    -0.026904482394456863,
+    -0.002594919176772237,
+    -0.009629112668335438
+  ],
+  "training": {
+    "method": "train only four scalar gates on QA v1-v4 answer-only NLL + raw next-token NLL",
+    "steps": 287,
+    "lr_first_run": 0.02,
+    "lr_second_run": 0.01,
+    "raw_weight": 1.0,
+    "best_step_total": 208,
+    "best_val_loss": 1.3020318649272566,
+    "selection": 4.595956913660396,
+    "all_other_parameters_frozen": true
+  },
+  "val": {
+    "loss": 1.3020318649272566
+  },
+  "test": {
+    "loss": 1.2935819908687791,
+    "perplexity": 3.645822497397401
+  },
+  "qa_val": {
+    "qa_v1": 3.442603068936898,
+    "qa_v2": 3.1446499243714756,
+    "qa_v3_detailed": 3.390610405051839,
+    "qa_v4_simple": 3.4550345050627516
+  },
+  "qa_val_mean": 3.29392504873314,
+  "qa_test": {
+    "qa_v1": 3.33255,
+    "qa_v2": 3.10215,
+    "qa_v3_detailed": 3.43117,
+    "qa_v4_simple": 3.43682
+  },
+  "qa_test_mean": 3.2827109913063826,
+  "gate_baseline": {
+    "qa_val": {
+      "qa_v1": 3.498746010404343,
+      "qa_v2": 3.2109136950374872,
+      "qa_v3_detailed": 3.4568898089055162,
+      "qa_v4_simple": 3.5297840643867398
+    },
+    "qa_val_mean": 3.3608664733371607,
+    "raw_val": 1.2787039916537495,
+    "selection": 4.639570464990911
+  }
+}

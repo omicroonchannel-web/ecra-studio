@@ -68,6 +68,12 @@ class YttriumDiscoveryTests(unittest.TestCase):
         self.assertEqual(lm25.task, "language_model")
         self.assertEqual(lm25.parameter_count, 188355)
 
+        lm40 = resolve_model("4.0", MODELS_DIR)
+        self.assertEqual(lm40.name, "RetirBas 4.0")
+        self.assertEqual(lm40.kind, "single")
+        self.assertEqual(lm40.task, "language_model")
+        self.assertEqual(lm40.parameter_count, 7637975)
+
     def test_resolve_accepts_names_aliases_and_numbers(self):
         self.assertEqual(resolve_model("0.8", MODELS_DIR).name, "RetirBas 0.8")
         self.assertEqual(resolve_model("0.8 a", MODELS_DIR).name, "RetirBas 0.8 A")
@@ -177,6 +183,7 @@ class YttriumWebTests(unittest.TestCase):
         self.assertIn("RetirBas 3.7", names)
         self.assertIn("RetirBas 3.7.5", names)
         self.assertIn("RetirBas 3.9", names)
+        self.assertIn("RetirBas 4.0", names)
         ensemble = next(m for m in payload["models"] if m["name"] == "RetirBas 0.8")
         self.assertEqual(ensemble["kind"], "ensemble")
         self.assertEqual(ensemble["n_members"], 5)

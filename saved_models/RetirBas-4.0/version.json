@@ -1,0 +1,87 @@
+{
+  "name": "RetirBas 4.0",
+  "slug": "RetirBas-4.0",
+  "task": "language_model",
+  "description": "Progressive Graft: trained RetirBas 2.5 + four gated 3.9 blocks (7.64M params). Gate-only calibration: QA val NLL 3.361->3.294, raw 1.279->1.302. Experimental 4.0; QA F1/EM not yet competitive.",
+  "saved_at": "2026-12-30T12:11:34+05:00",
+  "base_model": "RetirBas 2.5",
+  "teacher_model": "RetirBas 3.9",
+  "training_origin": "Progressive Graft stage 4; only scalar gates trained on mixed QA v1-v4 + raw replay",
+  "parameter_count": 7637975,
+  "model_config": {
+    "vocab_size": 969,
+    "d": 96,
+    "n_layers": 1,
+    "dropout": 0.15,
+    "seq_len": 192,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2,
+    "swiglu": false
+  },
+  "arch_variant": "progressive_graft",
+  "graft_source_layers": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gates": [
+    -0.008168339729309082,
+    -0.026904482394456863,
+    -0.002594919176772237,
+    -0.009629112668335438
+  ],
+  "gate_training": {
+    "steps": 287,
+    "best_step_total": 208,
+    "selection": 4.595956913660396,
+    "parameter_count": 7637975
+  },
+  "training": {
+    "method": "train only four scalar gates on QA v1-v4 answer-only NLL + raw next-token NLL",
+    "best_val_loss": 1.3020318649272566,
+    "val": {
+      "loss": 1.3020318649272566
+    },
+    "test": {
+      "loss": 1.2935819908687791,
+      "perplexity": 3.645822497397401
+    },
+    "qa_val_mean": 3.29392504873314,
+    "qa_test_mean": 3.2827109913063826,
+    "selection": 4.595956913660396,
+    "parameter_count": 7637975
+  },
+  "files": {
+    "best.pt": {
+      "bytes": 30985146,
+      "sha256": "c201fdcc32a3f2deee9adc16a453edf7f618f856029319a8ea4300b6ddd41e39"
+    },
+    "gate_training_report.json": {
+      "bytes": 1841,
+      "sha256": "d6655bb643dd51f1445f2df0d55e3c6f3b5797b44bbeb0f94fdaeb9015ed082c"
+    },
+    "metrics.json": {
+      "bytes": 1930,
+      "sha256": "1fd905792b843086885fbf5b6acfa114b0c5383a487276072ffc18e34da08469"
+    },
+    "README.md": {
+      "bytes": 3039,
+      "sha256": "530ef38372974b7af54e7d4f84445da68c1d6befea7074778c0ede65118b3e78"
+    },
+    "tokenizer.json": {
+      "bytes": 56231,
+      "sha256": "327217d0ac25feafbe51edf6972f57e8d507cc1e97e8aa712f4d6cef6543ca80"
+    }
+  },
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-4.0/best.pt')"
+}
