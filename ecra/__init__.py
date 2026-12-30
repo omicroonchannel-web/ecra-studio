@@ -26,6 +26,7 @@ from .training import (
     train_ecra,
 )
 from .variants import ECRA_MTP_RMSNorm, ECRA_MTP_RMSNormLayerScale, RMSNorm
+from .highe import ECRA_HighE
 
 __version__ = "0.1.0"
 
@@ -42,6 +43,7 @@ __all__ = [
     "ECRAState",
     "ECRA_MTP_RMSNorm",
     "ECRA_MTP_RMSNormLayerScale",
+    "ECRA_HighE",
     "ECRABlock",
     "EvalMetrics",
     "RMSNorm",

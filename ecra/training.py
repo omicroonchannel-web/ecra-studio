@@ -442,6 +442,19 @@ def load_model_from_checkpoint(
             swiglu=bool(config.get("swiglu", False)),
             graft_source_layers=checkpoint.get("graft_source_layers", []),
         )
+    elif variant == "highe":
+        from .highe import ECRA_HighE
+
+        model = ECRA_HighE(
+            vocab_size=int(config["vocab_size"]),
+            d=int(config["d"]),
+            n_layers=int(config["n_layers"]),
+            dropout=float(config["dropout"]),
+            seq_len=int(config["seq_len"]),
+            pw_hidden_mult=int(config.get("pw_hidden_mult", 2)),
+            swiglu=bool(config.get("swiglu", True)),
+            mtp_heads=int(checkpoint.get("mtp_n_heads", 4)),
+        )
     else:
         model = ECRA(**config)
     model.load_state_dict(checkpoint["model_state"])

@@ -42,6 +42,7 @@ import torch.nn.functional as F
 from ecra import evaluate, learning_rate_at_step, load_model_from_checkpoint, make_windows, split_contiguous
 from ecra.data import pad_batch
 from ecra.variants import ECRA_MTP_RMSNormLayerScale
+from ecra.highe import ECRA_HighE
 from experiments.arch_mtp_rmsnorm import mtp_loss
 from experiments.ungvar_qa_mtp4_all import atomic_torch_save, evaluate_tasks, masked_mtp_loss, save_json
 from experiments.ungvar_qa_sft import build_items, collate, evaluate_answer_loss, evaluate_generation, load_records, load_tokenizer
@@ -173,6 +174,8 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--init", type=Path, default=None, help="optional checkpoint for a continuation run")
     parser.add_argument("--epochs", type=int, default=12)
+    parser.add_argument("--arch", choices=["strong", "highe"], default="strong",
+                        help="strong = SwiGLU/conv15/LayerScale ECRA; highe = pure two-stage Extreme Conv")
     parser.add_argument("--qa-batch-size", type=int, default=32)
     parser.add_argument("--raw-batch-size", type=int, default=8)
     parser.add_argument("--length-bucketed", action="store_true", help="group QA examples of similar length to reduce padding")
@@ -254,6 +257,8 @@ def main() -> int:
         additional_nonqa_stats[name] = stats
     raw_train = raw_train + extra_nonqa_windows
 
+    if args.arch == "highe" and args.init is not None:
+        raise ValueError("--init is not implemented for --arch highe; HighE is trained from scratch")
     if args.init is not None:
         base_model, init_checkpoint = load_model_from_checkpoint(args.init, map_location="cpu")
         if (base_model.config.d != args.d or base_model.config.n_layers != args.layers
@@ -284,6 +289,17 @@ def main() -> int:
             f"warm-started from {args.init}; new LayerScale params: {len(missing)}; "
             f"sequence window extended to {SEQ_LEN}",
             flush=True,
+        )
+    elif args.arch == "highe":
+        model = ECRA_HighE(
+            vocab_size=len(tokenizer.vocab),
+            d=args.d,
+            n_layers=args.layers,
+            dropout=args.dropout,
+            seq_len=SEQ_LEN,
+            pw_hidden_mult=2,
+            swiglu=True,
+            mtp_heads=args.heads,
         )
     else:
         model = ECRA_MTP_RMSNormLayerScale(
@@ -369,9 +385,9 @@ def main() -> int:
             bad = 0
             payload = {
                 "format_version": 1,
-                "arch_variant": "mtp_rmsnorm_layerscale",
-                "model_name": "Ungvar QA Strong ECRA (SwiGLU + LayerScale + conv15)",
-                "model_version": "strong-ecra-preview",
+                "arch_variant": "highe" if args.arch == "highe" else "mtp_rmsnorm_layerscale",
+                "model_name": "HighE Extreme Conv ECRA" if args.arch == "highe" else "Ungvar QA Strong ECRA (SwiGLU + LayerScale + conv15)",
+                "model_version": "highe-preview" if args.arch == "highe" else "strong-ecra-preview",
                 "model_config": model.config.__dict__,
                 "model_state": best_state,
                 "mtp_n_heads": model.n_heads,
@@ -387,8 +403,14 @@ def main() -> int:
                 "step": step,
                 "tokenizer": tokenizer.to_dict(),
                 "train_config": config_dict,
-                "description": "ECRA from scratch: SwiGLU MLP + conv kernels 3/5/9/15 dilations 1/2/4/8 + LayerScale; all QA v1-v4 + raw + simple non-QA; d=384, 4 layers, 4 MTP heads, seq=192",
+                "description": (
+                    "HighE: pure two-stage Extreme Conv, kernels 3/5/9/17/33 dilated + 65/129/193 full context, SwiGLU, RMSNorm; all QA v1-v4 + raw + non-QA; seq=192"
+                    if args.arch == "highe" else
+                    "ECRA from scratch: SwiGLU MLP + conv kernels 3/5/9/15 dilations 1/2/4/8 + LayerScale; all QA v1-v4 + raw + simple non-QA; d=384, 4 layers, 4 MTP heads, seq=192"
+                ),
             }
+            if args.arch == "highe":
+                payload["highe"] = getattr(model, "highe", None)
             atomic_torch_save(payload, out / "best.pt")
         else:
             bad += 1

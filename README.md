@@ -28,7 +28,7 @@
 | `ecra/yttrium.py`, `yttrium.py` | **Yttrium** — отдельный inference-движок: выбор single-модели или seed-ансамбля, CLI и API |
 | `ecra/yttrium_web.py`, `yttrium.html` | локальный веб-интерфейс Yttrium с выпадающим выбором модели и параметров генерации |
 | `ecra/cli.py`, `ecra/__main__.py` | `python -m ecra train` / `python -m ecra generate` |
-| `tests/` | 73 unittest-теста, включая Progressive Graft 2.5+3.9, Spectral Graft 3.9→2.5, RetirBas Fusion router, length-bucketed QA-батчинг, конвертер произвольных датасетов, end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium, загрузку вариантов, QA-маску/метрики, QA API и выравнивание горизонтов MTP |
+| `tests/` | 75 unittest-тестов, включая HighE extreme-conv, Progressive Graft 2.5+3.9, Spectral Graft 3.9→2.5, RetirBas Fusion router, length-bucketed QA-батчинг, конвертер произвольных датасетов, end-to-end прогоны CLI, BPE-программы, HTTP API Studio, Yttrium, загрузку вариантов, QA-маску/метрики, QA API и выравнивание горизонтов MTP |
 
 ## Установка
 
@@ -458,6 +458,7 @@ python experiments\retirbas_fusion.py qa "Naenu - utts?" --json
 ## Эксперименты
 
 * **Spectral Graft 3.9 → 2.5**: собственный механизм встройки готовых весов старшей модели в архитектуру 2.5 без роутера. 704 общих токена → ridge-мост латентного пространства `384→96`; свёртки/GRU/MLP четырёх блоков 3.9 спектрально проецируются, SwiGLU-768 сжимается в SiLU-192 через SVD, четыре residual-блока складываются в один блок 2.5; результат — один `best.pt` на 188 355 параметров. Реализация: `ecra/graft.py`, CLI: `experiments/graft_39_into_25.py`, описание: [experiments/GRAFT_39_INTO_25.md](experiments/GRAFT_39_INTO_25.md), чекпоинт: `runs/graft/RetirBas39_to_25_alpha002/best.pt`. Прямой graft без дообучения чуть ухудшает raw val (`1.278704 → 1.279613` при α=0.002) — это первичная проекция для калибровки/дообучения, а не готовый рекорд.
+* **HighE — предельный Extreme Conv**: новая `ECRA_HighE` без GRU, 6 блоков × 2 чисто свёрточные residual-стадии = 12 свёрточных стадий, **12 939 696 параметров**. Local bank: kernels `3,5,9,17,33`, dilations `1,2,4,8,16`; global bank: `65,129,193` при dilation 1 — ядро 193 покрывает весь контекст окна 192. В каждой стадии RMSNorm → обучаемый softmax-гейт по свёрткам → SwiGLU → LayerScale. Запущено обучение с нуля (`runs/highe/highe_v1`, 12 эпох, 2844 шага, все QA v1–v4 + raw/non-QA, length-bucketed). Реализация: `ecra/highe.py`, режим `--arch highe` в `experiments/ungvar_qa_strong.py`, проект: [experiments/HIGHE_PROJECT.md](experiments/HIGHE_PROJECT.md). Первые 10 шагов ≈191 с; это намеренно тяжёлый эксперимент.
 * **Progressive Graft 2.5 + 3.9**: выращивание обученной 2.5 без потери исходного поведения. 3.9 разбирается на четыре полноценных блока d384; каждый подключается к потоку 2.5 через обучаемые мосты `96↔384` и скалярный gate, инициализированный нулём. Stage 1–4: 2 050 760 → 3 913 165 → 5 775 570 → 7 637 975 параметров, каждый добавляет +1 862 405. При gate=0 логиты бит-в-бит равны 2.5. **Гейты stage4 обучены** (`experiments/train_graft_gates.py`, 287 шагов, только 4 gate): QA mean val NLL `3.36087 → 3.29393`, raw `1.27870 → 1.30203`, selection `4.63957 → 4.59596`. Лучшее gates `[-0.00817,-0.02690,-0.00259,-0.00963]`, чекпоинт `runs/grow_graft/gates_v2/stage4/best.pt`. Это небольшой выигрыш, но QA всё ещё далёк от 3.9; RetirBas 4.0 пока не сохранён. Реализация: `ecra/grow.py`, сборка: `experiments/grow_graft_39.py`, описание: [experiments/GROW_GRAFT_39.md](experiments/GROW_GRAFT_39.md).
 * [experiments/README.md](experiments/README.md) — попытка **EMA + SWA** на рецепте RetirBas 0.6. EMA (0.995/0.998/0.999) и SWA по последним 3–80 эпохам не улучшили результат: лучшим остался RetirBas 0.6. Скрипт: `experiments/ema_swa.py`, полные результаты: `experiments/ema_swa_retirbas06_result.json`.
 * **Seed-ensemble 4 + 1**: RetirBas 0.6 (seed 42) + seeds 43–46, усреднение вероятностей. Ансамбль из 5 моделей: `val_loss=3.0289`, `test_loss=2.8505`, `test PPL=17.30` (у RetirBas 0.6: 3.3478 / 3.1513 / 23.37). Скрипт: `experiments/seed_ensemble.py`, результаты: `experiments/seed_ensemble_retirbas06_result.json`, чекпоинты: `runs/seed_ensemble/`.
@@ -490,7 +491,7 @@ $env:PYTHONPATH = "$PWD\.deps;$PWD"
 python -m unittest discover -s tests -t . -v
 ```
 
-Покрыто (73 теста, все проходят):
+Покрыто (75 тестов, все проходят):
 
 * форма/тип `logits`, форма `h` и conv-кэшей, веса-связывание `head.weight is emb.weight` и после шага AdamW, round-trip `state_dict`;
 * точное число параметров для нескольких конфигураций; начальный CE ≈ `ln(V)`; dropout не влияет в `eval()`;
