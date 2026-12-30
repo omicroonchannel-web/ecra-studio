@@ -524,17 +524,28 @@ def main() -> int:
         raise RuntimeError("no checkpoint was saved")
     model.load_state_dict(best_state)
     model.eval()
-    scale_summary = {
-        f"block_{index}": {
-            "conv_mean": float(block.conv_scale.mean()),
-            "conv_min": float(block.conv_scale.min()),
-            "conv_max": float(block.conv_scale.max()),
-            "gru_mean": float(block.gru_scale.mean()),
-            "gru_min": float(block.gru_scale.min()),
-            "gru_max": float(block.gru_scale.max()),
+    if args.arch == "highe":
+        scale_summary = {
+            f"block_{index}_stage_{stage_index}": {
+                "conv_mean": float(stage.conv_scale.mean()),
+                "conv_min": float(stage.conv_scale.min()),
+                "conv_max": float(stage.conv_scale.max()),
+            }
+            for index, block in enumerate(model.blocks)
+            for stage_index, stage in enumerate(block.stages)
         }
-        for index, block in enumerate(model.blocks)
-    }
+    else:
+        scale_summary = {
+            f"block_{index}": {
+                "conv_mean": float(block.conv_scale.mean()),
+                "conv_min": float(block.conv_scale.min()),
+                "conv_max": float(block.conv_scale.max()),
+                "gru_mean": float(block.gru_scale.mean()),
+                "gru_min": float(block.gru_scale.min()),
+                "gru_max": float(block.gru_scale.max()),
+            }
+            for index, block in enumerate(model.blocks)
+        }
     print("residual scale summary:", json.dumps(scale_summary, ensure_ascii=False), flush=True)
     print("training done; computing final losses and generations...", flush=True)
     final_metrics = {
