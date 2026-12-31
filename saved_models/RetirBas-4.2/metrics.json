@@ -1,0 +1,475 @@
+{
+  "name": "RetirBas 4.2",
+  "version": "4.2",
+  "status": "qa_verified",
+  "parameter_count": 431886,
+  "arch_variant": "standard_ecra",
+  "model_config": {
+    "vocab_size": 1135,
+    "d": 120,
+    "n_layers": 2,
+    "dropout": 0.1,
+    "seq_len": 128,
+    "kernel_sizes": [
+      3,
+      5,
+      9
+    ],
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "pw_hidden_mult": 2,
+    "swiglu": false
+  },
+  "base_model": "Studio job d7f91068ef1f (ECRA d120, 2 layers, vocab1135)",
+  "tokenizer": {
+    "vocab_size": 1135,
+    "source": "Studio job d7f91068ef1f"
+  },
+  "val": {
+    "n": 966,
+    "exact_match": 0.0010351966873706005,
+    "exact_match_casefold": 0.0010351966873706005,
+    "token_f1": 0.46579747148180606,
+    "by_kind": {
+      "detailed_action": {
+        "n": 26,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.4031722733379013
+      },
+      "detailed_possession": {
+        "n": 23,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.36656552605527276
+      },
+      "detailed_quantity": {
+        "n": 25,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.4191314690132096
+      },
+      "detailed_where": {
+        "n": 26,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3822368002727666
+      },
+      "detailed_yesno": {
+        "n": 25,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3926094547337069
+      },
+      "greeting": {
+        "n": 4,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.0
+      },
+      "how_are_you": {
+        "n": 3,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.06060606060606061
+      },
+      "possession_what": {
+        "n": 9,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.43097643097643096
+      },
+      "preference": {
+        "n": 3,
+        "exact_match": 0.3333333333333333,
+        "exact_match_casefold": 0.3333333333333333,
+        "f1": 0.7777777777777778
+      },
+      "quantity": {
+        "n": 64,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.4505208333333333
+      },
+      "reading_comprehension": {
+        "n": 15,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.441969696969697
+      },
+      "simple_poss_yesno": {
+        "n": 8,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.6951048951048951
+      },
+      "simple_quantity": {
+        "n": 2,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5
+      },
+      "simple_wh_object": {
+        "n": 7,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5
+      },
+      "simple_when": {
+        "n": 3,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5090909090909091
+      },
+      "simple_where_yesno": {
+        "n": 3,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5223665223665224
+      },
+      "simple_yesno_you": {
+        "n": 25,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.566097902097902
+      },
+      "simple_yesno_you_future": {
+        "n": 24,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.47390248640248633
+      },
+      "simple_yesno_you_past": {
+        "n": 29,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.515990905646078
+      },
+      "simple_yesno_youpl": {
+        "n": 33,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5227378681924135
+      },
+      "simple_yesno_youpl_future": {
+        "n": 17,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5273001508295626
+      },
+      "simple_yesno_youpl_past": {
+        "n": 23,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5077531164487686
+      },
+      "smalltalk": {
+        "n": 2,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.6666666666666667
+      },
+      "smalltalk_v2": {
+        "n": 1,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3636363636363636
+      },
+      "time_when": {
+        "n": 54,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3808765308765309
+      },
+      "wh_object": {
+        "n": 141,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3773787284425582
+      },
+      "wh_subject": {
+        "n": 74,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.4425304425304426
+      },
+      "where_direction": {
+        "n": 12,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3541666666666667
+      },
+      "where_located": {
+        "n": 22,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.4201659451659452
+      },
+      "where_origin": {
+        "n": 8,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.13125000000000003
+      },
+      "yes_no_transitive": {
+        "n": 255,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5672742655268607
+      }
+    },
+    "answer_loss": 0.9014073388876871
+  },
+  "test": {
+    "n": 931,
+    "exact_match": 0.00322234156820623,
+    "exact_match_casefold": 0.00322234156820623,
+    "token_f1": 0.4639423369474992,
+    "by_kind": {
+      "courtesy": {
+        "n": 1,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.0
+      },
+      "detailed_action": {
+        "n": 26,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.40502474543710776
+      },
+      "detailed_possession": {
+        "n": 25,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.33968311759652264
+      },
+      "detailed_quantity": {
+        "n": 27,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.4032930412432115
+      },
+      "detailed_where": {
+        "n": 26,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3569562023331339
+      },
+      "detailed_yesno": {
+        "n": 23,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3913428768287809
+      },
+      "greeting": {
+        "n": 1,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.0
+      },
+      "intro": {
+        "n": 2,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.625
+      },
+      "possession_what": {
+        "n": 6,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.4166666666666667
+      },
+      "preference": {
+        "n": 1,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3333333333333333
+      },
+      "quantity": {
+        "n": 52,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.40076923076923077
+      },
+      "reading_comprehension": {
+        "n": 15,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3452059052059052
+      },
+      "simple_poss_yesno": {
+        "n": 6,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5275446775446775
+      },
+      "simple_wh_object": {
+        "n": 11,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5681818181818182
+      },
+      "simple_when": {
+        "n": 2,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.34848484848484845
+      },
+      "simple_where_yesno": {
+        "n": 5,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5524110671936759
+      },
+      "simple_yesno_you": {
+        "n": 18,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5656695156695156
+      },
+      "simple_yesno_you_future": {
+        "n": 14,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.464035964035964
+      },
+      "simple_yesno_you_past": {
+        "n": 21,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.49649239649239646
+      },
+      "simple_yesno_youpl": {
+        "n": 24,
+        "exact_match": 0.041666666666666664,
+        "exact_match_casefold": 0.041666666666666664,
+        "f1": 0.49015151515151506
+      },
+      "simple_yesno_youpl_future": {
+        "n": 24,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.542982017982018
+      },
+      "simple_yesno_youpl_past": {
+        "n": 26,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.5272880965188658
+      },
+      "smalltalk": {
+        "n": 1,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.75
+      },
+      "time_when": {
+        "n": 66,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.4130853994490358
+      },
+      "wh_object": {
+        "n": 148,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3904869154869155
+      },
+      "wh_subject": {
+        "n": 68,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.43578431372549026
+      },
+      "where_direction": {
+        "n": 14,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.3775510204081633
+      },
+      "where_located": {
+        "n": 10,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.525
+      },
+      "where_origin": {
+        "n": 11,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "f1": 0.13636363636363638
+      },
+      "yes_no_transitive": {
+        "n": 257,
+        "exact_match": 0.007782101167315175,
+        "exact_match_casefold": 0.007782101167315175,
+        "f1": 0.574618217671548
+      }
+    },
+    "answer_loss": 0.9253604129445595,
+    "answer_perplexity": 2.5227773381355134
+  },
+  "qa_val_per_dataset": {
+    "qa_v1": {
+      "n": 70,
+      "exact_match": 0.0,
+      "token_f1": 0.46514481550195835
+    },
+    "qa_v2": {
+      "n": 587,
+      "exact_match": 0.0,
+      "token_f1": 0.4671244870638598
+    },
+    "qa_v3_detailed": {
+      "n": 125,
+      "exact_match": 0.0,
+      "token_f1": 0.3931613288545724
+    },
+    "qa_v4_simple": {
+      "n": 184,
+      "exact_match": 0.005434782608695652,
+      "token_f1": 0.5111575019183714
+    }
+  },
+  "qa_test_per_dataset": {
+    "qa_v1": {
+      "n": 66,
+      "exact_match": 0.0,
+      "token_f1": 0.42187000709727984
+    },
+    "qa_v2": {
+      "n": 582,
+      "exact_match": 0.003436426116838488,
+      "token_f1": 0.4739283462646107
+    },
+    "qa_v3_detailed": {
+      "n": 127,
+      "exact_match": 0.0,
+      "token_f1": 0.3794754398627403
+    },
+    "qa_v4_simple": {
+      "n": 156,
+      "exact_match": 0.00641025641025641,
+      "token_f1": 0.5132513900072428
+    }
+  },
+  "training": {
+    "method": "QA SFT (answer-only loss) on all QA v1-v4; base = Studio job d7f91068ef1f",
+    "epochs": 12,
+    "steps": 2844,
+    "best_step": 2844,
+    "best_epoch": 12,
+    "best_val_loss": 0.9014073388876871,
+    "initial_val_loss": {
+      "loss": 1.8289983535161551,
+      "perplexity": 6.227645634044431,
+      "bits_per_token": 2.6386868544118363,
+      "tokens": 15661
+    },
+    "test_answer_loss": 0.9253604129445595
+  }
+}

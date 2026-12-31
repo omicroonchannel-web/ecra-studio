@@ -54,7 +54,7 @@ class YttriumDiscoveryTests(unittest.TestCase):
         self.assertEqual(singleton.parameter_count, 60099)
         self.assertAlmostEqual(singleton.val_loss, 3.3477957589285716, places=7)
 
-        expected_params = {"3.0": 267078, "3.1": 267078, "3.4": 267078, "3.7": 7170444, "3.7.5": 7170444, "3.9": 8380816}
+        expected_params = {"3.0": 267078, "3.1": 267078, "3.4": 267078, "3.7": 7170444, "3.7.5": 7170444, "3.9": 8380816, "4.2": 431886}
         for version, expected_count in expected_params.items():
             qa = resolve_model(version, MODELS_DIR)
             self.assertEqual(qa.name, "RetirBas " + version)
@@ -192,6 +192,7 @@ class YttriumWebTests(unittest.TestCase):
         self.assertIn("RetirBas 3.9", names)
         self.assertIn("RetirBas 4.0", names)
         self.assertIn("RetirBas 4.1", names)
+        self.assertIn("RetirBas 4.2", names)
         ensemble = next(m for m in payload["models"] if m["name"] == "RetirBas 0.8")
         self.assertEqual(ensemble["kind"], "ensemble")
         self.assertEqual(ensemble["n_members"], 5)
