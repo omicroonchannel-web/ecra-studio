@@ -179,6 +179,9 @@ def resolve_model(reference: str | int, models_dir: str | Path | None = None) ->
         return resolve_model(int(raw), models_dir=models_dir)
 
     key = _normalise_ref(raw)
+    # Explicit convenience aliases for the QA-mode name of the HighE model.
+    if key == "4.1 qa":
+        key = "4.1"
     aliases: list[tuple[str, ModelInfo]] = []
     for info in infos:
         aliases.extend(

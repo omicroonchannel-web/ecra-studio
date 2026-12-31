@@ -77,8 +77,9 @@ class YttriumDiscoveryTests(unittest.TestCase):
         lm41 = resolve_model("4.1", MODELS_DIR)
         self.assertEqual(lm41.name, "RetirBas 4.1")
         self.assertEqual(lm41.kind, "single")
-        self.assertEqual(lm41.task, "language_model")
+        self.assertEqual(lm41.task, "qa")
         self.assertEqual(lm41.parameter_count, 12939696)
+        self.assertEqual(resolve_model("4.1-qa", MODELS_DIR).name, "RetirBas 4.1")
 
     def test_resolve_accepts_names_aliases_and_numbers(self):
         self.assertEqual(resolve_model("0.8", MODELS_DIR).name, "RetirBas 0.8")

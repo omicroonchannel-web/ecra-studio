@@ -74,6 +74,17 @@ python experiments\ungvar_qa_strong.py --arch highe --out runs\highe\highe_v1 `
 
 HighE лучше 3.9 по **всем QA и raw NLL на test**, а на validation — по v2–v4,
 raw и selection; только QA v1 val чуть хуже (`0.2853` против `0.2787`).
-Это пока только loss-метрики; generation F1/EM для HighE запущена отдельно
-после восстановления отчёта. HighE сохранён как **RetirBas 4.1**:
-`saved_models/RetirBas-4.1/` и `.zip` (статус `qa_f1_em_pending`).
+### Генерационная точность
+
+| Test F1 / EM | RetirBas 3.9 | HighE |
+|---|---:|---:|
+| QA v1 | **0.7425 / 0.3030** | 0.7862 / 0.2576 |
+| QA v2 | 0.8867 / 0.4502 | **0.8910 / 0.5206** |
+| QA v3 detailed | 0.5719 / 0 | **0.7222 / 0** |
+| QA v4 simple | **0.8716 / 0.5449** | 0.8663 / 0.5128 |
+| weighted all-test | 0.8478 / 0.4221 | **0.8564 / 0.4296** |
+
+HighE лучше по среднему F1/EM на всём test (F1 +0.0086, EM +0.0075;
+400/931 vs 393/931 точных ответов), но не по каждому датасету: v1/v4 EM ниже,
+основной выигрыш дают v2 и v3. HighE сохранён как **RetirBas 4.1**:
+`saved_models/RetirBas-4.1/` и `.zip`, QA-режим `task="qa"`, алиас `4.1-qa`.

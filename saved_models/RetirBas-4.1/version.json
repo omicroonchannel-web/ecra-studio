@@ -1,9 +1,9 @@
 {
   "name": "RetirBas 4.1",
   "slug": "RetirBas-4.1",
-  "task": "language_model",
-  "description": "HighE extreme pure-conv ECRA: 6 blocks x 2 conv stages, no GRU, kernels up to 193; 12.94M params. Test NLL beats 3.9 on all QA v1-v4 and raw; F1/EM pending at packaging time.",
-  "model_status": "qa_f1_em_pending",
+  "task": "qa",
+  "description": "HighE extreme pure-conv ECRA (12.94M, no GRU); QA verified. Weighted test F1/EM 0.8564/0.4296 vs RetirBas 3.9 0.8478/0.4221.",
+  "model_status": "qa_verified",
   "saved_at": "2026-12-30T17:46:34+05:00",
   "arch_variant": "highe",
   "training_origin": "HighE extreme pure-conv, trained from scratch on all QA v1-v4 + raw/non-QA; 12 epochs / 2844 steps",
@@ -89,29 +89,569 @@
     },
     "selection_val": 1.797296339766584,
     "epochs": 12,
-    "steps": 2844
+    "steps": 2844,
+    "qa_test_mean_nll": 0.278490720224114,
+    "qa_generation": {
+      "qa_v1_val": {
+        "n": 70,
+        "exact_match": 0.3142857142857143,
+        "exact_match_casefold": 0.3142857142857143,
+        "token_f1": 0.8263027448741735,
+        "by_kind": {
+          "possession_what": {
+            "n": 8,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7875000000000001
+          },
+          "quantity": {
+            "n": 3,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.8222222222222223
+          },
+          "reading_comprehension": {
+            "n": 9,
+            "exact_match": 0.5555555555555556,
+            "exact_match_casefold": 0.5555555555555556,
+            "f1": 0.854985754985755
+          },
+          "smalltalk": {
+            "n": 2,
+            "exact_match": 0.5,
+            "exact_match_casefold": 0.5,
+            "f1": 0.875
+          },
+          "wh_object": {
+            "n": 10,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7843939393939394
+          },
+          "wh_subject": {
+            "n": 9,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.8074074074074075
+          },
+          "where_direction": {
+            "n": 3,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.6444444444444445
+          },
+          "where_located": {
+            "n": 9,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.6484126984126984
+          },
+          "where_origin": {
+            "n": 1,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.75
+          },
+          "yes_no_transitive": {
+            "n": 16,
+            "exact_match": 1.0,
+            "exact_match_casefold": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "qa_v2_val": {
+        "n": 587,
+        "exact_match": 0.5127768313458262,
+        "exact_match_casefold": 0.5127768313458262,
+        "token_f1": 0.8925853958647826,
+        "by_kind": {
+          "possession_what": {
+            "n": 1,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.75
+          },
+          "quantity": {
+            "n": 61,
+            "exact_match": 0.03278688524590164,
+            "exact_match_casefold": 0.03278688524590164,
+            "f1": 0.8092896174863388
+          },
+          "reading_comprehension": {
+            "n": 6,
+            "exact_match": 0.3333333333333333,
+            "exact_match_casefold": 0.3333333333333333,
+            "f1": 0.8297979797979799
+          },
+          "smalltalk_v2": {
+            "n": 1,
+            "exact_match": 1.0,
+            "exact_match_casefold": 1.0,
+            "f1": 1.0
+          },
+          "time_when": {
+            "n": 54,
+            "exact_match": 0.9629629629629629,
+            "exact_match_casefold": 0.9629629629629629,
+            "f1": 0.9932098765432099
+          },
+          "wh_object": {
+            "n": 131,
+            "exact_match": 0.0916030534351145,
+            "exact_match_casefold": 0.0916030534351145,
+            "f1": 0.7840388619014574
+          },
+          "wh_subject": {
+            "n": 65,
+            "exact_match": 0.046153846153846156,
+            "exact_match_casefold": 0.046153846153846156,
+            "f1": 0.8213919413919415
+          },
+          "where_direction": {
+            "n": 9,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7261904761904763
+          },
+          "where_located": {
+            "n": 13,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7181318681318682
+          },
+          "where_origin": {
+            "n": 7,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7785714285714287
+          },
+          "yes_no_transitive": {
+            "n": 239,
+            "exact_match": 0.9581589958158996,
+            "exact_match_casefold": 0.9581589958158996,
+            "f1": 0.9907859574177565
+          }
+        }
+      },
+      "qa_v3_detailed_val": {
+        "n": 125,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "token_f1": 0.718047668757172,
+        "by_kind": {
+          "detailed_action": {
+            "n": 26,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7641328978467201
+          },
+          "detailed_possession": {
+            "n": 23,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7469392982156579
+          },
+          "detailed_quantity": {
+            "n": 25,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7020730015082957
+          },
+          "detailed_where": {
+            "n": 26,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.704644021229744
+          },
+          "detailed_yesno": {
+            "n": 25,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.6734531920796363
+          }
+        }
+      },
+      "qa_v4_simple_val": {
+        "n": 184,
+        "exact_match": 0.5163043478260869,
+        "exact_match_casefold": 0.5163043478260869,
+        "token_f1": 0.8565287671265931,
+        "by_kind": {
+          "greeting": {
+            "n": 4,
+            "exact_match": 0.25,
+            "exact_match_casefold": 0.25,
+            "f1": 0.4880952380952381
+          },
+          "how_are_you": {
+            "n": 3,
+            "exact_match": 0.3333333333333333,
+            "exact_match_casefold": 0.3333333333333333,
+            "f1": 0.4666666666666666
+          },
+          "preference": {
+            "n": 3,
+            "exact_match": 0.6666666666666666,
+            "exact_match_casefold": 0.6666666666666666,
+            "f1": 0.9166666666666666
+          },
+          "simple_poss_yesno": {
+            "n": 8,
+            "exact_match": 0.75,
+            "exact_match_casefold": 0.75,
+            "f1": 0.9318181818181818
+          },
+          "simple_quantity": {
+            "n": 2,
+            "exact_match": 0.5,
+            "exact_match_casefold": 0.5,
+            "f1": 0.9000000000000001
+          },
+          "simple_wh_object": {
+            "n": 7,
+            "exact_match": 0.42857142857142855,
+            "exact_match_casefold": 0.42857142857142855,
+            "f1": 0.865079365079365
+          },
+          "simple_when": {
+            "n": 3,
+            "exact_match": 1.0,
+            "exact_match_casefold": 1.0,
+            "f1": 1.0
+          },
+          "simple_where_yesno": {
+            "n": 3,
+            "exact_match": 0.3333333333333333,
+            "exact_match_casefold": 0.3333333333333333,
+            "f1": 0.6969696969696969
+          },
+          "simple_yesno_you": {
+            "n": 25,
+            "exact_match": 0.4,
+            "exact_match_casefold": 0.4,
+            "f1": 0.8397202797202797
+          },
+          "simple_yesno_you_future": {
+            "n": 24,
+            "exact_match": 0.5416666666666666,
+            "exact_match_casefold": 0.5416666666666666,
+            "f1": 0.8691724941724942
+          },
+          "simple_yesno_you_past": {
+            "n": 29,
+            "exact_match": 0.5517241379310345,
+            "exact_match_casefold": 0.5517241379310345,
+            "f1": 0.8806366047745358
+          },
+          "simple_yesno_youpl": {
+            "n": 33,
+            "exact_match": 0.48484848484848486,
+            "exact_match_casefold": 0.48484848484848486,
+            "f1": 0.8633184996821359
+          },
+          "simple_yesno_youpl_future": {
+            "n": 17,
+            "exact_match": 0.6470588235294118,
+            "exact_match_casefold": 0.6470588235294118,
+            "f1": 0.9111476758535582
+          },
+          "simple_yesno_youpl_past": {
+            "n": 23,
+            "exact_match": 0.4782608695652174,
+            "exact_match_casefold": 0.4782608695652174,
+            "f1": 0.8577075098814229
+          }
+        }
+      },
+      "qa_v1_test": {
+        "n": 66,
+        "exact_match": 0.25757575757575757,
+        "exact_match_casefold": 0.25757575757575757,
+        "token_f1": 0.7862193362193363,
+        "by_kind": {
+          "possession_what": {
+            "n": 6,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7878787878787881
+          },
+          "quantity": {
+            "n": 7,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.8238095238095239
+          },
+          "reading_comprehension": {
+            "n": 9,
+            "exact_match": 0.3333333333333333,
+            "exact_match_casefold": 0.3333333333333333,
+            "f1": 0.6626262626262627
+          },
+          "smalltalk": {
+            "n": 1,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.75
+          },
+          "wh_object": {
+            "n": 11,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7432506887052341
+          },
+          "wh_subject": {
+            "n": 6,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.8000000000000002
+          },
+          "where_direction": {
+            "n": 8,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.6651785714285715
+          },
+          "where_located": {
+            "n": 2,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.8000000000000002
+          },
+          "where_origin": {
+            "n": 2,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.3928571428571429
+          },
+          "yes_no_transitive": {
+            "n": 14,
+            "exact_match": 1.0,
+            "exact_match_casefold": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "qa_v2_test": {
+        "n": 582,
+        "exact_match": 0.520618556701031,
+        "exact_match_casefold": 0.520618556701031,
+        "token_f1": 0.8909930895755639,
+        "by_kind": {
+          "quantity": {
+            "n": 45,
+            "exact_match": 0.044444444444444446,
+            "exact_match_casefold": 0.044444444444444446,
+            "f1": 0.8148148148148149
+          },
+          "reading_comprehension": {
+            "n": 6,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7878787878787881
+          },
+          "time_when": {
+            "n": 66,
+            "exact_match": 0.9848484848484849,
+            "exact_match_casefold": 0.9848484848484849,
+            "f1": 0.9974747474747474
+          },
+          "wh_object": {
+            "n": 137,
+            "exact_match": 0.021897810218978103,
+            "exact_match_casefold": 0.021897810218978103,
+            "f1": 0.7697154021971541
+          },
+          "wh_subject": {
+            "n": 62,
+            "exact_match": 0.04838709677419355,
+            "exact_match_casefold": 0.04838709677419355,
+            "f1": 0.813978494623656
+          },
+          "where_direction": {
+            "n": 6,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.5587301587301589
+          },
+          "where_located": {
+            "n": 8,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7937500000000002
+          },
+          "where_origin": {
+            "n": 9,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.611904761904762
+          },
+          "yes_no_transitive": {
+            "n": 243,
+            "exact_match": 0.9465020576131687,
+            "exact_match_casefold": 0.9465020576131687,
+            "f1": 0.9884917894177153
+          }
+        }
+      },
+      "qa_v3_detailed_test": {
+        "n": 127,
+        "exact_match": 0.0,
+        "exact_match_casefold": 0.0,
+        "token_f1": 0.7221985631808142,
+        "by_kind": {
+          "detailed_action": {
+            "n": 26,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.748891698244554
+          },
+          "detailed_possession": {
+            "n": 25,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7381513910644084
+          },
+          "detailed_quantity": {
+            "n": 27,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7348080669670438
+          },
+          "detailed_where": {
+            "n": 26,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.7012129650138701
+          },
+          "detailed_yesno": {
+            "n": 23,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.683604073674956
+          }
+        }
+      },
+      "qa_v4_simple_test": {
+        "n": 156,
+        "exact_match": 0.5128205128205128,
+        "exact_match_casefold": 0.5128205128205128,
+        "token_f1": 0.8662699480007172,
+        "by_kind": {
+          "courtesy": {
+            "n": 1,
+            "exact_match": 1.0,
+            "exact_match_casefold": 1.0,
+            "f1": 1.0
+          },
+          "greeting": {
+            "n": 1,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.5
+          },
+          "intro": {
+            "n": 2,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.75
+          },
+          "preference": {
+            "n": 1,
+            "exact_match": 0.0,
+            "exact_match_casefold": 0.0,
+            "f1": 0.6666666666666666
+          },
+          "simple_poss_yesno": {
+            "n": 6,
+            "exact_match": 0.3333333333333333,
+            "exact_match_casefold": 0.3333333333333333,
+            "f1": 0.818181818181818
+          },
+          "simple_wh_object": {
+            "n": 11,
+            "exact_match": 0.6363636363636364,
+            "exact_match_casefold": 0.6363636363636364,
+            "f1": 0.9015151515151515
+          },
+          "simple_when": {
+            "n": 2,
+            "exact_match": 1.0,
+            "exact_match_casefold": 1.0,
+            "f1": 1.0
+          },
+          "simple_where_yesno": {
+            "n": 5,
+            "exact_match": 0.2,
+            "exact_match_casefold": 0.2,
+            "f1": 0.7303030303030302
+          },
+          "simple_yesno_you": {
+            "n": 18,
+            "exact_match": 0.4444444444444444,
+            "exact_match_casefold": 0.4444444444444444,
+            "f1": 0.8531468531468531
+          },
+          "simple_yesno_you_future": {
+            "n": 14,
+            "exact_match": 0.35714285714285715,
+            "exact_match_casefold": 0.35714285714285715,
+            "f1": 0.8276723276723276
+          },
+          "simple_yesno_you_past": {
+            "n": 21,
+            "exact_match": 0.5714285714285714,
+            "exact_match_casefold": 0.5714285714285714,
+            "f1": 0.8851148851148851
+          },
+          "simple_yesno_youpl": {
+            "n": 24,
+            "exact_match": 0.375,
+            "exact_match_casefold": 0.375,
+            "f1": 0.8312937062937062
+          },
+          "simple_yesno_youpl_future": {
+            "n": 24,
+            "exact_match": 0.5416666666666666,
+            "exact_match_casefold": 0.5416666666666666,
+            "f1": 0.8811674436674437
+          },
+          "simple_yesno_youpl_past": {
+            "n": 26,
+            "exact_match": 0.7692307692307693,
+            "exact_match_casefold": 0.7692307692307693,
+            "f1": 0.9370629370629371
+          }
+        }
+      }
+    }
   },
   "files": {
     "best.pt": {
-      "bytes": 53054867,
-      "sha256": "3c2c6d834b2d04272cc7a7c8e43ddf41a49a7b10cd77f881fc9f0aa834e42ade"
+      "bytes": 53046079,
+      "sha256": "dbcedca6b160464ad7633f5d8d963e42595fb93f54f8e36872f0e4b0ffc384cf"
     },
     "metrics.json": {
-      "bytes": 2039,
-      "sha256": "5d3d3dfab5ef1d264efb92e8db61962674289c224bf3a65b462e0743582a7636"
+      "bytes": 17475,
+      "sha256": "919c034c5d538abcd76ea239f569d09c8554d9c31b53ac302c91707517b374cd"
+    },
+    "predictions.jsonl": {
+      "bytes": 740836,
+      "sha256": "4fd7a0b0b2abc9dd18a697179465f33311d17ac63f749b7fc3d4d572c047d3f6"
     },
     "README.md": {
-      "bytes": 2799,
-      "sha256": "72185f69258874fa1ea87af45e4dd1009ef80dd7c9f4d19508ed9beb330194c1"
+      "bytes": 3177,
+      "sha256": "4b5009c7d323ad352ec9962d91a80881b8cc03b33c278637930bffdb46683c5d"
     },
     "tokenizer.json": {
       "bytes": 45259,
       "sha256": "993fa89edb63cdca03a34c6e64cfdb555763aa69212fefb1ca81f2f5998bf160"
     },
     "training_result.json": {
-      "bytes": 6445,
-      "sha256": "180bfdef51ccd1bb6415cc89ac6eff61a7e9f710b0d2547419b7ebc2192093e6"
+      "bytes": 21877,
+      "sha256": "7b7288ed296240608524ef4cd80ce8dcd562573fb5feffdafb1443b16eac8088"
     }
   },
-  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-4.1/best.pt')"
+  "load_example": "from ecra import load_model_from_checkpoint; model, checkpoint = load_model_from_checkpoint('saved_models/RetirBas-4.1/best.pt')",
+  "qa_alias": "4.1-qa"
 }
