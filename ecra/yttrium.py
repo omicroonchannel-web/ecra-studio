@@ -151,6 +151,7 @@ def discover_models(models_dir: str | Path | None = None) -> list[ModelInfo]:
             seed=None,
             description=" + ".join(parts),
             member_names=member_names,
+            task=str(data.get("task") or "language_model"),
         )
 
     return sorted(found.values(), key=lambda info: (info.kind == "single", info.id.lower()))
@@ -220,11 +221,26 @@ def resolve_model(reference: str | int, models_dir: str | Path | None = None) ->
 class LoadedModel:
     """A loaded single model or an ensemble, ready for generation."""
 
-    def __init__(self, info: ModelInfo, models: list[ECRA], tokenizer: Any, root: Path) -> None:
+    def __init__(
+        self,
+        info: ModelInfo,
+        models: list[ECRA],
+        tokenizer: Any,
+        root: Path,
+        weights: Optional[Sequence[float]] = None,
+    ) -> None:
         if not models:
             raise ValueError("no models loaded")
+        if weights is None:
+            weights = [1.0] * len(models)
+        if len(weights) != len(models):
+            raise ValueError(f"expected {len(models)} model weights, got {len(weights)}")
+        weights = [float(weight) for weight in weights]
+        if any(weight < 0 for weight in weights) or sum(weights) <= 0:
+            raise ValueError("ensemble weights must be non-negative and have a positive sum")
         self.info = info
         self.models = models
+        self.model_weights = [weight / sum(weights) for weight in weights]
         self.tokenizer = tokenizer
         self.root = root
         for model in self.models:
@@ -249,6 +265,7 @@ class LoadedModel:
         root = Path(models_dir or default_models_dir()).expanduser().resolve()
         info = resolve_model(reference, models_dir=root)
         directory = root / info.path
+        weights: Optional[Sequence[float]] = None
         if info.kind == "ensemble":
             manifest = json.loads((directory / "ensemble.json").read_text(encoding="utf-8"))
             baseline = manifest.get("baseline_plus_one") or {}
@@ -266,6 +283,11 @@ class LoadedModel:
                 tokenizer_data = json.loads(
                     (baseline_checkpoint.parent / "tokenizer.json").read_text(encoding="utf-8")
                 )
+            raw_weights = manifest.get("model_weights")
+            if raw_weights is not None:
+                if not isinstance(raw_weights, list):
+                    raise ValueError("model_weights must be a list")
+                weights = [float(weight) for weight in raw_weights]
         else:
             model, checkpoint = load_model_from_checkpoint(directory / "best.pt", map_location="cpu")
             models = [model]
@@ -275,7 +297,7 @@ class LoadedModel:
                     (directory / "tokenizer.json").read_text(encoding="utf-8")
                 )
         tokenizer = tokenizer_from_dict(tokenizer_data)
-        return cls(info, models, tokenizer, root)
+        return cls(info, models, tokenizer, root, weights)
 
     # ------------------------------------------------------------- generation
     def _ensemble_generate(
@@ -295,7 +317,7 @@ class LoadedModel:
             for _ in range(max_new_tokens):
                 window = x[:, -seq_len:]
                 average_probs: Optional[Tensor] = None
-                for model in self.models:
+                for model, weight in zip(self.models, self.model_weights):
                     logits = model(window)[0][:, -1, :].float()
                     if repetition_penalty > 1.0:
                         logits = logits.clone()
@@ -307,9 +329,9 @@ class LoadedModel:
                             selected / repetition_penalty,
                         )
                     probs = F.softmax(logits / temperature, dim=-1) if temperature > 0 else F.softmax(logits, dim=-1)
-                    average_probs = probs if average_probs is None else average_probs + probs
+                    weighted = probs * weight
+                    average_probs = weighted if average_probs is None else average_probs + weighted
                 assert average_probs is not None
-                average_probs = average_probs / len(self.models)
                 if temperature == 0:
                     next_token = average_probs.argmax(dim=-1)
                 else:

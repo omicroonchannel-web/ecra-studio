@@ -1,0 +1,60 @@
+{
+  "name": "RetirBas 4.3",
+  "type": "weighted_heterogeneous_probability_ensemble",
+  "n_models": 2,
+  "task": "qa",
+  "description": "Weighted probability ensemble: 25% RetirBas 3.9 (QA Strong) + 75% RetirBas 4.1 (HighE). Same vocab798/seq192. QA mode.",
+  "inference": "weighted arithmetic mean of per-model softmax probabilities: 0.25*p(3.9)+0.75*p(4.1), weights selected on QA validation NLL",
+  "model_weights": [
+    0.25,
+    0.75
+  ],
+  "baseline_plus_one": {
+    "name": "RetirBas 3.9",
+    "checkpoint": "../RetirBas-3.9/best.pt",
+    "directory": "../RetirBas-3.9",
+    "role": "QA Strong expert, weight 0.25",
+    "qa_val_nll": 0.2795,
+    "qa_test_nll": 0.3124
+  },
+  "members": [
+    {
+      "letter": "H",
+      "name": "RetirBas 4.1 (HighE)",
+      "directory": "../RetirBas-4.1",
+      "role": "HighE pure-conv expert, weight 0.75",
+      "qa_val_nll": 0.25941308770739735,
+      "qa_test_nll": 0.278490720224114
+    }
+  ],
+  "architecture": "heterogeneous 2-model committee: RetirBas3.9 d384 4-layer MTP-LayerScale + RetirBas4.1 HighE d384 6x2 pure-conv; shared BPE vocab798 and 192-token context",
+  "training": "No new training. Weight grid on QA validation NLL: alpha(weight on 3.9)=0, .25, .5, .75, 1; alpha .25 was best on validation and test.",
+  "parameter_count_per_member": {
+    "RetirBas-3.9": 8380816,
+    "RetirBas-4.1": 12939696
+  },
+  "parameter_count_total": 21320512,
+  "ensemble_metrics": {
+    "qa_val_nll": 0.2465,
+    "qa_test_nll": 0.2649,
+    "weight_grid_qa_val_nll": {
+      "0.0": 0.2594,
+      "0.25": 0.2465,
+      "0.5": 0.2476,
+      "0.75": 0.2562,
+      "1.0": 0.2795
+    },
+    "weight_grid_qa_test_nll": {
+      "0.0": 0.2785,
+      "0.25": 0.2649,
+      "0.5": 0.2675,
+      "0.75": 0.2788,
+      "1.0": 0.3124
+    },
+    "note": "NLL is token-weighted answer-only validation/test loss; F1/EM generation not yet run for ensemble.",
+    "val_loss": 0.2465,
+    "test_loss": 0.2649
+  },
+  "source_experiment": "experiments/HIGHE_ENSEMBLE_4_3.md",
+  "created_at": "2026-01-02T17:18:00+05:00"
+}

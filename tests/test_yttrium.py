@@ -81,6 +81,14 @@ class YttriumDiscoveryTests(unittest.TestCase):
         self.assertEqual(lm41.parameter_count, 12939696)
         self.assertEqual(resolve_model("4.1-qa", MODELS_DIR).name, "RetirBas 4.1")
 
+        fusion = resolve_model("4.3", MODELS_DIR)
+        self.assertEqual(fusion.name, "RetirBas 4.3")
+        self.assertEqual(fusion.kind, "ensemble")
+        self.assertEqual(fusion.task, "qa")
+        self.assertEqual(fusion.n_members, 2)
+        self.assertEqual(fusion.parameter_count, 21320512)
+        self.assertEqual(load_model("4.3", MODELS_DIR).model_weights, [0.25, 0.75])
+
     def test_resolve_accepts_names_aliases_and_numbers(self):
         self.assertEqual(resolve_model("0.8", MODELS_DIR).name, "RetirBas 0.8")
         self.assertEqual(resolve_model("0.8 a", MODELS_DIR).name, "RetirBas 0.8 A")
@@ -193,6 +201,7 @@ class YttriumWebTests(unittest.TestCase):
         self.assertIn("RetirBas 4.0", names)
         self.assertIn("RetirBas 4.1", names)
         self.assertIn("RetirBas 4.2", names)
+        self.assertIn("RetirBas 4.3", names)
         ensemble = next(m for m in payload["models"] if m["name"] == "RetirBas 0.8")
         self.assertEqual(ensemble["kind"], "ensemble")
         self.assertEqual(ensemble["n_members"], 5)
